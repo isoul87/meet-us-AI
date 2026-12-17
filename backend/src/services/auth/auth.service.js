@@ -15,7 +15,7 @@ const handleLogin = async (data) => {
 
   const user = await prisma.user.findFirst({
     where: {
-      username,
+      OR: [{ username }, { email: username }],
       deleted_at: null,
     },
   });
