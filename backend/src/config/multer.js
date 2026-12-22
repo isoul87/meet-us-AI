@@ -4,6 +4,36 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const multer = require("multer");
+const { ValidationError } = require("../utils/errors.util");
+
+const ALLOWED_AUDIO_EXTENSIONS = new Set([
+  ".wav",
+  ".mp3",
+  ".webm",
+  ".ogg",
+  ".m4a",
+  ".mp4",
+  ".aac",
+  ".flac",
+]);
+
+const audioFileFilter = (req, file, cb) => {
+  const extension = path.extname(file.originalname || "").toLowerCase();
+  const mime = String(file.mimetype || "").toLowerCase();
+  const isAllowedMime =
+    mime.startsWith("audio/") || mime === "video/webm" || mime === "application/ogg";
+  const isAllowedExt = !extension || ALLOWED_AUDIO_EXTENSIONS.has(extension);
+
+  if (isAllowedMime && isAllowedExt) {
+    return cb(null, true);
+  }
+
+  return cb(
+    new ValidationError(
+      "Format file audio tidak didukung. Gunakan WAV, MP3, WebM, OGG, atau M4A.",
+    ),
+  );
+};
 
 const meetingAudioDirectory = path.resolve(
   process.cwd(),
@@ -24,11 +54,10 @@ const storage = multer.diskStorage({
 
 const upload = multer({
   storage,
+  fileFilter: audioFileFilter,
   limits: { fileSize: 100 * 1024 * 1024 },
 });
 
-// Dedicated storage for audio transcription tests so uploads do not overwrite
-// each other and generated Whisper outputs stay in one folder.
 const audio2textDirectory = path.resolve(
   process.cwd(),
   "uploads",
@@ -51,6 +80,7 @@ const audio2textStorage = multer.diskStorage({
 
 const audio2textUpload = multer({
   storage: audio2textStorage,
+  fileFilter: audioFileFilter,
   limits: { fileSize: 100 * 1024 * 1024 },
 });
 

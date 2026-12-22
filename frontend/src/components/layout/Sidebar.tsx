@@ -11,12 +11,14 @@ import {
   CheckSquare,
   LogOut,
   Command,
+  Bot,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { UserRole } from "@/types";
 
 export type NavTab =
   | "dashboard"
+  | "agent"
   | "meetings"
   | "documents"
   | "history"
@@ -32,6 +34,7 @@ interface SidebarProps {
   currentRole: UserRole;
   unreadNotifsCount: number;
   pendingTasksCount: number;
+  pendingAgentCount?: number;
   onLogout: () => void;
   isRecording?: boolean;
   mobileOpen?: boolean;
@@ -44,6 +47,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   currentRole,
   unreadNotifsCount,
   pendingTasksCount,
+  pendingAgentCount = 0,
   onLogout,
   isRecording,
   mobileOpen = false,
@@ -55,6 +59,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
       label: "Dashboard",
       icon: LayoutDashboard,
       badge: null,
+    },
+    {
+      id: "agent" as NavTab,
+      label: "Agen & HITL",
+      icon: Bot,
+      badge: pendingAgentCount > 0 ? `${pendingAgentCount}` : null,
+      badgeColor:
+        pendingAgentCount > 0
+          ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+          : undefined,
     },
     {
       id: "meetings" as NavTab,
@@ -69,7 +83,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       id: "documents" as NavTab,
       label: "Files & Dokumen AI",
       icon: FileText,
-      badge: "3",
+      badge: null,
     },
     {
       id: "history" as NavTab,
@@ -81,7 +95,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       id: "schedule" as NavTab,
       label: "Jadwal & Kalender",
       icon: Calendar,
-      badge: "4",
+      badge: null,
     },
     {
       id: "followup" as NavTab,

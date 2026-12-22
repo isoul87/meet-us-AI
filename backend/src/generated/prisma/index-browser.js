@@ -132,6 +132,9 @@ exports.Prisma.RoleScalarFieldEnum = {
 exports.Prisma.UserScalarFieldEnum = {
   id: 'id',
   username: 'username',
+  full_name: 'full_name',
+  nickname: 'nickname',
+  discord_id: 'discord_id',
   address: 'address',
   email: 'email',
   password_hash: 'password_hash',
@@ -223,6 +226,7 @@ exports.Prisma.FollowUpScalarFieldEnum = {
   due_date: 'due_date',
   assignee_id: 'assignee_id',
   created_by_id: 'created_by_id',
+  blocked_by_id: 'blocked_by_id',
   is_deleted: 'is_deleted',
   deleted_at: 'deleted_at',
   created_at: 'created_at',
@@ -272,9 +276,85 @@ exports.Prisma.Notification_fdScalarFieldEnum = {
   deleted_at: 'deleted_at'
 };
 
+exports.Prisma.AgentRunScalarFieldEnum = {
+  id: 'id',
+  meetwise_id: 'meetwise_id',
+  triggered_by_id: 'triggered_by_id',
+  meeting_title: 'meeting_title',
+  source_type: 'source_type',
+  model_used: 'model_used',
+  reasoning_trace: 'reasoning_trace',
+  status: 'status',
+  created_at: 'created_at',
+  updated_at: 'updated_at',
+  executed_at: 'executed_at'
+};
+
+exports.Prisma.MeetingDecisionScalarFieldEnum = {
+  id: 'id',
+  agent_run_id: 'agent_run_id',
+  title: 'title',
+  summary: 'summary',
+  transcript_quote: 'transcript_quote',
+  speaker_name: 'speaker_name',
+  confidence_score: 'confidence_score',
+  decision: 'decision',
+  review_comment: 'review_comment',
+  reviewed_by_id: 'reviewed_by_id',
+  reviewed_at: 'reviewed_at',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
+exports.Prisma.UnresolvedIssueScalarFieldEnum = {
+  id: 'id',
+  agent_run_id: 'agent_run_id',
+  topic: 'topic',
+  question: 'question',
+  transcript_quote: 'transcript_quote',
+  speaker_name: 'speaker_name',
+  is_resolved: 'is_resolved',
+  resolution_note: 'resolution_note',
+  resolved_by_id: 'resolved_by_id',
+  resolved_at: 'resolved_at',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
+exports.Prisma.AgentActionProposalScalarFieldEnum = {
+  id: 'id',
+  agent_run_id: 'agent_run_id',
+  action_type: 'action_type',
+  tool_name: 'tool_name',
+  original_payload: 'original_payload',
+  payload: 'payload',
+  transcript_quote: 'transcript_quote',
+  clarification_note: 'clarification_note',
+  confidence_score: 'confidence_score',
+  rationale: 'rationale',
+  decision: 'decision',
+  review_comment: 'review_comment',
+  is_executed: 'is_executed',
+  executed_at: 'executed_at',
+  reviewed_by_id: 'reviewed_by_id',
+  reviewed_at: 'reviewed_at',
+  execution_result: 'execution_result',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
+};
+
+exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
+};
+
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull
 };
 
 exports.Prisma.QueryMode = {
@@ -285,6 +365,12 @@ exports.Prisma.QueryMode = {
 exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
+};
+
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
 };
 exports.StatusUserName = exports.$Enums.StatusUserName = {
   ACTIVE: 'ACTIVE',
@@ -317,6 +403,30 @@ exports.FollowUpStatusName = exports.$Enums.FollowUpStatusName = {
   DONE: 'DONE'
 };
 
+exports.AgentRunStatus = exports.$Enums.AgentRunStatus = {
+  ANALYZING: 'ANALYZING',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  PARTIALLY_APPROVED: 'PARTIALLY_APPROVED',
+  EXECUTED: 'EXECUTED',
+  REJECTED: 'REJECTED',
+  FAILED: 'FAILED'
+};
+
+exports.ProposalDecision = exports.$Enums.ProposalDecision = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  EDITED: 'EDITED',
+  NEEDS_CLARIFICATION: 'NEEDS_CLARIFICATION',
+  REJECTED: 'REJECTED'
+};
+
+exports.AgentActionType = exports.$Enums.AgentActionType = {
+  CREATE_FOLLOW_UP: 'CREATE_FOLLOW_UP',
+  CREATE_TASK: 'CREATE_TASK',
+  SCHEDULE_REMINDER: 'SCHEDULE_REMINDER',
+  SEND_DISCORD_MESSAGE: 'SEND_DISCORD_MESSAGE'
+};
+
 exports.Prisma.ModelName = {
   Role: 'Role',
   User: 'User',
@@ -330,7 +440,11 @@ exports.Prisma.ModelName = {
   Task: 'Task',
   ChatSubReminderHistory: 'ChatSubReminderHistory',
   ChatReminderHistoryDetail: 'ChatReminderHistoryDetail',
-  notification_fd: 'notification_fd'
+  notification_fd: 'notification_fd',
+  AgentRun: 'AgentRun',
+  MeetingDecision: 'MeetingDecision',
+  UnresolvedIssue: 'UnresolvedIssue',
+  AgentActionProposal: 'AgentActionProposal'
 };
 
 /**

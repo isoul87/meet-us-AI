@@ -10,6 +10,19 @@ import type {
   AddChatMessageDto,
   PaginationParams,
 } from "./types";
+import type { AgentRunDto } from "./agent.api";
+
+export interface ChatAskResponseDto {
+  sessionId: string;
+  reply: string;
+  modelUsed: string;
+  pendingProposal: AgentRunDto | null;
+  contextSummary: {
+    activeFollowUps: number;
+    upcomingReminders: number;
+    pendingAgentRuns: number;
+  };
+}
 
 export interface ChatHistoryFilterParams extends PaginationParams {
   userId?: string | number;
@@ -69,6 +82,16 @@ export const createChatsApi = (client: FetchApiClient = apiClient) => ({
    */
   deleteChatHistory: (id: string | number): Promise<ApiResponse<null>> => {
     return client.delete<ApiResponse<null>>(`/api/v1/chats/${id}`);
+  },
+
+  askAgent: (data: {
+    prompt: string;
+    sessionId?: string | null;
+  }): Promise<ApiResponse<ChatAskResponseDto>> => {
+    return client.post<ApiResponse<ChatAskResponseDto>>(
+      "/api/v1/chats/ask",
+      data,
+    );
   },
 });
 

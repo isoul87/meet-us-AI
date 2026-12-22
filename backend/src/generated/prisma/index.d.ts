@@ -78,6 +78,26 @@ export type ChatReminderHistoryDetail = $Result.DefaultSelection<Prisma.$ChatRem
  * 
  */
 export type notification_fd = $Result.DefaultSelection<Prisma.$notification_fdPayload>
+/**
+ * Model AgentRun
+ * 
+ */
+export type AgentRun = $Result.DefaultSelection<Prisma.$AgentRunPayload>
+/**
+ * Model MeetingDecision
+ * 
+ */
+export type MeetingDecision = $Result.DefaultSelection<Prisma.$MeetingDecisionPayload>
+/**
+ * Model UnresolvedIssue
+ * 
+ */
+export type UnresolvedIssue = $Result.DefaultSelection<Prisma.$UnresolvedIssuePayload>
+/**
+ * Model AgentActionProposal
+ * 
+ */
+export type AgentActionProposal = $Result.DefaultSelection<Prisma.$AgentActionProposalPayload>
 
 /**
  * Enums
@@ -128,6 +148,39 @@ export const StatusUserName: {
 
 export type StatusUserName = (typeof StatusUserName)[keyof typeof StatusUserName]
 
+
+export const AgentRunStatus: {
+  ANALYZING: 'ANALYZING',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  PARTIALLY_APPROVED: 'PARTIALLY_APPROVED',
+  EXECUTED: 'EXECUTED',
+  REJECTED: 'REJECTED',
+  FAILED: 'FAILED'
+};
+
+export type AgentRunStatus = (typeof AgentRunStatus)[keyof typeof AgentRunStatus]
+
+
+export const AgentActionType: {
+  CREATE_FOLLOW_UP: 'CREATE_FOLLOW_UP',
+  CREATE_TASK: 'CREATE_TASK',
+  SCHEDULE_REMINDER: 'SCHEDULE_REMINDER',
+  SEND_DISCORD_MESSAGE: 'SEND_DISCORD_MESSAGE'
+};
+
+export type AgentActionType = (typeof AgentActionType)[keyof typeof AgentActionType]
+
+
+export const ProposalDecision: {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  EDITED: 'EDITED',
+  NEEDS_CLARIFICATION: 'NEEDS_CLARIFICATION',
+  REJECTED: 'REJECTED'
+};
+
+export type ProposalDecision = (typeof ProposalDecision)[keyof typeof ProposalDecision]
+
 }
 
 export type ReminderTypeName = $Enums.ReminderTypeName
@@ -149,6 +202,18 @@ export const FollowUpStatusName: typeof $Enums.FollowUpStatusName
 export type StatusUserName = $Enums.StatusUserName
 
 export const StatusUserName: typeof $Enums.StatusUserName
+
+export type AgentRunStatus = $Enums.AgentRunStatus
+
+export const AgentRunStatus: typeof $Enums.AgentRunStatus
+
+export type AgentActionType = $Enums.AgentActionType
+
+export const AgentActionType: typeof $Enums.AgentActionType
+
+export type ProposalDecision = $Enums.ProposalDecision
+
+export const ProposalDecision: typeof $Enums.ProposalDecision
 
 /**
  * ##  Prisma Client ʲˢ
@@ -400,6 +465,46 @@ export class PrismaClient<
     * ```
     */
   get notification_fd(): Prisma.notification_fdDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.agentRun`: Exposes CRUD operations for the **AgentRun** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AgentRuns
+    * const agentRuns = await prisma.agentRun.findMany()
+    * ```
+    */
+  get agentRun(): Prisma.AgentRunDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.meetingDecision`: Exposes CRUD operations for the **MeetingDecision** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MeetingDecisions
+    * const meetingDecisions = await prisma.meetingDecision.findMany()
+    * ```
+    */
+  get meetingDecision(): Prisma.MeetingDecisionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.unresolvedIssue`: Exposes CRUD operations for the **UnresolvedIssue** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more UnresolvedIssues
+    * const unresolvedIssues = await prisma.unresolvedIssue.findMany()
+    * ```
+    */
+  get unresolvedIssue(): Prisma.UnresolvedIssueDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.agentActionProposal`: Exposes CRUD operations for the **AgentActionProposal** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AgentActionProposals
+    * const agentActionProposals = await prisma.agentActionProposal.findMany()
+    * ```
+    */
+  get agentActionProposal(): Prisma.AgentActionProposalDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -859,7 +964,11 @@ export namespace Prisma {
     Task: 'Task',
     ChatSubReminderHistory: 'ChatSubReminderHistory',
     ChatReminderHistoryDetail: 'ChatReminderHistoryDetail',
-    notification_fd: 'notification_fd'
+    notification_fd: 'notification_fd',
+    AgentRun: 'AgentRun',
+    MeetingDecision: 'MeetingDecision',
+    UnresolvedIssue: 'UnresolvedIssue',
+    AgentActionProposal: 'AgentActionProposal'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -875,7 +984,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "role" | "user" | "googleMeetCredential" | "googleMeetSession" | "meetWise" | "documentHistory" | "notification" | "reminder" | "followUp" | "task" | "chatSubReminderHistory" | "chatReminderHistoryDetail" | "notification_fd"
+      modelProps: "role" | "user" | "googleMeetCredential" | "googleMeetSession" | "meetWise" | "documentHistory" | "notification" | "reminder" | "followUp" | "task" | "chatSubReminderHistory" | "chatReminderHistoryDetail" | "notification_fd" | "agentRun" | "meetingDecision" | "unresolvedIssue" | "agentActionProposal"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1841,6 +1950,302 @@ export namespace Prisma {
           }
         }
       }
+      AgentRun: {
+        payload: Prisma.$AgentRunPayload<ExtArgs>
+        fields: Prisma.AgentRunFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AgentRunFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentRunPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AgentRunFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentRunPayload>
+          }
+          findFirst: {
+            args: Prisma.AgentRunFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentRunPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AgentRunFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentRunPayload>
+          }
+          findMany: {
+            args: Prisma.AgentRunFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentRunPayload>[]
+          }
+          create: {
+            args: Prisma.AgentRunCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentRunPayload>
+          }
+          createMany: {
+            args: Prisma.AgentRunCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AgentRunCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentRunPayload>[]
+          }
+          delete: {
+            args: Prisma.AgentRunDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentRunPayload>
+          }
+          update: {
+            args: Prisma.AgentRunUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentRunPayload>
+          }
+          deleteMany: {
+            args: Prisma.AgentRunDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AgentRunUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AgentRunUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentRunPayload>[]
+          }
+          upsert: {
+            args: Prisma.AgentRunUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentRunPayload>
+          }
+          aggregate: {
+            args: Prisma.AgentRunAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAgentRun>
+          }
+          groupBy: {
+            args: Prisma.AgentRunGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AgentRunGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AgentRunCountArgs<ExtArgs>
+            result: $Utils.Optional<AgentRunCountAggregateOutputType> | number
+          }
+        }
+      }
+      MeetingDecision: {
+        payload: Prisma.$MeetingDecisionPayload<ExtArgs>
+        fields: Prisma.MeetingDecisionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MeetingDecisionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingDecisionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MeetingDecisionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingDecisionPayload>
+          }
+          findFirst: {
+            args: Prisma.MeetingDecisionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingDecisionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MeetingDecisionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingDecisionPayload>
+          }
+          findMany: {
+            args: Prisma.MeetingDecisionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingDecisionPayload>[]
+          }
+          create: {
+            args: Prisma.MeetingDecisionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingDecisionPayload>
+          }
+          createMany: {
+            args: Prisma.MeetingDecisionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MeetingDecisionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingDecisionPayload>[]
+          }
+          delete: {
+            args: Prisma.MeetingDecisionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingDecisionPayload>
+          }
+          update: {
+            args: Prisma.MeetingDecisionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingDecisionPayload>
+          }
+          deleteMany: {
+            args: Prisma.MeetingDecisionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MeetingDecisionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MeetingDecisionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingDecisionPayload>[]
+          }
+          upsert: {
+            args: Prisma.MeetingDecisionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingDecisionPayload>
+          }
+          aggregate: {
+            args: Prisma.MeetingDecisionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMeetingDecision>
+          }
+          groupBy: {
+            args: Prisma.MeetingDecisionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MeetingDecisionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MeetingDecisionCountArgs<ExtArgs>
+            result: $Utils.Optional<MeetingDecisionCountAggregateOutputType> | number
+          }
+        }
+      }
+      UnresolvedIssue: {
+        payload: Prisma.$UnresolvedIssuePayload<ExtArgs>
+        fields: Prisma.UnresolvedIssueFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.UnresolvedIssueFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UnresolvedIssuePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.UnresolvedIssueFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UnresolvedIssuePayload>
+          }
+          findFirst: {
+            args: Prisma.UnresolvedIssueFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UnresolvedIssuePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.UnresolvedIssueFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UnresolvedIssuePayload>
+          }
+          findMany: {
+            args: Prisma.UnresolvedIssueFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UnresolvedIssuePayload>[]
+          }
+          create: {
+            args: Prisma.UnresolvedIssueCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UnresolvedIssuePayload>
+          }
+          createMany: {
+            args: Prisma.UnresolvedIssueCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.UnresolvedIssueCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UnresolvedIssuePayload>[]
+          }
+          delete: {
+            args: Prisma.UnresolvedIssueDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UnresolvedIssuePayload>
+          }
+          update: {
+            args: Prisma.UnresolvedIssueUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UnresolvedIssuePayload>
+          }
+          deleteMany: {
+            args: Prisma.UnresolvedIssueDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.UnresolvedIssueUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.UnresolvedIssueUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UnresolvedIssuePayload>[]
+          }
+          upsert: {
+            args: Prisma.UnresolvedIssueUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UnresolvedIssuePayload>
+          }
+          aggregate: {
+            args: Prisma.UnresolvedIssueAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUnresolvedIssue>
+          }
+          groupBy: {
+            args: Prisma.UnresolvedIssueGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UnresolvedIssueGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.UnresolvedIssueCountArgs<ExtArgs>
+            result: $Utils.Optional<UnresolvedIssueCountAggregateOutputType> | number
+          }
+        }
+      }
+      AgentActionProposal: {
+        payload: Prisma.$AgentActionProposalPayload<ExtArgs>
+        fields: Prisma.AgentActionProposalFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AgentActionProposalFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentActionProposalPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AgentActionProposalFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentActionProposalPayload>
+          }
+          findFirst: {
+            args: Prisma.AgentActionProposalFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentActionProposalPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AgentActionProposalFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentActionProposalPayload>
+          }
+          findMany: {
+            args: Prisma.AgentActionProposalFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentActionProposalPayload>[]
+          }
+          create: {
+            args: Prisma.AgentActionProposalCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentActionProposalPayload>
+          }
+          createMany: {
+            args: Prisma.AgentActionProposalCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AgentActionProposalCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentActionProposalPayload>[]
+          }
+          delete: {
+            args: Prisma.AgentActionProposalDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentActionProposalPayload>
+          }
+          update: {
+            args: Prisma.AgentActionProposalUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentActionProposalPayload>
+          }
+          deleteMany: {
+            args: Prisma.AgentActionProposalDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AgentActionProposalUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AgentActionProposalUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentActionProposalPayload>[]
+          }
+          upsert: {
+            args: Prisma.AgentActionProposalUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentActionProposalPayload>
+          }
+          aggregate: {
+            args: Prisma.AgentActionProposalAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAgentActionProposal>
+          }
+          groupBy: {
+            args: Prisma.AgentActionProposalGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AgentActionProposalGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AgentActionProposalCountArgs<ExtArgs>
+            result: $Utils.Optional<AgentActionProposalCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1977,6 +2382,10 @@ export namespace Prisma {
     chatSubReminderHistory?: ChatSubReminderHistoryOmit
     chatReminderHistoryDetail?: ChatReminderHistoryDetailOmit
     notification_fd?: notification_fdOmit
+    agentRun?: AgentRunOmit
+    meetingDecision?: MeetingDecisionOmit
+    unresolvedIssue?: UnresolvedIssueOmit
+    agentActionProposal?: AgentActionProposalOmit
   }
 
   /* Types for Logging */
@@ -2096,6 +2505,10 @@ export namespace Prisma {
     reminders: number
     assigned_follow_ups: number
     created_follow_ups: number
+    triggered_agent_runs: number
+    reviewed_agent_proposals: number
+    reviewed_decisions: number
+    resolved_issues: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2107,6 +2520,10 @@ export namespace Prisma {
     reminders?: boolean | UserCountOutputTypeCountRemindersArgs
     assigned_follow_ups?: boolean | UserCountOutputTypeCountAssigned_follow_upsArgs
     created_follow_ups?: boolean | UserCountOutputTypeCountCreated_follow_upsArgs
+    triggered_agent_runs?: boolean | UserCountOutputTypeCountTriggered_agent_runsArgs
+    reviewed_agent_proposals?: boolean | UserCountOutputTypeCountReviewed_agent_proposalsArgs
+    reviewed_decisions?: boolean | UserCountOutputTypeCountReviewed_decisionsArgs
+    resolved_issues?: boolean | UserCountOutputTypeCountResolved_issuesArgs
   }
 
   // Custom InputTypes
@@ -2176,6 +2593,34 @@ export namespace Prisma {
     where?: FollowUpWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountTriggered_agent_runsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AgentRunWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountReviewed_agent_proposalsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AgentActionProposalWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountReviewed_decisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MeetingDecisionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountResolved_issuesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UnresolvedIssueWhereInput
+  }
+
 
   /**
    * Count Type MeetWiseCountOutputType
@@ -2183,10 +2628,12 @@ export namespace Prisma {
 
   export type MeetWiseCountOutputType = {
     document_histories: number
+    agent_runs: number
   }
 
   export type MeetWiseCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     document_histories?: boolean | MeetWiseCountOutputTypeCountDocument_historiesArgs
+    agent_runs?: boolean | MeetWiseCountOutputTypeCountAgent_runsArgs
   }
 
   // Custom InputTypes
@@ -2207,16 +2654,25 @@ export namespace Prisma {
     where?: DocumentHistoryWhereInput
   }
 
+  /**
+   * MeetWiseCountOutputType without action
+   */
+  export type MeetWiseCountOutputTypeCountAgent_runsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AgentRunWhereInput
+  }
+
 
   /**
    * Count Type FollowUpCountOutputType
    */
 
   export type FollowUpCountOutputType = {
+    blocking: number
     tasks: number
   }
 
   export type FollowUpCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    blocking?: boolean | FollowUpCountOutputTypeCountBlockingArgs
     tasks?: boolean | FollowUpCountOutputTypeCountTasksArgs
   }
 
@@ -2229,6 +2685,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the FollowUpCountOutputType
      */
     select?: FollowUpCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * FollowUpCountOutputType without action
+   */
+  export type FollowUpCountOutputTypeCountBlockingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FollowUpWhereInput
   }
 
   /**
@@ -2267,6 +2730,55 @@ export namespace Prisma {
    */
   export type ChatSubReminderHistoryCountOutputTypeCountDetailsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ChatReminderHistoryDetailWhereInput
+  }
+
+
+  /**
+   * Count Type AgentRunCountOutputType
+   */
+
+  export type AgentRunCountOutputType = {
+    proposals: number
+    decisions: number
+    issues: number
+  }
+
+  export type AgentRunCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    proposals?: boolean | AgentRunCountOutputTypeCountProposalsArgs
+    decisions?: boolean | AgentRunCountOutputTypeCountDecisionsArgs
+    issues?: boolean | AgentRunCountOutputTypeCountIssuesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * AgentRunCountOutputType without action
+   */
+  export type AgentRunCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentRunCountOutputType
+     */
+    select?: AgentRunCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AgentRunCountOutputType without action
+   */
+  export type AgentRunCountOutputTypeCountProposalsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AgentActionProposalWhereInput
+  }
+
+  /**
+   * AgentRunCountOutputType without action
+   */
+  export type AgentRunCountOutputTypeCountDecisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MeetingDecisionWhereInput
+  }
+
+  /**
+   * AgentRunCountOutputType without action
+   */
+  export type AgentRunCountOutputTypeCountIssuesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UnresolvedIssueWhereInput
   }
 
 
@@ -3375,6 +3887,9 @@ export namespace Prisma {
   export type UserMinAggregateOutputType = {
     id: string | null
     username: string | null
+    full_name: string | null
+    nickname: string | null
+    discord_id: string | null
     address: string | null
     email: string | null
     password_hash: string | null
@@ -3391,6 +3906,9 @@ export namespace Prisma {
   export type UserMaxAggregateOutputType = {
     id: string | null
     username: string | null
+    full_name: string | null
+    nickname: string | null
+    discord_id: string | null
     address: string | null
     email: string | null
     password_hash: string | null
@@ -3407,6 +3925,9 @@ export namespace Prisma {
   export type UserCountAggregateOutputType = {
     id: number
     username: number
+    full_name: number
+    nickname: number
+    discord_id: number
     address: number
     email: number
     password_hash: number
@@ -3425,6 +3946,9 @@ export namespace Prisma {
   export type UserMinAggregateInputType = {
     id?: true
     username?: true
+    full_name?: true
+    nickname?: true
+    discord_id?: true
     address?: true
     email?: true
     password_hash?: true
@@ -3441,6 +3965,9 @@ export namespace Prisma {
   export type UserMaxAggregateInputType = {
     id?: true
     username?: true
+    full_name?: true
+    nickname?: true
+    discord_id?: true
     address?: true
     email?: true
     password_hash?: true
@@ -3457,6 +3984,9 @@ export namespace Prisma {
   export type UserCountAggregateInputType = {
     id?: true
     username?: true
+    full_name?: true
+    nickname?: true
+    discord_id?: true
     address?: true
     email?: true
     password_hash?: true
@@ -3546,6 +4076,9 @@ export namespace Prisma {
   export type UserGroupByOutputType = {
     id: string
     username: string
+    full_name: string | null
+    nickname: string | null
+    discord_id: string | null
     address: string | null
     email: string
     password_hash: string
@@ -3579,6 +4112,9 @@ export namespace Prisma {
   export type UserSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     username?: boolean
+    full_name?: boolean
+    nickname?: boolean
+    discord_id?: boolean
     address?: boolean
     email?: boolean
     password_hash?: boolean
@@ -3599,6 +4135,10 @@ export namespace Prisma {
     reminders?: boolean | User$remindersArgs<ExtArgs>
     assigned_follow_ups?: boolean | User$assigned_follow_upsArgs<ExtArgs>
     created_follow_ups?: boolean | User$created_follow_upsArgs<ExtArgs>
+    triggered_agent_runs?: boolean | User$triggered_agent_runsArgs<ExtArgs>
+    reviewed_agent_proposals?: boolean | User$reviewed_agent_proposalsArgs<ExtArgs>
+    reviewed_decisions?: boolean | User$reviewed_decisionsArgs<ExtArgs>
+    resolved_issues?: boolean | User$resolved_issuesArgs<ExtArgs>
     role?: boolean | RoleDefaultArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
@@ -3606,6 +4146,9 @@ export namespace Prisma {
   export type UserSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     username?: boolean
+    full_name?: boolean
+    nickname?: boolean
+    discord_id?: boolean
     address?: boolean
     email?: boolean
     password_hash?: boolean
@@ -3623,6 +4166,9 @@ export namespace Prisma {
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     username?: boolean
+    full_name?: boolean
+    nickname?: boolean
+    discord_id?: boolean
     address?: boolean
     email?: boolean
     password_hash?: boolean
@@ -3640,6 +4186,9 @@ export namespace Prisma {
   export type UserSelectScalar = {
     id?: boolean
     username?: boolean
+    full_name?: boolean
+    nickname?: boolean
+    discord_id?: boolean
     address?: boolean
     email?: boolean
     password_hash?: boolean
@@ -3653,7 +4202,7 @@ export namespace Prisma {
     deleted_at?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "username" | "address" | "email" | "password_hash" | "phone_number" | "profile_picture" | "status" | "is_verified" | "role_id" | "created_at" | "updated_at" | "deleted_at", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "username" | "full_name" | "nickname" | "discord_id" | "address" | "email" | "password_hash" | "phone_number" | "profile_picture" | "status" | "is_verified" | "role_id" | "created_at" | "updated_at" | "deleted_at", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     chat_reminder_details?: boolean | User$chat_reminder_detailsArgs<ExtArgs>
     chat_sub_reminder_histories?: boolean | User$chat_sub_reminder_historiesArgs<ExtArgs>
@@ -3664,6 +4213,10 @@ export namespace Prisma {
     reminders?: boolean | User$remindersArgs<ExtArgs>
     assigned_follow_ups?: boolean | User$assigned_follow_upsArgs<ExtArgs>
     created_follow_ups?: boolean | User$created_follow_upsArgs<ExtArgs>
+    triggered_agent_runs?: boolean | User$triggered_agent_runsArgs<ExtArgs>
+    reviewed_agent_proposals?: boolean | User$reviewed_agent_proposalsArgs<ExtArgs>
+    reviewed_decisions?: boolean | User$reviewed_decisionsArgs<ExtArgs>
+    resolved_issues?: boolean | User$resolved_issuesArgs<ExtArgs>
     role?: boolean | RoleDefaultArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -3686,11 +4239,18 @@ export namespace Prisma {
       reminders: Prisma.$ReminderPayload<ExtArgs>[]
       assigned_follow_ups: Prisma.$FollowUpPayload<ExtArgs>[]
       created_follow_ups: Prisma.$FollowUpPayload<ExtArgs>[]
+      triggered_agent_runs: Prisma.$AgentRunPayload<ExtArgs>[]
+      reviewed_agent_proposals: Prisma.$AgentActionProposalPayload<ExtArgs>[]
+      reviewed_decisions: Prisma.$MeetingDecisionPayload<ExtArgs>[]
+      resolved_issues: Prisma.$UnresolvedIssuePayload<ExtArgs>[]
       role: Prisma.$RolePayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       username: string
+      full_name: string | null
+      nickname: string | null
+      discord_id: string | null
       address: string | null
       email: string
       password_hash: string
@@ -4105,6 +4665,10 @@ export namespace Prisma {
     reminders<T extends User$remindersArgs<ExtArgs> = {}>(args?: Subset<T, User$remindersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReminderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     assigned_follow_ups<T extends User$assigned_follow_upsArgs<ExtArgs> = {}>(args?: Subset<T, User$assigned_follow_upsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FollowUpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     created_follow_ups<T extends User$created_follow_upsArgs<ExtArgs> = {}>(args?: Subset<T, User$created_follow_upsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FollowUpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    triggered_agent_runs<T extends User$triggered_agent_runsArgs<ExtArgs> = {}>(args?: Subset<T, User$triggered_agent_runsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    reviewed_agent_proposals<T extends User$reviewed_agent_proposalsArgs<ExtArgs> = {}>(args?: Subset<T, User$reviewed_agent_proposalsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentActionProposalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    reviewed_decisions<T extends User$reviewed_decisionsArgs<ExtArgs> = {}>(args?: Subset<T, User$reviewed_decisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MeetingDecisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    resolved_issues<T extends User$resolved_issuesArgs<ExtArgs> = {}>(args?: Subset<T, User$resolved_issuesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UnresolvedIssuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     role<T extends RoleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RoleDefaultArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -4137,6 +4701,9 @@ export namespace Prisma {
   interface UserFieldRefs {
     readonly id: FieldRef<"User", 'String'>
     readonly username: FieldRef<"User", 'String'>
+    readonly full_name: FieldRef<"User", 'String'>
+    readonly nickname: FieldRef<"User", 'String'>
+    readonly discord_id: FieldRef<"User", 'String'>
     readonly address: FieldRef<"User", 'String'>
     readonly email: FieldRef<"User", 'String'>
     readonly password_hash: FieldRef<"User", 'String'>
@@ -4757,6 +5324,102 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: FollowUpScalarFieldEnum | FollowUpScalarFieldEnum[]
+  }
+
+  /**
+   * User.triggered_agent_runs
+   */
+  export type User$triggered_agent_runsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentRun
+     */
+    select?: AgentRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentRun
+     */
+    omit?: AgentRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentRunInclude<ExtArgs> | null
+    where?: AgentRunWhereInput
+    orderBy?: AgentRunOrderByWithRelationInput | AgentRunOrderByWithRelationInput[]
+    cursor?: AgentRunWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AgentRunScalarFieldEnum | AgentRunScalarFieldEnum[]
+  }
+
+  /**
+   * User.reviewed_agent_proposals
+   */
+  export type User$reviewed_agent_proposalsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentActionProposal
+     */
+    select?: AgentActionProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentActionProposal
+     */
+    omit?: AgentActionProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentActionProposalInclude<ExtArgs> | null
+    where?: AgentActionProposalWhereInput
+    orderBy?: AgentActionProposalOrderByWithRelationInput | AgentActionProposalOrderByWithRelationInput[]
+    cursor?: AgentActionProposalWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AgentActionProposalScalarFieldEnum | AgentActionProposalScalarFieldEnum[]
+  }
+
+  /**
+   * User.reviewed_decisions
+   */
+  export type User$reviewed_decisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingDecision
+     */
+    select?: MeetingDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingDecision
+     */
+    omit?: MeetingDecisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingDecisionInclude<ExtArgs> | null
+    where?: MeetingDecisionWhereInput
+    orderBy?: MeetingDecisionOrderByWithRelationInput | MeetingDecisionOrderByWithRelationInput[]
+    cursor?: MeetingDecisionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MeetingDecisionScalarFieldEnum | MeetingDecisionScalarFieldEnum[]
+  }
+
+  /**
+   * User.resolved_issues
+   */
+  export type User$resolved_issuesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UnresolvedIssue
+     */
+    select?: UnresolvedIssueSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnresolvedIssue
+     */
+    omit?: UnresolvedIssueOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UnresolvedIssueInclude<ExtArgs> | null
+    where?: UnresolvedIssueWhereInput
+    orderBy?: UnresolvedIssueOrderByWithRelationInput | UnresolvedIssueOrderByWithRelationInput[]
+    cursor?: UnresolvedIssueWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UnresolvedIssueScalarFieldEnum | UnresolvedIssueScalarFieldEnum[]
   }
 
   /**
@@ -7166,6 +7829,7 @@ export namespace Prisma {
     updated_at?: boolean
     deleted_at?: boolean
     document_histories?: boolean | MeetWise$document_historiesArgs<ExtArgs>
+    agent_runs?: boolean | MeetWise$agent_runsArgs<ExtArgs>
     author?: boolean | UserDefaultArgs<ExtArgs>
     _count?: boolean | MeetWiseCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["meetWise"]>
@@ -7211,6 +7875,7 @@ export namespace Prisma {
   export type MeetWiseOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name_document" | "author_id" | "text" | "pdf_path" | "is_deleted" | "created_at" | "updated_at" | "deleted_at", ExtArgs["result"]["meetWise"]>
   export type MeetWiseInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     document_histories?: boolean | MeetWise$document_historiesArgs<ExtArgs>
+    agent_runs?: boolean | MeetWise$agent_runsArgs<ExtArgs>
     author?: boolean | UserDefaultArgs<ExtArgs>
     _count?: boolean | MeetWiseCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -7225,6 +7890,7 @@ export namespace Prisma {
     name: "MeetWise"
     objects: {
       document_histories: Prisma.$DocumentHistoryPayload<ExtArgs>[]
+      agent_runs: Prisma.$AgentRunPayload<ExtArgs>[]
       author: Prisma.$UserPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -7632,6 +8298,7 @@ export namespace Prisma {
   export interface Prisma__MeetWiseClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     document_histories<T extends MeetWise$document_historiesArgs<ExtArgs> = {}>(args?: Subset<T, MeetWise$document_historiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    agent_runs<T extends MeetWise$agent_runsArgs<ExtArgs> = {}>(args?: Subset<T, MeetWise$agent_runsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     author<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -8093,6 +8760,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: DocumentHistoryScalarFieldEnum | DocumentHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * MeetWise.agent_runs
+   */
+  export type MeetWise$agent_runsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentRun
+     */
+    select?: AgentRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentRun
+     */
+    omit?: AgentRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentRunInclude<ExtArgs> | null
+    where?: AgentRunWhereInput
+    orderBy?: AgentRunOrderByWithRelationInput | AgentRunOrderByWithRelationInput[]
+    cursor?: AgentRunWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AgentRunScalarFieldEnum | AgentRunScalarFieldEnum[]
   }
 
   /**
@@ -11466,6 +12157,7 @@ export namespace Prisma {
     due_date: Date | null
     assignee_id: string | null
     created_by_id: string | null
+    blocked_by_id: string | null
     is_deleted: boolean | null
     deleted_at: Date | null
     created_at: Date | null
@@ -11482,6 +12174,7 @@ export namespace Prisma {
     due_date: Date | null
     assignee_id: string | null
     created_by_id: string | null
+    blocked_by_id: string | null
     is_deleted: boolean | null
     deleted_at: Date | null
     created_at: Date | null
@@ -11498,6 +12191,7 @@ export namespace Prisma {
     due_date: number
     assignee_id: number
     created_by_id: number
+    blocked_by_id: number
     is_deleted: number
     deleted_at: number
     created_at: number
@@ -11516,6 +12210,7 @@ export namespace Prisma {
     due_date?: true
     assignee_id?: true
     created_by_id?: true
+    blocked_by_id?: true
     is_deleted?: true
     deleted_at?: true
     created_at?: true
@@ -11532,6 +12227,7 @@ export namespace Prisma {
     due_date?: true
     assignee_id?: true
     created_by_id?: true
+    blocked_by_id?: true
     is_deleted?: true
     deleted_at?: true
     created_at?: true
@@ -11548,6 +12244,7 @@ export namespace Prisma {
     due_date?: true
     assignee_id?: true
     created_by_id?: true
+    blocked_by_id?: true
     is_deleted?: true
     deleted_at?: true
     created_at?: true
@@ -11637,6 +12334,7 @@ export namespace Prisma {
     due_date: Date | null
     assignee_id: string | null
     created_by_id: string
+    blocked_by_id: string | null
     is_deleted: boolean
     deleted_at: Date | null
     created_at: Date
@@ -11670,12 +12368,15 @@ export namespace Prisma {
     due_date?: boolean
     assignee_id?: boolean
     created_by_id?: boolean
+    blocked_by_id?: boolean
     is_deleted?: boolean
     deleted_at?: boolean
     created_at?: boolean
     updated_at?: boolean
     assignee?: boolean | FollowUp$assigneeArgs<ExtArgs>
     created_by?: boolean | UserDefaultArgs<ExtArgs>
+    blocked_by?: boolean | FollowUp$blocked_byArgs<ExtArgs>
+    blocking?: boolean | FollowUp$blockingArgs<ExtArgs>
     tasks?: boolean | FollowUp$tasksArgs<ExtArgs>
     _count?: boolean | FollowUpCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["followUp"]>
@@ -11690,12 +12391,14 @@ export namespace Prisma {
     due_date?: boolean
     assignee_id?: boolean
     created_by_id?: boolean
+    blocked_by_id?: boolean
     is_deleted?: boolean
     deleted_at?: boolean
     created_at?: boolean
     updated_at?: boolean
     assignee?: boolean | FollowUp$assigneeArgs<ExtArgs>
     created_by?: boolean | UserDefaultArgs<ExtArgs>
+    blocked_by?: boolean | FollowUp$blocked_byArgs<ExtArgs>
   }, ExtArgs["result"]["followUp"]>
 
   export type FollowUpSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -11708,12 +12411,14 @@ export namespace Prisma {
     due_date?: boolean
     assignee_id?: boolean
     created_by_id?: boolean
+    blocked_by_id?: boolean
     is_deleted?: boolean
     deleted_at?: boolean
     created_at?: boolean
     updated_at?: boolean
     assignee?: boolean | FollowUp$assigneeArgs<ExtArgs>
     created_by?: boolean | UserDefaultArgs<ExtArgs>
+    blocked_by?: boolean | FollowUp$blocked_byArgs<ExtArgs>
   }, ExtArgs["result"]["followUp"]>
 
   export type FollowUpSelectScalar = {
@@ -11726,26 +12431,31 @@ export namespace Prisma {
     due_date?: boolean
     assignee_id?: boolean
     created_by_id?: boolean
+    blocked_by_id?: boolean
     is_deleted?: boolean
     deleted_at?: boolean
     created_at?: boolean
     updated_at?: boolean
   }
 
-  export type FollowUpOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "meeting_title" | "description" | "priority" | "status" | "due_date" | "assignee_id" | "created_by_id" | "is_deleted" | "deleted_at" | "created_at" | "updated_at", ExtArgs["result"]["followUp"]>
+  export type FollowUpOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "meeting_title" | "description" | "priority" | "status" | "due_date" | "assignee_id" | "created_by_id" | "blocked_by_id" | "is_deleted" | "deleted_at" | "created_at" | "updated_at", ExtArgs["result"]["followUp"]>
   export type FollowUpInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     assignee?: boolean | FollowUp$assigneeArgs<ExtArgs>
     created_by?: boolean | UserDefaultArgs<ExtArgs>
+    blocked_by?: boolean | FollowUp$blocked_byArgs<ExtArgs>
+    blocking?: boolean | FollowUp$blockingArgs<ExtArgs>
     tasks?: boolean | FollowUp$tasksArgs<ExtArgs>
     _count?: boolean | FollowUpCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type FollowUpIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     assignee?: boolean | FollowUp$assigneeArgs<ExtArgs>
     created_by?: boolean | UserDefaultArgs<ExtArgs>
+    blocked_by?: boolean | FollowUp$blocked_byArgs<ExtArgs>
   }
   export type FollowUpIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     assignee?: boolean | FollowUp$assigneeArgs<ExtArgs>
     created_by?: boolean | UserDefaultArgs<ExtArgs>
+    blocked_by?: boolean | FollowUp$blocked_byArgs<ExtArgs>
   }
 
   export type $FollowUpPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -11753,6 +12463,8 @@ export namespace Prisma {
     objects: {
       assignee: Prisma.$UserPayload<ExtArgs> | null
       created_by: Prisma.$UserPayload<ExtArgs>
+      blocked_by: Prisma.$FollowUpPayload<ExtArgs> | null
+      blocking: Prisma.$FollowUpPayload<ExtArgs>[]
       tasks: Prisma.$TaskPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -11765,6 +12477,7 @@ export namespace Prisma {
       due_date: Date | null
       assignee_id: string | null
       created_by_id: string
+      blocked_by_id: string | null
       is_deleted: boolean
       deleted_at: Date | null
       created_at: Date
@@ -12165,6 +12878,8 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     assignee<T extends FollowUp$assigneeArgs<ExtArgs> = {}>(args?: Subset<T, FollowUp$assigneeArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     created_by<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    blocked_by<T extends FollowUp$blocked_byArgs<ExtArgs> = {}>(args?: Subset<T, FollowUp$blocked_byArgs<ExtArgs>>): Prisma__FollowUpClient<$Result.GetResult<Prisma.$FollowUpPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    blocking<T extends FollowUp$blockingArgs<ExtArgs> = {}>(args?: Subset<T, FollowUp$blockingArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FollowUpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tasks<T extends FollowUp$tasksArgs<ExtArgs> = {}>(args?: Subset<T, FollowUp$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -12204,6 +12919,7 @@ export namespace Prisma {
     readonly due_date: FieldRef<"FollowUp", 'DateTime'>
     readonly assignee_id: FieldRef<"FollowUp", 'String'>
     readonly created_by_id: FieldRef<"FollowUp", 'String'>
+    readonly blocked_by_id: FieldRef<"FollowUp", 'String'>
     readonly is_deleted: FieldRef<"FollowUp", 'Boolean'>
     readonly deleted_at: FieldRef<"FollowUp", 'DateTime'>
     readonly created_at: FieldRef<"FollowUp", 'DateTime'>
@@ -12625,6 +13341,49 @@ export namespace Prisma {
      */
     include?: UserInclude<ExtArgs> | null
     where?: UserWhereInput
+  }
+
+  /**
+   * FollowUp.blocked_by
+   */
+  export type FollowUp$blocked_byArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FollowUp
+     */
+    select?: FollowUpSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FollowUp
+     */
+    omit?: FollowUpOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FollowUpInclude<ExtArgs> | null
+    where?: FollowUpWhereInput
+  }
+
+  /**
+   * FollowUp.blocking
+   */
+  export type FollowUp$blockingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FollowUp
+     */
+    select?: FollowUpSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FollowUp
+     */
+    omit?: FollowUpOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FollowUpInclude<ExtArgs> | null
+    where?: FollowUpWhereInput
+    orderBy?: FollowUpOrderByWithRelationInput | FollowUpOrderByWithRelationInput[]
+    cursor?: FollowUpWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FollowUpScalarFieldEnum | FollowUpScalarFieldEnum[]
   }
 
   /**
@@ -17109,6 +17868,4959 @@ export namespace Prisma {
 
 
   /**
+   * Model AgentRun
+   */
+
+  export type AggregateAgentRun = {
+    _count: AgentRunCountAggregateOutputType | null
+    _min: AgentRunMinAggregateOutputType | null
+    _max: AgentRunMaxAggregateOutputType | null
+  }
+
+  export type AgentRunMinAggregateOutputType = {
+    id: string | null
+    meetwise_id: string | null
+    triggered_by_id: string | null
+    meeting_title: string | null
+    source_type: string | null
+    model_used: string | null
+    status: $Enums.AgentRunStatus | null
+    created_at: Date | null
+    updated_at: Date | null
+    executed_at: Date | null
+  }
+
+  export type AgentRunMaxAggregateOutputType = {
+    id: string | null
+    meetwise_id: string | null
+    triggered_by_id: string | null
+    meeting_title: string | null
+    source_type: string | null
+    model_used: string | null
+    status: $Enums.AgentRunStatus | null
+    created_at: Date | null
+    updated_at: Date | null
+    executed_at: Date | null
+  }
+
+  export type AgentRunCountAggregateOutputType = {
+    id: number
+    meetwise_id: number
+    triggered_by_id: number
+    meeting_title: number
+    source_type: number
+    model_used: number
+    reasoning_trace: number
+    status: number
+    created_at: number
+    updated_at: number
+    executed_at: number
+    _all: number
+  }
+
+
+  export type AgentRunMinAggregateInputType = {
+    id?: true
+    meetwise_id?: true
+    triggered_by_id?: true
+    meeting_title?: true
+    source_type?: true
+    model_used?: true
+    status?: true
+    created_at?: true
+    updated_at?: true
+    executed_at?: true
+  }
+
+  export type AgentRunMaxAggregateInputType = {
+    id?: true
+    meetwise_id?: true
+    triggered_by_id?: true
+    meeting_title?: true
+    source_type?: true
+    model_used?: true
+    status?: true
+    created_at?: true
+    updated_at?: true
+    executed_at?: true
+  }
+
+  export type AgentRunCountAggregateInputType = {
+    id?: true
+    meetwise_id?: true
+    triggered_by_id?: true
+    meeting_title?: true
+    source_type?: true
+    model_used?: true
+    reasoning_trace?: true
+    status?: true
+    created_at?: true
+    updated_at?: true
+    executed_at?: true
+    _all?: true
+  }
+
+  export type AgentRunAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AgentRun to aggregate.
+     */
+    where?: AgentRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AgentRuns to fetch.
+     */
+    orderBy?: AgentRunOrderByWithRelationInput | AgentRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AgentRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AgentRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AgentRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AgentRuns
+    **/
+    _count?: true | AgentRunCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AgentRunMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AgentRunMaxAggregateInputType
+  }
+
+  export type GetAgentRunAggregateType<T extends AgentRunAggregateArgs> = {
+        [P in keyof T & keyof AggregateAgentRun]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAgentRun[P]>
+      : GetScalarType<T[P], AggregateAgentRun[P]>
+  }
+
+
+
+
+  export type AgentRunGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AgentRunWhereInput
+    orderBy?: AgentRunOrderByWithAggregationInput | AgentRunOrderByWithAggregationInput[]
+    by: AgentRunScalarFieldEnum[] | AgentRunScalarFieldEnum
+    having?: AgentRunScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AgentRunCountAggregateInputType | true
+    _min?: AgentRunMinAggregateInputType
+    _max?: AgentRunMaxAggregateInputType
+  }
+
+  export type AgentRunGroupByOutputType = {
+    id: string
+    meetwise_id: string | null
+    triggered_by_id: string
+    meeting_title: string
+    source_type: string
+    model_used: string
+    reasoning_trace: JsonValue
+    status: $Enums.AgentRunStatus
+    created_at: Date
+    updated_at: Date
+    executed_at: Date | null
+    _count: AgentRunCountAggregateOutputType | null
+    _min: AgentRunMinAggregateOutputType | null
+    _max: AgentRunMaxAggregateOutputType | null
+  }
+
+  type GetAgentRunGroupByPayload<T extends AgentRunGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AgentRunGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AgentRunGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AgentRunGroupByOutputType[P]>
+            : GetScalarType<T[P], AgentRunGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AgentRunSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    meetwise_id?: boolean
+    triggered_by_id?: boolean
+    meeting_title?: boolean
+    source_type?: boolean
+    model_used?: boolean
+    reasoning_trace?: boolean
+    status?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    executed_at?: boolean
+    meetwise?: boolean | AgentRun$meetwiseArgs<ExtArgs>
+    triggered_by?: boolean | UserDefaultArgs<ExtArgs>
+    proposals?: boolean | AgentRun$proposalsArgs<ExtArgs>
+    decisions?: boolean | AgentRun$decisionsArgs<ExtArgs>
+    issues?: boolean | AgentRun$issuesArgs<ExtArgs>
+    _count?: boolean | AgentRunCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["agentRun"]>
+
+  export type AgentRunSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    meetwise_id?: boolean
+    triggered_by_id?: boolean
+    meeting_title?: boolean
+    source_type?: boolean
+    model_used?: boolean
+    reasoning_trace?: boolean
+    status?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    executed_at?: boolean
+    meetwise?: boolean | AgentRun$meetwiseArgs<ExtArgs>
+    triggered_by?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["agentRun"]>
+
+  export type AgentRunSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    meetwise_id?: boolean
+    triggered_by_id?: boolean
+    meeting_title?: boolean
+    source_type?: boolean
+    model_used?: boolean
+    reasoning_trace?: boolean
+    status?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    executed_at?: boolean
+    meetwise?: boolean | AgentRun$meetwiseArgs<ExtArgs>
+    triggered_by?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["agentRun"]>
+
+  export type AgentRunSelectScalar = {
+    id?: boolean
+    meetwise_id?: boolean
+    triggered_by_id?: boolean
+    meeting_title?: boolean
+    source_type?: boolean
+    model_used?: boolean
+    reasoning_trace?: boolean
+    status?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    executed_at?: boolean
+  }
+
+  export type AgentRunOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "meetwise_id" | "triggered_by_id" | "meeting_title" | "source_type" | "model_used" | "reasoning_trace" | "status" | "created_at" | "updated_at" | "executed_at", ExtArgs["result"]["agentRun"]>
+  export type AgentRunInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    meetwise?: boolean | AgentRun$meetwiseArgs<ExtArgs>
+    triggered_by?: boolean | UserDefaultArgs<ExtArgs>
+    proposals?: boolean | AgentRun$proposalsArgs<ExtArgs>
+    decisions?: boolean | AgentRun$decisionsArgs<ExtArgs>
+    issues?: boolean | AgentRun$issuesArgs<ExtArgs>
+    _count?: boolean | AgentRunCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type AgentRunIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    meetwise?: boolean | AgentRun$meetwiseArgs<ExtArgs>
+    triggered_by?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AgentRunIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    meetwise?: boolean | AgentRun$meetwiseArgs<ExtArgs>
+    triggered_by?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $AgentRunPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AgentRun"
+    objects: {
+      meetwise: Prisma.$MeetWisePayload<ExtArgs> | null
+      triggered_by: Prisma.$UserPayload<ExtArgs>
+      proposals: Prisma.$AgentActionProposalPayload<ExtArgs>[]
+      decisions: Prisma.$MeetingDecisionPayload<ExtArgs>[]
+      issues: Prisma.$UnresolvedIssuePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      meetwise_id: string | null
+      triggered_by_id: string
+      meeting_title: string
+      source_type: string
+      model_used: string
+      reasoning_trace: Prisma.JsonValue
+      status: $Enums.AgentRunStatus
+      created_at: Date
+      updated_at: Date
+      executed_at: Date | null
+    }, ExtArgs["result"]["agentRun"]>
+    composites: {}
+  }
+
+  type AgentRunGetPayload<S extends boolean | null | undefined | AgentRunDefaultArgs> = $Result.GetResult<Prisma.$AgentRunPayload, S>
+
+  type AgentRunCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AgentRunFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AgentRunCountAggregateInputType | true
+    }
+
+  export interface AgentRunDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AgentRun'], meta: { name: 'AgentRun' } }
+    /**
+     * Find zero or one AgentRun that matches the filter.
+     * @param {AgentRunFindUniqueArgs} args - Arguments to find a AgentRun
+     * @example
+     * // Get one AgentRun
+     * const agentRun = await prisma.agentRun.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AgentRunFindUniqueArgs>(args: SelectSubset<T, AgentRunFindUniqueArgs<ExtArgs>>): Prisma__AgentRunClient<$Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AgentRun that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AgentRunFindUniqueOrThrowArgs} args - Arguments to find a AgentRun
+     * @example
+     * // Get one AgentRun
+     * const agentRun = await prisma.agentRun.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AgentRunFindUniqueOrThrowArgs>(args: SelectSubset<T, AgentRunFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AgentRunClient<$Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AgentRun that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentRunFindFirstArgs} args - Arguments to find a AgentRun
+     * @example
+     * // Get one AgentRun
+     * const agentRun = await prisma.agentRun.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AgentRunFindFirstArgs>(args?: SelectSubset<T, AgentRunFindFirstArgs<ExtArgs>>): Prisma__AgentRunClient<$Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AgentRun that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentRunFindFirstOrThrowArgs} args - Arguments to find a AgentRun
+     * @example
+     * // Get one AgentRun
+     * const agentRun = await prisma.agentRun.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AgentRunFindFirstOrThrowArgs>(args?: SelectSubset<T, AgentRunFindFirstOrThrowArgs<ExtArgs>>): Prisma__AgentRunClient<$Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AgentRuns that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentRunFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AgentRuns
+     * const agentRuns = await prisma.agentRun.findMany()
+     * 
+     * // Get first 10 AgentRuns
+     * const agentRuns = await prisma.agentRun.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const agentRunWithIdOnly = await prisma.agentRun.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AgentRunFindManyArgs>(args?: SelectSubset<T, AgentRunFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AgentRun.
+     * @param {AgentRunCreateArgs} args - Arguments to create a AgentRun.
+     * @example
+     * // Create one AgentRun
+     * const AgentRun = await prisma.agentRun.create({
+     *   data: {
+     *     // ... data to create a AgentRun
+     *   }
+     * })
+     * 
+     */
+    create<T extends AgentRunCreateArgs>(args: SelectSubset<T, AgentRunCreateArgs<ExtArgs>>): Prisma__AgentRunClient<$Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AgentRuns.
+     * @param {AgentRunCreateManyArgs} args - Arguments to create many AgentRuns.
+     * @example
+     * // Create many AgentRuns
+     * const agentRun = await prisma.agentRun.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AgentRunCreateManyArgs>(args?: SelectSubset<T, AgentRunCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AgentRuns and returns the data saved in the database.
+     * @param {AgentRunCreateManyAndReturnArgs} args - Arguments to create many AgentRuns.
+     * @example
+     * // Create many AgentRuns
+     * const agentRun = await prisma.agentRun.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AgentRuns and only return the `id`
+     * const agentRunWithIdOnly = await prisma.agentRun.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AgentRunCreateManyAndReturnArgs>(args?: SelectSubset<T, AgentRunCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AgentRun.
+     * @param {AgentRunDeleteArgs} args - Arguments to delete one AgentRun.
+     * @example
+     * // Delete one AgentRun
+     * const AgentRun = await prisma.agentRun.delete({
+     *   where: {
+     *     // ... filter to delete one AgentRun
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AgentRunDeleteArgs>(args: SelectSubset<T, AgentRunDeleteArgs<ExtArgs>>): Prisma__AgentRunClient<$Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AgentRun.
+     * @param {AgentRunUpdateArgs} args - Arguments to update one AgentRun.
+     * @example
+     * // Update one AgentRun
+     * const agentRun = await prisma.agentRun.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AgentRunUpdateArgs>(args: SelectSubset<T, AgentRunUpdateArgs<ExtArgs>>): Prisma__AgentRunClient<$Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AgentRuns.
+     * @param {AgentRunDeleteManyArgs} args - Arguments to filter AgentRuns to delete.
+     * @example
+     * // Delete a few AgentRuns
+     * const { count } = await prisma.agentRun.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AgentRunDeleteManyArgs>(args?: SelectSubset<T, AgentRunDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AgentRuns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentRunUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AgentRuns
+     * const agentRun = await prisma.agentRun.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AgentRunUpdateManyArgs>(args: SelectSubset<T, AgentRunUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AgentRuns and returns the data updated in the database.
+     * @param {AgentRunUpdateManyAndReturnArgs} args - Arguments to update many AgentRuns.
+     * @example
+     * // Update many AgentRuns
+     * const agentRun = await prisma.agentRun.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AgentRuns and only return the `id`
+     * const agentRunWithIdOnly = await prisma.agentRun.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AgentRunUpdateManyAndReturnArgs>(args: SelectSubset<T, AgentRunUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AgentRun.
+     * @param {AgentRunUpsertArgs} args - Arguments to update or create a AgentRun.
+     * @example
+     * // Update or create a AgentRun
+     * const agentRun = await prisma.agentRun.upsert({
+     *   create: {
+     *     // ... data to create a AgentRun
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AgentRun we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AgentRunUpsertArgs>(args: SelectSubset<T, AgentRunUpsertArgs<ExtArgs>>): Prisma__AgentRunClient<$Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AgentRuns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentRunCountArgs} args - Arguments to filter AgentRuns to count.
+     * @example
+     * // Count the number of AgentRuns
+     * const count = await prisma.agentRun.count({
+     *   where: {
+     *     // ... the filter for the AgentRuns we want to count
+     *   }
+     * })
+    **/
+    count<T extends AgentRunCountArgs>(
+      args?: Subset<T, AgentRunCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AgentRunCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AgentRun.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentRunAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AgentRunAggregateArgs>(args: Subset<T, AgentRunAggregateArgs>): Prisma.PrismaPromise<GetAgentRunAggregateType<T>>
+
+    /**
+     * Group by AgentRun.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentRunGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AgentRunGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AgentRunGroupByArgs['orderBy'] }
+        : { orderBy?: AgentRunGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AgentRunGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAgentRunGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AgentRun model
+   */
+  readonly fields: AgentRunFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AgentRun.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AgentRunClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    meetwise<T extends AgentRun$meetwiseArgs<ExtArgs> = {}>(args?: Subset<T, AgentRun$meetwiseArgs<ExtArgs>>): Prisma__MeetWiseClient<$Result.GetResult<Prisma.$MeetWisePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    triggered_by<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    proposals<T extends AgentRun$proposalsArgs<ExtArgs> = {}>(args?: Subset<T, AgentRun$proposalsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentActionProposalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    decisions<T extends AgentRun$decisionsArgs<ExtArgs> = {}>(args?: Subset<T, AgentRun$decisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MeetingDecisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    issues<T extends AgentRun$issuesArgs<ExtArgs> = {}>(args?: Subset<T, AgentRun$issuesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UnresolvedIssuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AgentRun model
+   */
+  interface AgentRunFieldRefs {
+    readonly id: FieldRef<"AgentRun", 'String'>
+    readonly meetwise_id: FieldRef<"AgentRun", 'String'>
+    readonly triggered_by_id: FieldRef<"AgentRun", 'String'>
+    readonly meeting_title: FieldRef<"AgentRun", 'String'>
+    readonly source_type: FieldRef<"AgentRun", 'String'>
+    readonly model_used: FieldRef<"AgentRun", 'String'>
+    readonly reasoning_trace: FieldRef<"AgentRun", 'Json'>
+    readonly status: FieldRef<"AgentRun", 'AgentRunStatus'>
+    readonly created_at: FieldRef<"AgentRun", 'DateTime'>
+    readonly updated_at: FieldRef<"AgentRun", 'DateTime'>
+    readonly executed_at: FieldRef<"AgentRun", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AgentRun findUnique
+   */
+  export type AgentRunFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentRun
+     */
+    select?: AgentRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentRun
+     */
+    omit?: AgentRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentRunInclude<ExtArgs> | null
+    /**
+     * Filter, which AgentRun to fetch.
+     */
+    where: AgentRunWhereUniqueInput
+  }
+
+  /**
+   * AgentRun findUniqueOrThrow
+   */
+  export type AgentRunFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentRun
+     */
+    select?: AgentRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentRun
+     */
+    omit?: AgentRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentRunInclude<ExtArgs> | null
+    /**
+     * Filter, which AgentRun to fetch.
+     */
+    where: AgentRunWhereUniqueInput
+  }
+
+  /**
+   * AgentRun findFirst
+   */
+  export type AgentRunFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentRun
+     */
+    select?: AgentRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentRun
+     */
+    omit?: AgentRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentRunInclude<ExtArgs> | null
+    /**
+     * Filter, which AgentRun to fetch.
+     */
+    where?: AgentRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AgentRuns to fetch.
+     */
+    orderBy?: AgentRunOrderByWithRelationInput | AgentRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AgentRuns.
+     */
+    cursor?: AgentRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AgentRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AgentRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AgentRuns.
+     */
+    distinct?: AgentRunScalarFieldEnum | AgentRunScalarFieldEnum[]
+  }
+
+  /**
+   * AgentRun findFirstOrThrow
+   */
+  export type AgentRunFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentRun
+     */
+    select?: AgentRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentRun
+     */
+    omit?: AgentRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentRunInclude<ExtArgs> | null
+    /**
+     * Filter, which AgentRun to fetch.
+     */
+    where?: AgentRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AgentRuns to fetch.
+     */
+    orderBy?: AgentRunOrderByWithRelationInput | AgentRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AgentRuns.
+     */
+    cursor?: AgentRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AgentRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AgentRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AgentRuns.
+     */
+    distinct?: AgentRunScalarFieldEnum | AgentRunScalarFieldEnum[]
+  }
+
+  /**
+   * AgentRun findMany
+   */
+  export type AgentRunFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentRun
+     */
+    select?: AgentRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentRun
+     */
+    omit?: AgentRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentRunInclude<ExtArgs> | null
+    /**
+     * Filter, which AgentRuns to fetch.
+     */
+    where?: AgentRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AgentRuns to fetch.
+     */
+    orderBy?: AgentRunOrderByWithRelationInput | AgentRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AgentRuns.
+     */
+    cursor?: AgentRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AgentRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AgentRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AgentRuns.
+     */
+    distinct?: AgentRunScalarFieldEnum | AgentRunScalarFieldEnum[]
+  }
+
+  /**
+   * AgentRun create
+   */
+  export type AgentRunCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentRun
+     */
+    select?: AgentRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentRun
+     */
+    omit?: AgentRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentRunInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AgentRun.
+     */
+    data: XOR<AgentRunCreateInput, AgentRunUncheckedCreateInput>
+  }
+
+  /**
+   * AgentRun createMany
+   */
+  export type AgentRunCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AgentRuns.
+     */
+    data: AgentRunCreateManyInput | AgentRunCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AgentRun createManyAndReturn
+   */
+  export type AgentRunCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentRun
+     */
+    select?: AgentRunSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentRun
+     */
+    omit?: AgentRunOmit<ExtArgs> | null
+    /**
+     * The data used to create many AgentRuns.
+     */
+    data: AgentRunCreateManyInput | AgentRunCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentRunIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AgentRun update
+   */
+  export type AgentRunUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentRun
+     */
+    select?: AgentRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentRun
+     */
+    omit?: AgentRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentRunInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AgentRun.
+     */
+    data: XOR<AgentRunUpdateInput, AgentRunUncheckedUpdateInput>
+    /**
+     * Choose, which AgentRun to update.
+     */
+    where: AgentRunWhereUniqueInput
+  }
+
+  /**
+   * AgentRun updateMany
+   */
+  export type AgentRunUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AgentRuns.
+     */
+    data: XOR<AgentRunUpdateManyMutationInput, AgentRunUncheckedUpdateManyInput>
+    /**
+     * Filter which AgentRuns to update
+     */
+    where?: AgentRunWhereInput
+    /**
+     * Limit how many AgentRuns to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AgentRun updateManyAndReturn
+   */
+  export type AgentRunUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentRun
+     */
+    select?: AgentRunSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentRun
+     */
+    omit?: AgentRunOmit<ExtArgs> | null
+    /**
+     * The data used to update AgentRuns.
+     */
+    data: XOR<AgentRunUpdateManyMutationInput, AgentRunUncheckedUpdateManyInput>
+    /**
+     * Filter which AgentRuns to update
+     */
+    where?: AgentRunWhereInput
+    /**
+     * Limit how many AgentRuns to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentRunIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AgentRun upsert
+   */
+  export type AgentRunUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentRun
+     */
+    select?: AgentRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentRun
+     */
+    omit?: AgentRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentRunInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AgentRun to update in case it exists.
+     */
+    where: AgentRunWhereUniqueInput
+    /**
+     * In case the AgentRun found by the `where` argument doesn't exist, create a new AgentRun with this data.
+     */
+    create: XOR<AgentRunCreateInput, AgentRunUncheckedCreateInput>
+    /**
+     * In case the AgentRun was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AgentRunUpdateInput, AgentRunUncheckedUpdateInput>
+  }
+
+  /**
+   * AgentRun delete
+   */
+  export type AgentRunDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentRun
+     */
+    select?: AgentRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentRun
+     */
+    omit?: AgentRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentRunInclude<ExtArgs> | null
+    /**
+     * Filter which AgentRun to delete.
+     */
+    where: AgentRunWhereUniqueInput
+  }
+
+  /**
+   * AgentRun deleteMany
+   */
+  export type AgentRunDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AgentRuns to delete
+     */
+    where?: AgentRunWhereInput
+    /**
+     * Limit how many AgentRuns to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AgentRun.meetwise
+   */
+  export type AgentRun$meetwiseArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetWise
+     */
+    select?: MeetWiseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetWise
+     */
+    omit?: MeetWiseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetWiseInclude<ExtArgs> | null
+    where?: MeetWiseWhereInput
+  }
+
+  /**
+   * AgentRun.proposals
+   */
+  export type AgentRun$proposalsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentActionProposal
+     */
+    select?: AgentActionProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentActionProposal
+     */
+    omit?: AgentActionProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentActionProposalInclude<ExtArgs> | null
+    where?: AgentActionProposalWhereInput
+    orderBy?: AgentActionProposalOrderByWithRelationInput | AgentActionProposalOrderByWithRelationInput[]
+    cursor?: AgentActionProposalWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AgentActionProposalScalarFieldEnum | AgentActionProposalScalarFieldEnum[]
+  }
+
+  /**
+   * AgentRun.decisions
+   */
+  export type AgentRun$decisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingDecision
+     */
+    select?: MeetingDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingDecision
+     */
+    omit?: MeetingDecisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingDecisionInclude<ExtArgs> | null
+    where?: MeetingDecisionWhereInput
+    orderBy?: MeetingDecisionOrderByWithRelationInput | MeetingDecisionOrderByWithRelationInput[]
+    cursor?: MeetingDecisionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MeetingDecisionScalarFieldEnum | MeetingDecisionScalarFieldEnum[]
+  }
+
+  /**
+   * AgentRun.issues
+   */
+  export type AgentRun$issuesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UnresolvedIssue
+     */
+    select?: UnresolvedIssueSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnresolvedIssue
+     */
+    omit?: UnresolvedIssueOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UnresolvedIssueInclude<ExtArgs> | null
+    where?: UnresolvedIssueWhereInput
+    orderBy?: UnresolvedIssueOrderByWithRelationInput | UnresolvedIssueOrderByWithRelationInput[]
+    cursor?: UnresolvedIssueWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UnresolvedIssueScalarFieldEnum | UnresolvedIssueScalarFieldEnum[]
+  }
+
+  /**
+   * AgentRun without action
+   */
+  export type AgentRunDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentRun
+     */
+    select?: AgentRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentRun
+     */
+    omit?: AgentRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentRunInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model MeetingDecision
+   */
+
+  export type AggregateMeetingDecision = {
+    _count: MeetingDecisionCountAggregateOutputType | null
+    _avg: MeetingDecisionAvgAggregateOutputType | null
+    _sum: MeetingDecisionSumAggregateOutputType | null
+    _min: MeetingDecisionMinAggregateOutputType | null
+    _max: MeetingDecisionMaxAggregateOutputType | null
+  }
+
+  export type MeetingDecisionAvgAggregateOutputType = {
+    confidence_score: number | null
+  }
+
+  export type MeetingDecisionSumAggregateOutputType = {
+    confidence_score: number | null
+  }
+
+  export type MeetingDecisionMinAggregateOutputType = {
+    id: string | null
+    agent_run_id: string | null
+    title: string | null
+    summary: string | null
+    transcript_quote: string | null
+    speaker_name: string | null
+    confidence_score: number | null
+    decision: $Enums.ProposalDecision | null
+    review_comment: string | null
+    reviewed_by_id: string | null
+    reviewed_at: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type MeetingDecisionMaxAggregateOutputType = {
+    id: string | null
+    agent_run_id: string | null
+    title: string | null
+    summary: string | null
+    transcript_quote: string | null
+    speaker_name: string | null
+    confidence_score: number | null
+    decision: $Enums.ProposalDecision | null
+    review_comment: string | null
+    reviewed_by_id: string | null
+    reviewed_at: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type MeetingDecisionCountAggregateOutputType = {
+    id: number
+    agent_run_id: number
+    title: number
+    summary: number
+    transcript_quote: number
+    speaker_name: number
+    confidence_score: number
+    decision: number
+    review_comment: number
+    reviewed_by_id: number
+    reviewed_at: number
+    created_at: number
+    updated_at: number
+    _all: number
+  }
+
+
+  export type MeetingDecisionAvgAggregateInputType = {
+    confidence_score?: true
+  }
+
+  export type MeetingDecisionSumAggregateInputType = {
+    confidence_score?: true
+  }
+
+  export type MeetingDecisionMinAggregateInputType = {
+    id?: true
+    agent_run_id?: true
+    title?: true
+    summary?: true
+    transcript_quote?: true
+    speaker_name?: true
+    confidence_score?: true
+    decision?: true
+    review_comment?: true
+    reviewed_by_id?: true
+    reviewed_at?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type MeetingDecisionMaxAggregateInputType = {
+    id?: true
+    agent_run_id?: true
+    title?: true
+    summary?: true
+    transcript_quote?: true
+    speaker_name?: true
+    confidence_score?: true
+    decision?: true
+    review_comment?: true
+    reviewed_by_id?: true
+    reviewed_at?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type MeetingDecisionCountAggregateInputType = {
+    id?: true
+    agent_run_id?: true
+    title?: true
+    summary?: true
+    transcript_quote?: true
+    speaker_name?: true
+    confidence_score?: true
+    decision?: true
+    review_comment?: true
+    reviewed_by_id?: true
+    reviewed_at?: true
+    created_at?: true
+    updated_at?: true
+    _all?: true
+  }
+
+  export type MeetingDecisionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MeetingDecision to aggregate.
+     */
+    where?: MeetingDecisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MeetingDecisions to fetch.
+     */
+    orderBy?: MeetingDecisionOrderByWithRelationInput | MeetingDecisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MeetingDecisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MeetingDecisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MeetingDecisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MeetingDecisions
+    **/
+    _count?: true | MeetingDecisionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MeetingDecisionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MeetingDecisionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MeetingDecisionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MeetingDecisionMaxAggregateInputType
+  }
+
+  export type GetMeetingDecisionAggregateType<T extends MeetingDecisionAggregateArgs> = {
+        [P in keyof T & keyof AggregateMeetingDecision]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMeetingDecision[P]>
+      : GetScalarType<T[P], AggregateMeetingDecision[P]>
+  }
+
+
+
+
+  export type MeetingDecisionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MeetingDecisionWhereInput
+    orderBy?: MeetingDecisionOrderByWithAggregationInput | MeetingDecisionOrderByWithAggregationInput[]
+    by: MeetingDecisionScalarFieldEnum[] | MeetingDecisionScalarFieldEnum
+    having?: MeetingDecisionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MeetingDecisionCountAggregateInputType | true
+    _avg?: MeetingDecisionAvgAggregateInputType
+    _sum?: MeetingDecisionSumAggregateInputType
+    _min?: MeetingDecisionMinAggregateInputType
+    _max?: MeetingDecisionMaxAggregateInputType
+  }
+
+  export type MeetingDecisionGroupByOutputType = {
+    id: string
+    agent_run_id: string
+    title: string
+    summary: string
+    transcript_quote: string | null
+    speaker_name: string | null
+    confidence_score: number
+    decision: $Enums.ProposalDecision
+    review_comment: string | null
+    reviewed_by_id: string | null
+    reviewed_at: Date | null
+    created_at: Date
+    updated_at: Date
+    _count: MeetingDecisionCountAggregateOutputType | null
+    _avg: MeetingDecisionAvgAggregateOutputType | null
+    _sum: MeetingDecisionSumAggregateOutputType | null
+    _min: MeetingDecisionMinAggregateOutputType | null
+    _max: MeetingDecisionMaxAggregateOutputType | null
+  }
+
+  type GetMeetingDecisionGroupByPayload<T extends MeetingDecisionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MeetingDecisionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MeetingDecisionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MeetingDecisionGroupByOutputType[P]>
+            : GetScalarType<T[P], MeetingDecisionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MeetingDecisionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    agent_run_id?: boolean
+    title?: boolean
+    summary?: boolean
+    transcript_quote?: boolean
+    speaker_name?: boolean
+    confidence_score?: boolean
+    decision?: boolean
+    review_comment?: boolean
+    reviewed_by_id?: boolean
+    reviewed_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    reviewed_by?: boolean | MeetingDecision$reviewed_byArgs<ExtArgs>
+  }, ExtArgs["result"]["meetingDecision"]>
+
+  export type MeetingDecisionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    agent_run_id?: boolean
+    title?: boolean
+    summary?: boolean
+    transcript_quote?: boolean
+    speaker_name?: boolean
+    confidence_score?: boolean
+    decision?: boolean
+    review_comment?: boolean
+    reviewed_by_id?: boolean
+    reviewed_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    reviewed_by?: boolean | MeetingDecision$reviewed_byArgs<ExtArgs>
+  }, ExtArgs["result"]["meetingDecision"]>
+
+  export type MeetingDecisionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    agent_run_id?: boolean
+    title?: boolean
+    summary?: boolean
+    transcript_quote?: boolean
+    speaker_name?: boolean
+    confidence_score?: boolean
+    decision?: boolean
+    review_comment?: boolean
+    reviewed_by_id?: boolean
+    reviewed_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    reviewed_by?: boolean | MeetingDecision$reviewed_byArgs<ExtArgs>
+  }, ExtArgs["result"]["meetingDecision"]>
+
+  export type MeetingDecisionSelectScalar = {
+    id?: boolean
+    agent_run_id?: boolean
+    title?: boolean
+    summary?: boolean
+    transcript_quote?: boolean
+    speaker_name?: boolean
+    confidence_score?: boolean
+    decision?: boolean
+    review_comment?: boolean
+    reviewed_by_id?: boolean
+    reviewed_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }
+
+  export type MeetingDecisionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "agent_run_id" | "title" | "summary" | "transcript_quote" | "speaker_name" | "confidence_score" | "decision" | "review_comment" | "reviewed_by_id" | "reviewed_at" | "created_at" | "updated_at", ExtArgs["result"]["meetingDecision"]>
+  export type MeetingDecisionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    reviewed_by?: boolean | MeetingDecision$reviewed_byArgs<ExtArgs>
+  }
+  export type MeetingDecisionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    reviewed_by?: boolean | MeetingDecision$reviewed_byArgs<ExtArgs>
+  }
+  export type MeetingDecisionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    reviewed_by?: boolean | MeetingDecision$reviewed_byArgs<ExtArgs>
+  }
+
+  export type $MeetingDecisionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MeetingDecision"
+    objects: {
+      agent_run: Prisma.$AgentRunPayload<ExtArgs>
+      reviewed_by: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      agent_run_id: string
+      title: string
+      summary: string
+      transcript_quote: string | null
+      speaker_name: string | null
+      confidence_score: number
+      decision: $Enums.ProposalDecision
+      review_comment: string | null
+      reviewed_by_id: string | null
+      reviewed_at: Date | null
+      created_at: Date
+      updated_at: Date
+    }, ExtArgs["result"]["meetingDecision"]>
+    composites: {}
+  }
+
+  type MeetingDecisionGetPayload<S extends boolean | null | undefined | MeetingDecisionDefaultArgs> = $Result.GetResult<Prisma.$MeetingDecisionPayload, S>
+
+  type MeetingDecisionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MeetingDecisionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MeetingDecisionCountAggregateInputType | true
+    }
+
+  export interface MeetingDecisionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MeetingDecision'], meta: { name: 'MeetingDecision' } }
+    /**
+     * Find zero or one MeetingDecision that matches the filter.
+     * @param {MeetingDecisionFindUniqueArgs} args - Arguments to find a MeetingDecision
+     * @example
+     * // Get one MeetingDecision
+     * const meetingDecision = await prisma.meetingDecision.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MeetingDecisionFindUniqueArgs>(args: SelectSubset<T, MeetingDecisionFindUniqueArgs<ExtArgs>>): Prisma__MeetingDecisionClient<$Result.GetResult<Prisma.$MeetingDecisionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MeetingDecision that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MeetingDecisionFindUniqueOrThrowArgs} args - Arguments to find a MeetingDecision
+     * @example
+     * // Get one MeetingDecision
+     * const meetingDecision = await prisma.meetingDecision.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MeetingDecisionFindUniqueOrThrowArgs>(args: SelectSubset<T, MeetingDecisionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MeetingDecisionClient<$Result.GetResult<Prisma.$MeetingDecisionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MeetingDecision that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingDecisionFindFirstArgs} args - Arguments to find a MeetingDecision
+     * @example
+     * // Get one MeetingDecision
+     * const meetingDecision = await prisma.meetingDecision.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MeetingDecisionFindFirstArgs>(args?: SelectSubset<T, MeetingDecisionFindFirstArgs<ExtArgs>>): Prisma__MeetingDecisionClient<$Result.GetResult<Prisma.$MeetingDecisionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MeetingDecision that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingDecisionFindFirstOrThrowArgs} args - Arguments to find a MeetingDecision
+     * @example
+     * // Get one MeetingDecision
+     * const meetingDecision = await prisma.meetingDecision.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MeetingDecisionFindFirstOrThrowArgs>(args?: SelectSubset<T, MeetingDecisionFindFirstOrThrowArgs<ExtArgs>>): Prisma__MeetingDecisionClient<$Result.GetResult<Prisma.$MeetingDecisionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MeetingDecisions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingDecisionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MeetingDecisions
+     * const meetingDecisions = await prisma.meetingDecision.findMany()
+     * 
+     * // Get first 10 MeetingDecisions
+     * const meetingDecisions = await prisma.meetingDecision.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const meetingDecisionWithIdOnly = await prisma.meetingDecision.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MeetingDecisionFindManyArgs>(args?: SelectSubset<T, MeetingDecisionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MeetingDecisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MeetingDecision.
+     * @param {MeetingDecisionCreateArgs} args - Arguments to create a MeetingDecision.
+     * @example
+     * // Create one MeetingDecision
+     * const MeetingDecision = await prisma.meetingDecision.create({
+     *   data: {
+     *     // ... data to create a MeetingDecision
+     *   }
+     * })
+     * 
+     */
+    create<T extends MeetingDecisionCreateArgs>(args: SelectSubset<T, MeetingDecisionCreateArgs<ExtArgs>>): Prisma__MeetingDecisionClient<$Result.GetResult<Prisma.$MeetingDecisionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MeetingDecisions.
+     * @param {MeetingDecisionCreateManyArgs} args - Arguments to create many MeetingDecisions.
+     * @example
+     * // Create many MeetingDecisions
+     * const meetingDecision = await prisma.meetingDecision.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MeetingDecisionCreateManyArgs>(args?: SelectSubset<T, MeetingDecisionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MeetingDecisions and returns the data saved in the database.
+     * @param {MeetingDecisionCreateManyAndReturnArgs} args - Arguments to create many MeetingDecisions.
+     * @example
+     * // Create many MeetingDecisions
+     * const meetingDecision = await prisma.meetingDecision.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MeetingDecisions and only return the `id`
+     * const meetingDecisionWithIdOnly = await prisma.meetingDecision.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MeetingDecisionCreateManyAndReturnArgs>(args?: SelectSubset<T, MeetingDecisionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MeetingDecisionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MeetingDecision.
+     * @param {MeetingDecisionDeleteArgs} args - Arguments to delete one MeetingDecision.
+     * @example
+     * // Delete one MeetingDecision
+     * const MeetingDecision = await prisma.meetingDecision.delete({
+     *   where: {
+     *     // ... filter to delete one MeetingDecision
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MeetingDecisionDeleteArgs>(args: SelectSubset<T, MeetingDecisionDeleteArgs<ExtArgs>>): Prisma__MeetingDecisionClient<$Result.GetResult<Prisma.$MeetingDecisionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MeetingDecision.
+     * @param {MeetingDecisionUpdateArgs} args - Arguments to update one MeetingDecision.
+     * @example
+     * // Update one MeetingDecision
+     * const meetingDecision = await prisma.meetingDecision.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MeetingDecisionUpdateArgs>(args: SelectSubset<T, MeetingDecisionUpdateArgs<ExtArgs>>): Prisma__MeetingDecisionClient<$Result.GetResult<Prisma.$MeetingDecisionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MeetingDecisions.
+     * @param {MeetingDecisionDeleteManyArgs} args - Arguments to filter MeetingDecisions to delete.
+     * @example
+     * // Delete a few MeetingDecisions
+     * const { count } = await prisma.meetingDecision.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MeetingDecisionDeleteManyArgs>(args?: SelectSubset<T, MeetingDecisionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MeetingDecisions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingDecisionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MeetingDecisions
+     * const meetingDecision = await prisma.meetingDecision.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MeetingDecisionUpdateManyArgs>(args: SelectSubset<T, MeetingDecisionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MeetingDecisions and returns the data updated in the database.
+     * @param {MeetingDecisionUpdateManyAndReturnArgs} args - Arguments to update many MeetingDecisions.
+     * @example
+     * // Update many MeetingDecisions
+     * const meetingDecision = await prisma.meetingDecision.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MeetingDecisions and only return the `id`
+     * const meetingDecisionWithIdOnly = await prisma.meetingDecision.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MeetingDecisionUpdateManyAndReturnArgs>(args: SelectSubset<T, MeetingDecisionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MeetingDecisionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MeetingDecision.
+     * @param {MeetingDecisionUpsertArgs} args - Arguments to update or create a MeetingDecision.
+     * @example
+     * // Update or create a MeetingDecision
+     * const meetingDecision = await prisma.meetingDecision.upsert({
+     *   create: {
+     *     // ... data to create a MeetingDecision
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MeetingDecision we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MeetingDecisionUpsertArgs>(args: SelectSubset<T, MeetingDecisionUpsertArgs<ExtArgs>>): Prisma__MeetingDecisionClient<$Result.GetResult<Prisma.$MeetingDecisionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MeetingDecisions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingDecisionCountArgs} args - Arguments to filter MeetingDecisions to count.
+     * @example
+     * // Count the number of MeetingDecisions
+     * const count = await prisma.meetingDecision.count({
+     *   where: {
+     *     // ... the filter for the MeetingDecisions we want to count
+     *   }
+     * })
+    **/
+    count<T extends MeetingDecisionCountArgs>(
+      args?: Subset<T, MeetingDecisionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MeetingDecisionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MeetingDecision.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingDecisionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MeetingDecisionAggregateArgs>(args: Subset<T, MeetingDecisionAggregateArgs>): Prisma.PrismaPromise<GetMeetingDecisionAggregateType<T>>
+
+    /**
+     * Group by MeetingDecision.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingDecisionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MeetingDecisionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MeetingDecisionGroupByArgs['orderBy'] }
+        : { orderBy?: MeetingDecisionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MeetingDecisionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMeetingDecisionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MeetingDecision model
+   */
+  readonly fields: MeetingDecisionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MeetingDecision.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MeetingDecisionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    agent_run<T extends AgentRunDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AgentRunDefaultArgs<ExtArgs>>): Prisma__AgentRunClient<$Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    reviewed_by<T extends MeetingDecision$reviewed_byArgs<ExtArgs> = {}>(args?: Subset<T, MeetingDecision$reviewed_byArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MeetingDecision model
+   */
+  interface MeetingDecisionFieldRefs {
+    readonly id: FieldRef<"MeetingDecision", 'String'>
+    readonly agent_run_id: FieldRef<"MeetingDecision", 'String'>
+    readonly title: FieldRef<"MeetingDecision", 'String'>
+    readonly summary: FieldRef<"MeetingDecision", 'String'>
+    readonly transcript_quote: FieldRef<"MeetingDecision", 'String'>
+    readonly speaker_name: FieldRef<"MeetingDecision", 'String'>
+    readonly confidence_score: FieldRef<"MeetingDecision", 'Float'>
+    readonly decision: FieldRef<"MeetingDecision", 'ProposalDecision'>
+    readonly review_comment: FieldRef<"MeetingDecision", 'String'>
+    readonly reviewed_by_id: FieldRef<"MeetingDecision", 'String'>
+    readonly reviewed_at: FieldRef<"MeetingDecision", 'DateTime'>
+    readonly created_at: FieldRef<"MeetingDecision", 'DateTime'>
+    readonly updated_at: FieldRef<"MeetingDecision", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MeetingDecision findUnique
+   */
+  export type MeetingDecisionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingDecision
+     */
+    select?: MeetingDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingDecision
+     */
+    omit?: MeetingDecisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingDecisionInclude<ExtArgs> | null
+    /**
+     * Filter, which MeetingDecision to fetch.
+     */
+    where: MeetingDecisionWhereUniqueInput
+  }
+
+  /**
+   * MeetingDecision findUniqueOrThrow
+   */
+  export type MeetingDecisionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingDecision
+     */
+    select?: MeetingDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingDecision
+     */
+    omit?: MeetingDecisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingDecisionInclude<ExtArgs> | null
+    /**
+     * Filter, which MeetingDecision to fetch.
+     */
+    where: MeetingDecisionWhereUniqueInput
+  }
+
+  /**
+   * MeetingDecision findFirst
+   */
+  export type MeetingDecisionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingDecision
+     */
+    select?: MeetingDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingDecision
+     */
+    omit?: MeetingDecisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingDecisionInclude<ExtArgs> | null
+    /**
+     * Filter, which MeetingDecision to fetch.
+     */
+    where?: MeetingDecisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MeetingDecisions to fetch.
+     */
+    orderBy?: MeetingDecisionOrderByWithRelationInput | MeetingDecisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MeetingDecisions.
+     */
+    cursor?: MeetingDecisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MeetingDecisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MeetingDecisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MeetingDecisions.
+     */
+    distinct?: MeetingDecisionScalarFieldEnum | MeetingDecisionScalarFieldEnum[]
+  }
+
+  /**
+   * MeetingDecision findFirstOrThrow
+   */
+  export type MeetingDecisionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingDecision
+     */
+    select?: MeetingDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingDecision
+     */
+    omit?: MeetingDecisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingDecisionInclude<ExtArgs> | null
+    /**
+     * Filter, which MeetingDecision to fetch.
+     */
+    where?: MeetingDecisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MeetingDecisions to fetch.
+     */
+    orderBy?: MeetingDecisionOrderByWithRelationInput | MeetingDecisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MeetingDecisions.
+     */
+    cursor?: MeetingDecisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MeetingDecisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MeetingDecisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MeetingDecisions.
+     */
+    distinct?: MeetingDecisionScalarFieldEnum | MeetingDecisionScalarFieldEnum[]
+  }
+
+  /**
+   * MeetingDecision findMany
+   */
+  export type MeetingDecisionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingDecision
+     */
+    select?: MeetingDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingDecision
+     */
+    omit?: MeetingDecisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingDecisionInclude<ExtArgs> | null
+    /**
+     * Filter, which MeetingDecisions to fetch.
+     */
+    where?: MeetingDecisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MeetingDecisions to fetch.
+     */
+    orderBy?: MeetingDecisionOrderByWithRelationInput | MeetingDecisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MeetingDecisions.
+     */
+    cursor?: MeetingDecisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MeetingDecisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MeetingDecisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MeetingDecisions.
+     */
+    distinct?: MeetingDecisionScalarFieldEnum | MeetingDecisionScalarFieldEnum[]
+  }
+
+  /**
+   * MeetingDecision create
+   */
+  export type MeetingDecisionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingDecision
+     */
+    select?: MeetingDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingDecision
+     */
+    omit?: MeetingDecisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingDecisionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MeetingDecision.
+     */
+    data: XOR<MeetingDecisionCreateInput, MeetingDecisionUncheckedCreateInput>
+  }
+
+  /**
+   * MeetingDecision createMany
+   */
+  export type MeetingDecisionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MeetingDecisions.
+     */
+    data: MeetingDecisionCreateManyInput | MeetingDecisionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MeetingDecision createManyAndReturn
+   */
+  export type MeetingDecisionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingDecision
+     */
+    select?: MeetingDecisionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingDecision
+     */
+    omit?: MeetingDecisionOmit<ExtArgs> | null
+    /**
+     * The data used to create many MeetingDecisions.
+     */
+    data: MeetingDecisionCreateManyInput | MeetingDecisionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingDecisionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MeetingDecision update
+   */
+  export type MeetingDecisionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingDecision
+     */
+    select?: MeetingDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingDecision
+     */
+    omit?: MeetingDecisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingDecisionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MeetingDecision.
+     */
+    data: XOR<MeetingDecisionUpdateInput, MeetingDecisionUncheckedUpdateInput>
+    /**
+     * Choose, which MeetingDecision to update.
+     */
+    where: MeetingDecisionWhereUniqueInput
+  }
+
+  /**
+   * MeetingDecision updateMany
+   */
+  export type MeetingDecisionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MeetingDecisions.
+     */
+    data: XOR<MeetingDecisionUpdateManyMutationInput, MeetingDecisionUncheckedUpdateManyInput>
+    /**
+     * Filter which MeetingDecisions to update
+     */
+    where?: MeetingDecisionWhereInput
+    /**
+     * Limit how many MeetingDecisions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MeetingDecision updateManyAndReturn
+   */
+  export type MeetingDecisionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingDecision
+     */
+    select?: MeetingDecisionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingDecision
+     */
+    omit?: MeetingDecisionOmit<ExtArgs> | null
+    /**
+     * The data used to update MeetingDecisions.
+     */
+    data: XOR<MeetingDecisionUpdateManyMutationInput, MeetingDecisionUncheckedUpdateManyInput>
+    /**
+     * Filter which MeetingDecisions to update
+     */
+    where?: MeetingDecisionWhereInput
+    /**
+     * Limit how many MeetingDecisions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingDecisionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MeetingDecision upsert
+   */
+  export type MeetingDecisionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingDecision
+     */
+    select?: MeetingDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingDecision
+     */
+    omit?: MeetingDecisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingDecisionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MeetingDecision to update in case it exists.
+     */
+    where: MeetingDecisionWhereUniqueInput
+    /**
+     * In case the MeetingDecision found by the `where` argument doesn't exist, create a new MeetingDecision with this data.
+     */
+    create: XOR<MeetingDecisionCreateInput, MeetingDecisionUncheckedCreateInput>
+    /**
+     * In case the MeetingDecision was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MeetingDecisionUpdateInput, MeetingDecisionUncheckedUpdateInput>
+  }
+
+  /**
+   * MeetingDecision delete
+   */
+  export type MeetingDecisionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingDecision
+     */
+    select?: MeetingDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingDecision
+     */
+    omit?: MeetingDecisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingDecisionInclude<ExtArgs> | null
+    /**
+     * Filter which MeetingDecision to delete.
+     */
+    where: MeetingDecisionWhereUniqueInput
+  }
+
+  /**
+   * MeetingDecision deleteMany
+   */
+  export type MeetingDecisionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MeetingDecisions to delete
+     */
+    where?: MeetingDecisionWhereInput
+    /**
+     * Limit how many MeetingDecisions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MeetingDecision.reviewed_by
+   */
+  export type MeetingDecision$reviewed_byArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * MeetingDecision without action
+   */
+  export type MeetingDecisionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingDecision
+     */
+    select?: MeetingDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingDecision
+     */
+    omit?: MeetingDecisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingDecisionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model UnresolvedIssue
+   */
+
+  export type AggregateUnresolvedIssue = {
+    _count: UnresolvedIssueCountAggregateOutputType | null
+    _min: UnresolvedIssueMinAggregateOutputType | null
+    _max: UnresolvedIssueMaxAggregateOutputType | null
+  }
+
+  export type UnresolvedIssueMinAggregateOutputType = {
+    id: string | null
+    agent_run_id: string | null
+    topic: string | null
+    question: string | null
+    transcript_quote: string | null
+    speaker_name: string | null
+    is_resolved: boolean | null
+    resolution_note: string | null
+    resolved_by_id: string | null
+    resolved_at: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type UnresolvedIssueMaxAggregateOutputType = {
+    id: string | null
+    agent_run_id: string | null
+    topic: string | null
+    question: string | null
+    transcript_quote: string | null
+    speaker_name: string | null
+    is_resolved: boolean | null
+    resolution_note: string | null
+    resolved_by_id: string | null
+    resolved_at: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type UnresolvedIssueCountAggregateOutputType = {
+    id: number
+    agent_run_id: number
+    topic: number
+    question: number
+    transcript_quote: number
+    speaker_name: number
+    is_resolved: number
+    resolution_note: number
+    resolved_by_id: number
+    resolved_at: number
+    created_at: number
+    updated_at: number
+    _all: number
+  }
+
+
+  export type UnresolvedIssueMinAggregateInputType = {
+    id?: true
+    agent_run_id?: true
+    topic?: true
+    question?: true
+    transcript_quote?: true
+    speaker_name?: true
+    is_resolved?: true
+    resolution_note?: true
+    resolved_by_id?: true
+    resolved_at?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type UnresolvedIssueMaxAggregateInputType = {
+    id?: true
+    agent_run_id?: true
+    topic?: true
+    question?: true
+    transcript_quote?: true
+    speaker_name?: true
+    is_resolved?: true
+    resolution_note?: true
+    resolved_by_id?: true
+    resolved_at?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type UnresolvedIssueCountAggregateInputType = {
+    id?: true
+    agent_run_id?: true
+    topic?: true
+    question?: true
+    transcript_quote?: true
+    speaker_name?: true
+    is_resolved?: true
+    resolution_note?: true
+    resolved_by_id?: true
+    resolved_at?: true
+    created_at?: true
+    updated_at?: true
+    _all?: true
+  }
+
+  export type UnresolvedIssueAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UnresolvedIssue to aggregate.
+     */
+    where?: UnresolvedIssueWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UnresolvedIssues to fetch.
+     */
+    orderBy?: UnresolvedIssueOrderByWithRelationInput | UnresolvedIssueOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: UnresolvedIssueWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UnresolvedIssues from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UnresolvedIssues.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned UnresolvedIssues
+    **/
+    _count?: true | UnresolvedIssueCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: UnresolvedIssueMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: UnresolvedIssueMaxAggregateInputType
+  }
+
+  export type GetUnresolvedIssueAggregateType<T extends UnresolvedIssueAggregateArgs> = {
+        [P in keyof T & keyof AggregateUnresolvedIssue]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateUnresolvedIssue[P]>
+      : GetScalarType<T[P], AggregateUnresolvedIssue[P]>
+  }
+
+
+
+
+  export type UnresolvedIssueGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UnresolvedIssueWhereInput
+    orderBy?: UnresolvedIssueOrderByWithAggregationInput | UnresolvedIssueOrderByWithAggregationInput[]
+    by: UnresolvedIssueScalarFieldEnum[] | UnresolvedIssueScalarFieldEnum
+    having?: UnresolvedIssueScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: UnresolvedIssueCountAggregateInputType | true
+    _min?: UnresolvedIssueMinAggregateInputType
+    _max?: UnresolvedIssueMaxAggregateInputType
+  }
+
+  export type UnresolvedIssueGroupByOutputType = {
+    id: string
+    agent_run_id: string
+    topic: string
+    question: string
+    transcript_quote: string | null
+    speaker_name: string | null
+    is_resolved: boolean
+    resolution_note: string | null
+    resolved_by_id: string | null
+    resolved_at: Date | null
+    created_at: Date
+    updated_at: Date
+    _count: UnresolvedIssueCountAggregateOutputType | null
+    _min: UnresolvedIssueMinAggregateOutputType | null
+    _max: UnresolvedIssueMaxAggregateOutputType | null
+  }
+
+  type GetUnresolvedIssueGroupByPayload<T extends UnresolvedIssueGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<UnresolvedIssueGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof UnresolvedIssueGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], UnresolvedIssueGroupByOutputType[P]>
+            : GetScalarType<T[P], UnresolvedIssueGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type UnresolvedIssueSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    agent_run_id?: boolean
+    topic?: boolean
+    question?: boolean
+    transcript_quote?: boolean
+    speaker_name?: boolean
+    is_resolved?: boolean
+    resolution_note?: boolean
+    resolved_by_id?: boolean
+    resolved_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    resolved_by?: boolean | UnresolvedIssue$resolved_byArgs<ExtArgs>
+  }, ExtArgs["result"]["unresolvedIssue"]>
+
+  export type UnresolvedIssueSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    agent_run_id?: boolean
+    topic?: boolean
+    question?: boolean
+    transcript_quote?: boolean
+    speaker_name?: boolean
+    is_resolved?: boolean
+    resolution_note?: boolean
+    resolved_by_id?: boolean
+    resolved_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    resolved_by?: boolean | UnresolvedIssue$resolved_byArgs<ExtArgs>
+  }, ExtArgs["result"]["unresolvedIssue"]>
+
+  export type UnresolvedIssueSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    agent_run_id?: boolean
+    topic?: boolean
+    question?: boolean
+    transcript_quote?: boolean
+    speaker_name?: boolean
+    is_resolved?: boolean
+    resolution_note?: boolean
+    resolved_by_id?: boolean
+    resolved_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    resolved_by?: boolean | UnresolvedIssue$resolved_byArgs<ExtArgs>
+  }, ExtArgs["result"]["unresolvedIssue"]>
+
+  export type UnresolvedIssueSelectScalar = {
+    id?: boolean
+    agent_run_id?: boolean
+    topic?: boolean
+    question?: boolean
+    transcript_quote?: boolean
+    speaker_name?: boolean
+    is_resolved?: boolean
+    resolution_note?: boolean
+    resolved_by_id?: boolean
+    resolved_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }
+
+  export type UnresolvedIssueOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "agent_run_id" | "topic" | "question" | "transcript_quote" | "speaker_name" | "is_resolved" | "resolution_note" | "resolved_by_id" | "resolved_at" | "created_at" | "updated_at", ExtArgs["result"]["unresolvedIssue"]>
+  export type UnresolvedIssueInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    resolved_by?: boolean | UnresolvedIssue$resolved_byArgs<ExtArgs>
+  }
+  export type UnresolvedIssueIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    resolved_by?: boolean | UnresolvedIssue$resolved_byArgs<ExtArgs>
+  }
+  export type UnresolvedIssueIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    resolved_by?: boolean | UnresolvedIssue$resolved_byArgs<ExtArgs>
+  }
+
+  export type $UnresolvedIssuePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "UnresolvedIssue"
+    objects: {
+      agent_run: Prisma.$AgentRunPayload<ExtArgs>
+      resolved_by: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      agent_run_id: string
+      topic: string
+      question: string
+      transcript_quote: string | null
+      speaker_name: string | null
+      is_resolved: boolean
+      resolution_note: string | null
+      resolved_by_id: string | null
+      resolved_at: Date | null
+      created_at: Date
+      updated_at: Date
+    }, ExtArgs["result"]["unresolvedIssue"]>
+    composites: {}
+  }
+
+  type UnresolvedIssueGetPayload<S extends boolean | null | undefined | UnresolvedIssueDefaultArgs> = $Result.GetResult<Prisma.$UnresolvedIssuePayload, S>
+
+  type UnresolvedIssueCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<UnresolvedIssueFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: UnresolvedIssueCountAggregateInputType | true
+    }
+
+  export interface UnresolvedIssueDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['UnresolvedIssue'], meta: { name: 'UnresolvedIssue' } }
+    /**
+     * Find zero or one UnresolvedIssue that matches the filter.
+     * @param {UnresolvedIssueFindUniqueArgs} args - Arguments to find a UnresolvedIssue
+     * @example
+     * // Get one UnresolvedIssue
+     * const unresolvedIssue = await prisma.unresolvedIssue.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends UnresolvedIssueFindUniqueArgs>(args: SelectSubset<T, UnresolvedIssueFindUniqueArgs<ExtArgs>>): Prisma__UnresolvedIssueClient<$Result.GetResult<Prisma.$UnresolvedIssuePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one UnresolvedIssue that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {UnresolvedIssueFindUniqueOrThrowArgs} args - Arguments to find a UnresolvedIssue
+     * @example
+     * // Get one UnresolvedIssue
+     * const unresolvedIssue = await prisma.unresolvedIssue.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends UnresolvedIssueFindUniqueOrThrowArgs>(args: SelectSubset<T, UnresolvedIssueFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UnresolvedIssueClient<$Result.GetResult<Prisma.$UnresolvedIssuePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UnresolvedIssue that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UnresolvedIssueFindFirstArgs} args - Arguments to find a UnresolvedIssue
+     * @example
+     * // Get one UnresolvedIssue
+     * const unresolvedIssue = await prisma.unresolvedIssue.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends UnresolvedIssueFindFirstArgs>(args?: SelectSubset<T, UnresolvedIssueFindFirstArgs<ExtArgs>>): Prisma__UnresolvedIssueClient<$Result.GetResult<Prisma.$UnresolvedIssuePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UnresolvedIssue that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UnresolvedIssueFindFirstOrThrowArgs} args - Arguments to find a UnresolvedIssue
+     * @example
+     * // Get one UnresolvedIssue
+     * const unresolvedIssue = await prisma.unresolvedIssue.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends UnresolvedIssueFindFirstOrThrowArgs>(args?: SelectSubset<T, UnresolvedIssueFindFirstOrThrowArgs<ExtArgs>>): Prisma__UnresolvedIssueClient<$Result.GetResult<Prisma.$UnresolvedIssuePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more UnresolvedIssues that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UnresolvedIssueFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all UnresolvedIssues
+     * const unresolvedIssues = await prisma.unresolvedIssue.findMany()
+     * 
+     * // Get first 10 UnresolvedIssues
+     * const unresolvedIssues = await prisma.unresolvedIssue.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const unresolvedIssueWithIdOnly = await prisma.unresolvedIssue.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends UnresolvedIssueFindManyArgs>(args?: SelectSubset<T, UnresolvedIssueFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UnresolvedIssuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a UnresolvedIssue.
+     * @param {UnresolvedIssueCreateArgs} args - Arguments to create a UnresolvedIssue.
+     * @example
+     * // Create one UnresolvedIssue
+     * const UnresolvedIssue = await prisma.unresolvedIssue.create({
+     *   data: {
+     *     // ... data to create a UnresolvedIssue
+     *   }
+     * })
+     * 
+     */
+    create<T extends UnresolvedIssueCreateArgs>(args: SelectSubset<T, UnresolvedIssueCreateArgs<ExtArgs>>): Prisma__UnresolvedIssueClient<$Result.GetResult<Prisma.$UnresolvedIssuePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many UnresolvedIssues.
+     * @param {UnresolvedIssueCreateManyArgs} args - Arguments to create many UnresolvedIssues.
+     * @example
+     * // Create many UnresolvedIssues
+     * const unresolvedIssue = await prisma.unresolvedIssue.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends UnresolvedIssueCreateManyArgs>(args?: SelectSubset<T, UnresolvedIssueCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many UnresolvedIssues and returns the data saved in the database.
+     * @param {UnresolvedIssueCreateManyAndReturnArgs} args - Arguments to create many UnresolvedIssues.
+     * @example
+     * // Create many UnresolvedIssues
+     * const unresolvedIssue = await prisma.unresolvedIssue.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many UnresolvedIssues and only return the `id`
+     * const unresolvedIssueWithIdOnly = await prisma.unresolvedIssue.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends UnresolvedIssueCreateManyAndReturnArgs>(args?: SelectSubset<T, UnresolvedIssueCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UnresolvedIssuePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a UnresolvedIssue.
+     * @param {UnresolvedIssueDeleteArgs} args - Arguments to delete one UnresolvedIssue.
+     * @example
+     * // Delete one UnresolvedIssue
+     * const UnresolvedIssue = await prisma.unresolvedIssue.delete({
+     *   where: {
+     *     // ... filter to delete one UnresolvedIssue
+     *   }
+     * })
+     * 
+     */
+    delete<T extends UnresolvedIssueDeleteArgs>(args: SelectSubset<T, UnresolvedIssueDeleteArgs<ExtArgs>>): Prisma__UnresolvedIssueClient<$Result.GetResult<Prisma.$UnresolvedIssuePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one UnresolvedIssue.
+     * @param {UnresolvedIssueUpdateArgs} args - Arguments to update one UnresolvedIssue.
+     * @example
+     * // Update one UnresolvedIssue
+     * const unresolvedIssue = await prisma.unresolvedIssue.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends UnresolvedIssueUpdateArgs>(args: SelectSubset<T, UnresolvedIssueUpdateArgs<ExtArgs>>): Prisma__UnresolvedIssueClient<$Result.GetResult<Prisma.$UnresolvedIssuePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more UnresolvedIssues.
+     * @param {UnresolvedIssueDeleteManyArgs} args - Arguments to filter UnresolvedIssues to delete.
+     * @example
+     * // Delete a few UnresolvedIssues
+     * const { count } = await prisma.unresolvedIssue.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends UnresolvedIssueDeleteManyArgs>(args?: SelectSubset<T, UnresolvedIssueDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UnresolvedIssues.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UnresolvedIssueUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many UnresolvedIssues
+     * const unresolvedIssue = await prisma.unresolvedIssue.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends UnresolvedIssueUpdateManyArgs>(args: SelectSubset<T, UnresolvedIssueUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UnresolvedIssues and returns the data updated in the database.
+     * @param {UnresolvedIssueUpdateManyAndReturnArgs} args - Arguments to update many UnresolvedIssues.
+     * @example
+     * // Update many UnresolvedIssues
+     * const unresolvedIssue = await prisma.unresolvedIssue.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more UnresolvedIssues and only return the `id`
+     * const unresolvedIssueWithIdOnly = await prisma.unresolvedIssue.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends UnresolvedIssueUpdateManyAndReturnArgs>(args: SelectSubset<T, UnresolvedIssueUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UnresolvedIssuePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one UnresolvedIssue.
+     * @param {UnresolvedIssueUpsertArgs} args - Arguments to update or create a UnresolvedIssue.
+     * @example
+     * // Update or create a UnresolvedIssue
+     * const unresolvedIssue = await prisma.unresolvedIssue.upsert({
+     *   create: {
+     *     // ... data to create a UnresolvedIssue
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the UnresolvedIssue we want to update
+     *   }
+     * })
+     */
+    upsert<T extends UnresolvedIssueUpsertArgs>(args: SelectSubset<T, UnresolvedIssueUpsertArgs<ExtArgs>>): Prisma__UnresolvedIssueClient<$Result.GetResult<Prisma.$UnresolvedIssuePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of UnresolvedIssues.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UnresolvedIssueCountArgs} args - Arguments to filter UnresolvedIssues to count.
+     * @example
+     * // Count the number of UnresolvedIssues
+     * const count = await prisma.unresolvedIssue.count({
+     *   where: {
+     *     // ... the filter for the UnresolvedIssues we want to count
+     *   }
+     * })
+    **/
+    count<T extends UnresolvedIssueCountArgs>(
+      args?: Subset<T, UnresolvedIssueCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], UnresolvedIssueCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a UnresolvedIssue.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UnresolvedIssueAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends UnresolvedIssueAggregateArgs>(args: Subset<T, UnresolvedIssueAggregateArgs>): Prisma.PrismaPromise<GetUnresolvedIssueAggregateType<T>>
+
+    /**
+     * Group by UnresolvedIssue.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UnresolvedIssueGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends UnresolvedIssueGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: UnresolvedIssueGroupByArgs['orderBy'] }
+        : { orderBy?: UnresolvedIssueGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, UnresolvedIssueGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUnresolvedIssueGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the UnresolvedIssue model
+   */
+  readonly fields: UnresolvedIssueFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for UnresolvedIssue.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__UnresolvedIssueClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    agent_run<T extends AgentRunDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AgentRunDefaultArgs<ExtArgs>>): Prisma__AgentRunClient<$Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    resolved_by<T extends UnresolvedIssue$resolved_byArgs<ExtArgs> = {}>(args?: Subset<T, UnresolvedIssue$resolved_byArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the UnresolvedIssue model
+   */
+  interface UnresolvedIssueFieldRefs {
+    readonly id: FieldRef<"UnresolvedIssue", 'String'>
+    readonly agent_run_id: FieldRef<"UnresolvedIssue", 'String'>
+    readonly topic: FieldRef<"UnresolvedIssue", 'String'>
+    readonly question: FieldRef<"UnresolvedIssue", 'String'>
+    readonly transcript_quote: FieldRef<"UnresolvedIssue", 'String'>
+    readonly speaker_name: FieldRef<"UnresolvedIssue", 'String'>
+    readonly is_resolved: FieldRef<"UnresolvedIssue", 'Boolean'>
+    readonly resolution_note: FieldRef<"UnresolvedIssue", 'String'>
+    readonly resolved_by_id: FieldRef<"UnresolvedIssue", 'String'>
+    readonly resolved_at: FieldRef<"UnresolvedIssue", 'DateTime'>
+    readonly created_at: FieldRef<"UnresolvedIssue", 'DateTime'>
+    readonly updated_at: FieldRef<"UnresolvedIssue", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * UnresolvedIssue findUnique
+   */
+  export type UnresolvedIssueFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UnresolvedIssue
+     */
+    select?: UnresolvedIssueSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnresolvedIssue
+     */
+    omit?: UnresolvedIssueOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UnresolvedIssueInclude<ExtArgs> | null
+    /**
+     * Filter, which UnresolvedIssue to fetch.
+     */
+    where: UnresolvedIssueWhereUniqueInput
+  }
+
+  /**
+   * UnresolvedIssue findUniqueOrThrow
+   */
+  export type UnresolvedIssueFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UnresolvedIssue
+     */
+    select?: UnresolvedIssueSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnresolvedIssue
+     */
+    omit?: UnresolvedIssueOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UnresolvedIssueInclude<ExtArgs> | null
+    /**
+     * Filter, which UnresolvedIssue to fetch.
+     */
+    where: UnresolvedIssueWhereUniqueInput
+  }
+
+  /**
+   * UnresolvedIssue findFirst
+   */
+  export type UnresolvedIssueFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UnresolvedIssue
+     */
+    select?: UnresolvedIssueSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnresolvedIssue
+     */
+    omit?: UnresolvedIssueOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UnresolvedIssueInclude<ExtArgs> | null
+    /**
+     * Filter, which UnresolvedIssue to fetch.
+     */
+    where?: UnresolvedIssueWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UnresolvedIssues to fetch.
+     */
+    orderBy?: UnresolvedIssueOrderByWithRelationInput | UnresolvedIssueOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UnresolvedIssues.
+     */
+    cursor?: UnresolvedIssueWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UnresolvedIssues from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UnresolvedIssues.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UnresolvedIssues.
+     */
+    distinct?: UnresolvedIssueScalarFieldEnum | UnresolvedIssueScalarFieldEnum[]
+  }
+
+  /**
+   * UnresolvedIssue findFirstOrThrow
+   */
+  export type UnresolvedIssueFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UnresolvedIssue
+     */
+    select?: UnresolvedIssueSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnresolvedIssue
+     */
+    omit?: UnresolvedIssueOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UnresolvedIssueInclude<ExtArgs> | null
+    /**
+     * Filter, which UnresolvedIssue to fetch.
+     */
+    where?: UnresolvedIssueWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UnresolvedIssues to fetch.
+     */
+    orderBy?: UnresolvedIssueOrderByWithRelationInput | UnresolvedIssueOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UnresolvedIssues.
+     */
+    cursor?: UnresolvedIssueWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UnresolvedIssues from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UnresolvedIssues.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UnresolvedIssues.
+     */
+    distinct?: UnresolvedIssueScalarFieldEnum | UnresolvedIssueScalarFieldEnum[]
+  }
+
+  /**
+   * UnresolvedIssue findMany
+   */
+  export type UnresolvedIssueFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UnresolvedIssue
+     */
+    select?: UnresolvedIssueSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnresolvedIssue
+     */
+    omit?: UnresolvedIssueOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UnresolvedIssueInclude<ExtArgs> | null
+    /**
+     * Filter, which UnresolvedIssues to fetch.
+     */
+    where?: UnresolvedIssueWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UnresolvedIssues to fetch.
+     */
+    orderBy?: UnresolvedIssueOrderByWithRelationInput | UnresolvedIssueOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing UnresolvedIssues.
+     */
+    cursor?: UnresolvedIssueWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UnresolvedIssues from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UnresolvedIssues.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UnresolvedIssues.
+     */
+    distinct?: UnresolvedIssueScalarFieldEnum | UnresolvedIssueScalarFieldEnum[]
+  }
+
+  /**
+   * UnresolvedIssue create
+   */
+  export type UnresolvedIssueCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UnresolvedIssue
+     */
+    select?: UnresolvedIssueSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnresolvedIssue
+     */
+    omit?: UnresolvedIssueOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UnresolvedIssueInclude<ExtArgs> | null
+    /**
+     * The data needed to create a UnresolvedIssue.
+     */
+    data: XOR<UnresolvedIssueCreateInput, UnresolvedIssueUncheckedCreateInput>
+  }
+
+  /**
+   * UnresolvedIssue createMany
+   */
+  export type UnresolvedIssueCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many UnresolvedIssues.
+     */
+    data: UnresolvedIssueCreateManyInput | UnresolvedIssueCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * UnresolvedIssue createManyAndReturn
+   */
+  export type UnresolvedIssueCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UnresolvedIssue
+     */
+    select?: UnresolvedIssueSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnresolvedIssue
+     */
+    omit?: UnresolvedIssueOmit<ExtArgs> | null
+    /**
+     * The data used to create many UnresolvedIssues.
+     */
+    data: UnresolvedIssueCreateManyInput | UnresolvedIssueCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UnresolvedIssueIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UnresolvedIssue update
+   */
+  export type UnresolvedIssueUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UnresolvedIssue
+     */
+    select?: UnresolvedIssueSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnresolvedIssue
+     */
+    omit?: UnresolvedIssueOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UnresolvedIssueInclude<ExtArgs> | null
+    /**
+     * The data needed to update a UnresolvedIssue.
+     */
+    data: XOR<UnresolvedIssueUpdateInput, UnresolvedIssueUncheckedUpdateInput>
+    /**
+     * Choose, which UnresolvedIssue to update.
+     */
+    where: UnresolvedIssueWhereUniqueInput
+  }
+
+  /**
+   * UnresolvedIssue updateMany
+   */
+  export type UnresolvedIssueUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update UnresolvedIssues.
+     */
+    data: XOR<UnresolvedIssueUpdateManyMutationInput, UnresolvedIssueUncheckedUpdateManyInput>
+    /**
+     * Filter which UnresolvedIssues to update
+     */
+    where?: UnresolvedIssueWhereInput
+    /**
+     * Limit how many UnresolvedIssues to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * UnresolvedIssue updateManyAndReturn
+   */
+  export type UnresolvedIssueUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UnresolvedIssue
+     */
+    select?: UnresolvedIssueSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnresolvedIssue
+     */
+    omit?: UnresolvedIssueOmit<ExtArgs> | null
+    /**
+     * The data used to update UnresolvedIssues.
+     */
+    data: XOR<UnresolvedIssueUpdateManyMutationInput, UnresolvedIssueUncheckedUpdateManyInput>
+    /**
+     * Filter which UnresolvedIssues to update
+     */
+    where?: UnresolvedIssueWhereInput
+    /**
+     * Limit how many UnresolvedIssues to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UnresolvedIssueIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UnresolvedIssue upsert
+   */
+  export type UnresolvedIssueUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UnresolvedIssue
+     */
+    select?: UnresolvedIssueSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnresolvedIssue
+     */
+    omit?: UnresolvedIssueOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UnresolvedIssueInclude<ExtArgs> | null
+    /**
+     * The filter to search for the UnresolvedIssue to update in case it exists.
+     */
+    where: UnresolvedIssueWhereUniqueInput
+    /**
+     * In case the UnresolvedIssue found by the `where` argument doesn't exist, create a new UnresolvedIssue with this data.
+     */
+    create: XOR<UnresolvedIssueCreateInput, UnresolvedIssueUncheckedCreateInput>
+    /**
+     * In case the UnresolvedIssue was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<UnresolvedIssueUpdateInput, UnresolvedIssueUncheckedUpdateInput>
+  }
+
+  /**
+   * UnresolvedIssue delete
+   */
+  export type UnresolvedIssueDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UnresolvedIssue
+     */
+    select?: UnresolvedIssueSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnresolvedIssue
+     */
+    omit?: UnresolvedIssueOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UnresolvedIssueInclude<ExtArgs> | null
+    /**
+     * Filter which UnresolvedIssue to delete.
+     */
+    where: UnresolvedIssueWhereUniqueInput
+  }
+
+  /**
+   * UnresolvedIssue deleteMany
+   */
+  export type UnresolvedIssueDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UnresolvedIssues to delete
+     */
+    where?: UnresolvedIssueWhereInput
+    /**
+     * Limit how many UnresolvedIssues to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * UnresolvedIssue.resolved_by
+   */
+  export type UnresolvedIssue$resolved_byArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * UnresolvedIssue without action
+   */
+  export type UnresolvedIssueDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UnresolvedIssue
+     */
+    select?: UnresolvedIssueSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnresolvedIssue
+     */
+    omit?: UnresolvedIssueOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UnresolvedIssueInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AgentActionProposal
+   */
+
+  export type AggregateAgentActionProposal = {
+    _count: AgentActionProposalCountAggregateOutputType | null
+    _avg: AgentActionProposalAvgAggregateOutputType | null
+    _sum: AgentActionProposalSumAggregateOutputType | null
+    _min: AgentActionProposalMinAggregateOutputType | null
+    _max: AgentActionProposalMaxAggregateOutputType | null
+  }
+
+  export type AgentActionProposalAvgAggregateOutputType = {
+    confidence_score: number | null
+  }
+
+  export type AgentActionProposalSumAggregateOutputType = {
+    confidence_score: number | null
+  }
+
+  export type AgentActionProposalMinAggregateOutputType = {
+    id: string | null
+    agent_run_id: string | null
+    action_type: $Enums.AgentActionType | null
+    tool_name: string | null
+    transcript_quote: string | null
+    clarification_note: string | null
+    confidence_score: number | null
+    rationale: string | null
+    decision: $Enums.ProposalDecision | null
+    review_comment: string | null
+    is_executed: boolean | null
+    executed_at: Date | null
+    reviewed_by_id: string | null
+    reviewed_at: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type AgentActionProposalMaxAggregateOutputType = {
+    id: string | null
+    agent_run_id: string | null
+    action_type: $Enums.AgentActionType | null
+    tool_name: string | null
+    transcript_quote: string | null
+    clarification_note: string | null
+    confidence_score: number | null
+    rationale: string | null
+    decision: $Enums.ProposalDecision | null
+    review_comment: string | null
+    is_executed: boolean | null
+    executed_at: Date | null
+    reviewed_by_id: string | null
+    reviewed_at: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type AgentActionProposalCountAggregateOutputType = {
+    id: number
+    agent_run_id: number
+    action_type: number
+    tool_name: number
+    original_payload: number
+    payload: number
+    transcript_quote: number
+    clarification_note: number
+    confidence_score: number
+    rationale: number
+    decision: number
+    review_comment: number
+    is_executed: number
+    executed_at: number
+    reviewed_by_id: number
+    reviewed_at: number
+    execution_result: number
+    created_at: number
+    updated_at: number
+    _all: number
+  }
+
+
+  export type AgentActionProposalAvgAggregateInputType = {
+    confidence_score?: true
+  }
+
+  export type AgentActionProposalSumAggregateInputType = {
+    confidence_score?: true
+  }
+
+  export type AgentActionProposalMinAggregateInputType = {
+    id?: true
+    agent_run_id?: true
+    action_type?: true
+    tool_name?: true
+    transcript_quote?: true
+    clarification_note?: true
+    confidence_score?: true
+    rationale?: true
+    decision?: true
+    review_comment?: true
+    is_executed?: true
+    executed_at?: true
+    reviewed_by_id?: true
+    reviewed_at?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type AgentActionProposalMaxAggregateInputType = {
+    id?: true
+    agent_run_id?: true
+    action_type?: true
+    tool_name?: true
+    transcript_quote?: true
+    clarification_note?: true
+    confidence_score?: true
+    rationale?: true
+    decision?: true
+    review_comment?: true
+    is_executed?: true
+    executed_at?: true
+    reviewed_by_id?: true
+    reviewed_at?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type AgentActionProposalCountAggregateInputType = {
+    id?: true
+    agent_run_id?: true
+    action_type?: true
+    tool_name?: true
+    original_payload?: true
+    payload?: true
+    transcript_quote?: true
+    clarification_note?: true
+    confidence_score?: true
+    rationale?: true
+    decision?: true
+    review_comment?: true
+    is_executed?: true
+    executed_at?: true
+    reviewed_by_id?: true
+    reviewed_at?: true
+    execution_result?: true
+    created_at?: true
+    updated_at?: true
+    _all?: true
+  }
+
+  export type AgentActionProposalAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AgentActionProposal to aggregate.
+     */
+    where?: AgentActionProposalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AgentActionProposals to fetch.
+     */
+    orderBy?: AgentActionProposalOrderByWithRelationInput | AgentActionProposalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AgentActionProposalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AgentActionProposals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AgentActionProposals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AgentActionProposals
+    **/
+    _count?: true | AgentActionProposalCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AgentActionProposalAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AgentActionProposalSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AgentActionProposalMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AgentActionProposalMaxAggregateInputType
+  }
+
+  export type GetAgentActionProposalAggregateType<T extends AgentActionProposalAggregateArgs> = {
+        [P in keyof T & keyof AggregateAgentActionProposal]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAgentActionProposal[P]>
+      : GetScalarType<T[P], AggregateAgentActionProposal[P]>
+  }
+
+
+
+
+  export type AgentActionProposalGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AgentActionProposalWhereInput
+    orderBy?: AgentActionProposalOrderByWithAggregationInput | AgentActionProposalOrderByWithAggregationInput[]
+    by: AgentActionProposalScalarFieldEnum[] | AgentActionProposalScalarFieldEnum
+    having?: AgentActionProposalScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AgentActionProposalCountAggregateInputType | true
+    _avg?: AgentActionProposalAvgAggregateInputType
+    _sum?: AgentActionProposalSumAggregateInputType
+    _min?: AgentActionProposalMinAggregateInputType
+    _max?: AgentActionProposalMaxAggregateInputType
+  }
+
+  export type AgentActionProposalGroupByOutputType = {
+    id: string
+    agent_run_id: string
+    action_type: $Enums.AgentActionType
+    tool_name: string
+    original_payload: JsonValue | null
+    payload: JsonValue
+    transcript_quote: string | null
+    clarification_note: string | null
+    confidence_score: number
+    rationale: string
+    decision: $Enums.ProposalDecision
+    review_comment: string | null
+    is_executed: boolean
+    executed_at: Date | null
+    reviewed_by_id: string | null
+    reviewed_at: Date | null
+    execution_result: JsonValue | null
+    created_at: Date
+    updated_at: Date
+    _count: AgentActionProposalCountAggregateOutputType | null
+    _avg: AgentActionProposalAvgAggregateOutputType | null
+    _sum: AgentActionProposalSumAggregateOutputType | null
+    _min: AgentActionProposalMinAggregateOutputType | null
+    _max: AgentActionProposalMaxAggregateOutputType | null
+  }
+
+  type GetAgentActionProposalGroupByPayload<T extends AgentActionProposalGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AgentActionProposalGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AgentActionProposalGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AgentActionProposalGroupByOutputType[P]>
+            : GetScalarType<T[P], AgentActionProposalGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AgentActionProposalSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    agent_run_id?: boolean
+    action_type?: boolean
+    tool_name?: boolean
+    original_payload?: boolean
+    payload?: boolean
+    transcript_quote?: boolean
+    clarification_note?: boolean
+    confidence_score?: boolean
+    rationale?: boolean
+    decision?: boolean
+    review_comment?: boolean
+    is_executed?: boolean
+    executed_at?: boolean
+    reviewed_by_id?: boolean
+    reviewed_at?: boolean
+    execution_result?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    reviewed_by?: boolean | AgentActionProposal$reviewed_byArgs<ExtArgs>
+  }, ExtArgs["result"]["agentActionProposal"]>
+
+  export type AgentActionProposalSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    agent_run_id?: boolean
+    action_type?: boolean
+    tool_name?: boolean
+    original_payload?: boolean
+    payload?: boolean
+    transcript_quote?: boolean
+    clarification_note?: boolean
+    confidence_score?: boolean
+    rationale?: boolean
+    decision?: boolean
+    review_comment?: boolean
+    is_executed?: boolean
+    executed_at?: boolean
+    reviewed_by_id?: boolean
+    reviewed_at?: boolean
+    execution_result?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    reviewed_by?: boolean | AgentActionProposal$reviewed_byArgs<ExtArgs>
+  }, ExtArgs["result"]["agentActionProposal"]>
+
+  export type AgentActionProposalSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    agent_run_id?: boolean
+    action_type?: boolean
+    tool_name?: boolean
+    original_payload?: boolean
+    payload?: boolean
+    transcript_quote?: boolean
+    clarification_note?: boolean
+    confidence_score?: boolean
+    rationale?: boolean
+    decision?: boolean
+    review_comment?: boolean
+    is_executed?: boolean
+    executed_at?: boolean
+    reviewed_by_id?: boolean
+    reviewed_at?: boolean
+    execution_result?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    reviewed_by?: boolean | AgentActionProposal$reviewed_byArgs<ExtArgs>
+  }, ExtArgs["result"]["agentActionProposal"]>
+
+  export type AgentActionProposalSelectScalar = {
+    id?: boolean
+    agent_run_id?: boolean
+    action_type?: boolean
+    tool_name?: boolean
+    original_payload?: boolean
+    payload?: boolean
+    transcript_quote?: boolean
+    clarification_note?: boolean
+    confidence_score?: boolean
+    rationale?: boolean
+    decision?: boolean
+    review_comment?: boolean
+    is_executed?: boolean
+    executed_at?: boolean
+    reviewed_by_id?: boolean
+    reviewed_at?: boolean
+    execution_result?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }
+
+  export type AgentActionProposalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "agent_run_id" | "action_type" | "tool_name" | "original_payload" | "payload" | "transcript_quote" | "clarification_note" | "confidence_score" | "rationale" | "decision" | "review_comment" | "is_executed" | "executed_at" | "reviewed_by_id" | "reviewed_at" | "execution_result" | "created_at" | "updated_at", ExtArgs["result"]["agentActionProposal"]>
+  export type AgentActionProposalInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    reviewed_by?: boolean | AgentActionProposal$reviewed_byArgs<ExtArgs>
+  }
+  export type AgentActionProposalIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    reviewed_by?: boolean | AgentActionProposal$reviewed_byArgs<ExtArgs>
+  }
+  export type AgentActionProposalIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    agent_run?: boolean | AgentRunDefaultArgs<ExtArgs>
+    reviewed_by?: boolean | AgentActionProposal$reviewed_byArgs<ExtArgs>
+  }
+
+  export type $AgentActionProposalPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AgentActionProposal"
+    objects: {
+      agent_run: Prisma.$AgentRunPayload<ExtArgs>
+      reviewed_by: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      agent_run_id: string
+      action_type: $Enums.AgentActionType
+      tool_name: string
+      original_payload: Prisma.JsonValue | null
+      payload: Prisma.JsonValue
+      transcript_quote: string | null
+      clarification_note: string | null
+      confidence_score: number
+      rationale: string
+      decision: $Enums.ProposalDecision
+      review_comment: string | null
+      is_executed: boolean
+      executed_at: Date | null
+      reviewed_by_id: string | null
+      reviewed_at: Date | null
+      execution_result: Prisma.JsonValue | null
+      created_at: Date
+      updated_at: Date
+    }, ExtArgs["result"]["agentActionProposal"]>
+    composites: {}
+  }
+
+  type AgentActionProposalGetPayload<S extends boolean | null | undefined | AgentActionProposalDefaultArgs> = $Result.GetResult<Prisma.$AgentActionProposalPayload, S>
+
+  type AgentActionProposalCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AgentActionProposalFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AgentActionProposalCountAggregateInputType | true
+    }
+
+  export interface AgentActionProposalDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AgentActionProposal'], meta: { name: 'AgentActionProposal' } }
+    /**
+     * Find zero or one AgentActionProposal that matches the filter.
+     * @param {AgentActionProposalFindUniqueArgs} args - Arguments to find a AgentActionProposal
+     * @example
+     * // Get one AgentActionProposal
+     * const agentActionProposal = await prisma.agentActionProposal.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AgentActionProposalFindUniqueArgs>(args: SelectSubset<T, AgentActionProposalFindUniqueArgs<ExtArgs>>): Prisma__AgentActionProposalClient<$Result.GetResult<Prisma.$AgentActionProposalPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AgentActionProposal that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AgentActionProposalFindUniqueOrThrowArgs} args - Arguments to find a AgentActionProposal
+     * @example
+     * // Get one AgentActionProposal
+     * const agentActionProposal = await prisma.agentActionProposal.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AgentActionProposalFindUniqueOrThrowArgs>(args: SelectSubset<T, AgentActionProposalFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AgentActionProposalClient<$Result.GetResult<Prisma.$AgentActionProposalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AgentActionProposal that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentActionProposalFindFirstArgs} args - Arguments to find a AgentActionProposal
+     * @example
+     * // Get one AgentActionProposal
+     * const agentActionProposal = await prisma.agentActionProposal.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AgentActionProposalFindFirstArgs>(args?: SelectSubset<T, AgentActionProposalFindFirstArgs<ExtArgs>>): Prisma__AgentActionProposalClient<$Result.GetResult<Prisma.$AgentActionProposalPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AgentActionProposal that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentActionProposalFindFirstOrThrowArgs} args - Arguments to find a AgentActionProposal
+     * @example
+     * // Get one AgentActionProposal
+     * const agentActionProposal = await prisma.agentActionProposal.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AgentActionProposalFindFirstOrThrowArgs>(args?: SelectSubset<T, AgentActionProposalFindFirstOrThrowArgs<ExtArgs>>): Prisma__AgentActionProposalClient<$Result.GetResult<Prisma.$AgentActionProposalPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AgentActionProposals that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentActionProposalFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AgentActionProposals
+     * const agentActionProposals = await prisma.agentActionProposal.findMany()
+     * 
+     * // Get first 10 AgentActionProposals
+     * const agentActionProposals = await prisma.agentActionProposal.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const agentActionProposalWithIdOnly = await prisma.agentActionProposal.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AgentActionProposalFindManyArgs>(args?: SelectSubset<T, AgentActionProposalFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentActionProposalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AgentActionProposal.
+     * @param {AgentActionProposalCreateArgs} args - Arguments to create a AgentActionProposal.
+     * @example
+     * // Create one AgentActionProposal
+     * const AgentActionProposal = await prisma.agentActionProposal.create({
+     *   data: {
+     *     // ... data to create a AgentActionProposal
+     *   }
+     * })
+     * 
+     */
+    create<T extends AgentActionProposalCreateArgs>(args: SelectSubset<T, AgentActionProposalCreateArgs<ExtArgs>>): Prisma__AgentActionProposalClient<$Result.GetResult<Prisma.$AgentActionProposalPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AgentActionProposals.
+     * @param {AgentActionProposalCreateManyArgs} args - Arguments to create many AgentActionProposals.
+     * @example
+     * // Create many AgentActionProposals
+     * const agentActionProposal = await prisma.agentActionProposal.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AgentActionProposalCreateManyArgs>(args?: SelectSubset<T, AgentActionProposalCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AgentActionProposals and returns the data saved in the database.
+     * @param {AgentActionProposalCreateManyAndReturnArgs} args - Arguments to create many AgentActionProposals.
+     * @example
+     * // Create many AgentActionProposals
+     * const agentActionProposal = await prisma.agentActionProposal.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AgentActionProposals and only return the `id`
+     * const agentActionProposalWithIdOnly = await prisma.agentActionProposal.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AgentActionProposalCreateManyAndReturnArgs>(args?: SelectSubset<T, AgentActionProposalCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentActionProposalPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AgentActionProposal.
+     * @param {AgentActionProposalDeleteArgs} args - Arguments to delete one AgentActionProposal.
+     * @example
+     * // Delete one AgentActionProposal
+     * const AgentActionProposal = await prisma.agentActionProposal.delete({
+     *   where: {
+     *     // ... filter to delete one AgentActionProposal
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AgentActionProposalDeleteArgs>(args: SelectSubset<T, AgentActionProposalDeleteArgs<ExtArgs>>): Prisma__AgentActionProposalClient<$Result.GetResult<Prisma.$AgentActionProposalPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AgentActionProposal.
+     * @param {AgentActionProposalUpdateArgs} args - Arguments to update one AgentActionProposal.
+     * @example
+     * // Update one AgentActionProposal
+     * const agentActionProposal = await prisma.agentActionProposal.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AgentActionProposalUpdateArgs>(args: SelectSubset<T, AgentActionProposalUpdateArgs<ExtArgs>>): Prisma__AgentActionProposalClient<$Result.GetResult<Prisma.$AgentActionProposalPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AgentActionProposals.
+     * @param {AgentActionProposalDeleteManyArgs} args - Arguments to filter AgentActionProposals to delete.
+     * @example
+     * // Delete a few AgentActionProposals
+     * const { count } = await prisma.agentActionProposal.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AgentActionProposalDeleteManyArgs>(args?: SelectSubset<T, AgentActionProposalDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AgentActionProposals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentActionProposalUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AgentActionProposals
+     * const agentActionProposal = await prisma.agentActionProposal.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AgentActionProposalUpdateManyArgs>(args: SelectSubset<T, AgentActionProposalUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AgentActionProposals and returns the data updated in the database.
+     * @param {AgentActionProposalUpdateManyAndReturnArgs} args - Arguments to update many AgentActionProposals.
+     * @example
+     * // Update many AgentActionProposals
+     * const agentActionProposal = await prisma.agentActionProposal.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AgentActionProposals and only return the `id`
+     * const agentActionProposalWithIdOnly = await prisma.agentActionProposal.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AgentActionProposalUpdateManyAndReturnArgs>(args: SelectSubset<T, AgentActionProposalUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentActionProposalPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AgentActionProposal.
+     * @param {AgentActionProposalUpsertArgs} args - Arguments to update or create a AgentActionProposal.
+     * @example
+     * // Update or create a AgentActionProposal
+     * const agentActionProposal = await prisma.agentActionProposal.upsert({
+     *   create: {
+     *     // ... data to create a AgentActionProposal
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AgentActionProposal we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AgentActionProposalUpsertArgs>(args: SelectSubset<T, AgentActionProposalUpsertArgs<ExtArgs>>): Prisma__AgentActionProposalClient<$Result.GetResult<Prisma.$AgentActionProposalPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AgentActionProposals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentActionProposalCountArgs} args - Arguments to filter AgentActionProposals to count.
+     * @example
+     * // Count the number of AgentActionProposals
+     * const count = await prisma.agentActionProposal.count({
+     *   where: {
+     *     // ... the filter for the AgentActionProposals we want to count
+     *   }
+     * })
+    **/
+    count<T extends AgentActionProposalCountArgs>(
+      args?: Subset<T, AgentActionProposalCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AgentActionProposalCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AgentActionProposal.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentActionProposalAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AgentActionProposalAggregateArgs>(args: Subset<T, AgentActionProposalAggregateArgs>): Prisma.PrismaPromise<GetAgentActionProposalAggregateType<T>>
+
+    /**
+     * Group by AgentActionProposal.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentActionProposalGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AgentActionProposalGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AgentActionProposalGroupByArgs['orderBy'] }
+        : { orderBy?: AgentActionProposalGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AgentActionProposalGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAgentActionProposalGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AgentActionProposal model
+   */
+  readonly fields: AgentActionProposalFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AgentActionProposal.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AgentActionProposalClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    agent_run<T extends AgentRunDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AgentRunDefaultArgs<ExtArgs>>): Prisma__AgentRunClient<$Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    reviewed_by<T extends AgentActionProposal$reviewed_byArgs<ExtArgs> = {}>(args?: Subset<T, AgentActionProposal$reviewed_byArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AgentActionProposal model
+   */
+  interface AgentActionProposalFieldRefs {
+    readonly id: FieldRef<"AgentActionProposal", 'String'>
+    readonly agent_run_id: FieldRef<"AgentActionProposal", 'String'>
+    readonly action_type: FieldRef<"AgentActionProposal", 'AgentActionType'>
+    readonly tool_name: FieldRef<"AgentActionProposal", 'String'>
+    readonly original_payload: FieldRef<"AgentActionProposal", 'Json'>
+    readonly payload: FieldRef<"AgentActionProposal", 'Json'>
+    readonly transcript_quote: FieldRef<"AgentActionProposal", 'String'>
+    readonly clarification_note: FieldRef<"AgentActionProposal", 'String'>
+    readonly confidence_score: FieldRef<"AgentActionProposal", 'Float'>
+    readonly rationale: FieldRef<"AgentActionProposal", 'String'>
+    readonly decision: FieldRef<"AgentActionProposal", 'ProposalDecision'>
+    readonly review_comment: FieldRef<"AgentActionProposal", 'String'>
+    readonly is_executed: FieldRef<"AgentActionProposal", 'Boolean'>
+    readonly executed_at: FieldRef<"AgentActionProposal", 'DateTime'>
+    readonly reviewed_by_id: FieldRef<"AgentActionProposal", 'String'>
+    readonly reviewed_at: FieldRef<"AgentActionProposal", 'DateTime'>
+    readonly execution_result: FieldRef<"AgentActionProposal", 'Json'>
+    readonly created_at: FieldRef<"AgentActionProposal", 'DateTime'>
+    readonly updated_at: FieldRef<"AgentActionProposal", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AgentActionProposal findUnique
+   */
+  export type AgentActionProposalFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentActionProposal
+     */
+    select?: AgentActionProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentActionProposal
+     */
+    omit?: AgentActionProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentActionProposalInclude<ExtArgs> | null
+    /**
+     * Filter, which AgentActionProposal to fetch.
+     */
+    where: AgentActionProposalWhereUniqueInput
+  }
+
+  /**
+   * AgentActionProposal findUniqueOrThrow
+   */
+  export type AgentActionProposalFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentActionProposal
+     */
+    select?: AgentActionProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentActionProposal
+     */
+    omit?: AgentActionProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentActionProposalInclude<ExtArgs> | null
+    /**
+     * Filter, which AgentActionProposal to fetch.
+     */
+    where: AgentActionProposalWhereUniqueInput
+  }
+
+  /**
+   * AgentActionProposal findFirst
+   */
+  export type AgentActionProposalFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentActionProposal
+     */
+    select?: AgentActionProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentActionProposal
+     */
+    omit?: AgentActionProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentActionProposalInclude<ExtArgs> | null
+    /**
+     * Filter, which AgentActionProposal to fetch.
+     */
+    where?: AgentActionProposalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AgentActionProposals to fetch.
+     */
+    orderBy?: AgentActionProposalOrderByWithRelationInput | AgentActionProposalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AgentActionProposals.
+     */
+    cursor?: AgentActionProposalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AgentActionProposals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AgentActionProposals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AgentActionProposals.
+     */
+    distinct?: AgentActionProposalScalarFieldEnum | AgentActionProposalScalarFieldEnum[]
+  }
+
+  /**
+   * AgentActionProposal findFirstOrThrow
+   */
+  export type AgentActionProposalFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentActionProposal
+     */
+    select?: AgentActionProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentActionProposal
+     */
+    omit?: AgentActionProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentActionProposalInclude<ExtArgs> | null
+    /**
+     * Filter, which AgentActionProposal to fetch.
+     */
+    where?: AgentActionProposalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AgentActionProposals to fetch.
+     */
+    orderBy?: AgentActionProposalOrderByWithRelationInput | AgentActionProposalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AgentActionProposals.
+     */
+    cursor?: AgentActionProposalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AgentActionProposals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AgentActionProposals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AgentActionProposals.
+     */
+    distinct?: AgentActionProposalScalarFieldEnum | AgentActionProposalScalarFieldEnum[]
+  }
+
+  /**
+   * AgentActionProposal findMany
+   */
+  export type AgentActionProposalFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentActionProposal
+     */
+    select?: AgentActionProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentActionProposal
+     */
+    omit?: AgentActionProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentActionProposalInclude<ExtArgs> | null
+    /**
+     * Filter, which AgentActionProposals to fetch.
+     */
+    where?: AgentActionProposalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AgentActionProposals to fetch.
+     */
+    orderBy?: AgentActionProposalOrderByWithRelationInput | AgentActionProposalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AgentActionProposals.
+     */
+    cursor?: AgentActionProposalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AgentActionProposals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AgentActionProposals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AgentActionProposals.
+     */
+    distinct?: AgentActionProposalScalarFieldEnum | AgentActionProposalScalarFieldEnum[]
+  }
+
+  /**
+   * AgentActionProposal create
+   */
+  export type AgentActionProposalCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentActionProposal
+     */
+    select?: AgentActionProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentActionProposal
+     */
+    omit?: AgentActionProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentActionProposalInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AgentActionProposal.
+     */
+    data: XOR<AgentActionProposalCreateInput, AgentActionProposalUncheckedCreateInput>
+  }
+
+  /**
+   * AgentActionProposal createMany
+   */
+  export type AgentActionProposalCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AgentActionProposals.
+     */
+    data: AgentActionProposalCreateManyInput | AgentActionProposalCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AgentActionProposal createManyAndReturn
+   */
+  export type AgentActionProposalCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentActionProposal
+     */
+    select?: AgentActionProposalSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentActionProposal
+     */
+    omit?: AgentActionProposalOmit<ExtArgs> | null
+    /**
+     * The data used to create many AgentActionProposals.
+     */
+    data: AgentActionProposalCreateManyInput | AgentActionProposalCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentActionProposalIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AgentActionProposal update
+   */
+  export type AgentActionProposalUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentActionProposal
+     */
+    select?: AgentActionProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentActionProposal
+     */
+    omit?: AgentActionProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentActionProposalInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AgentActionProposal.
+     */
+    data: XOR<AgentActionProposalUpdateInput, AgentActionProposalUncheckedUpdateInput>
+    /**
+     * Choose, which AgentActionProposal to update.
+     */
+    where: AgentActionProposalWhereUniqueInput
+  }
+
+  /**
+   * AgentActionProposal updateMany
+   */
+  export type AgentActionProposalUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AgentActionProposals.
+     */
+    data: XOR<AgentActionProposalUpdateManyMutationInput, AgentActionProposalUncheckedUpdateManyInput>
+    /**
+     * Filter which AgentActionProposals to update
+     */
+    where?: AgentActionProposalWhereInput
+    /**
+     * Limit how many AgentActionProposals to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AgentActionProposal updateManyAndReturn
+   */
+  export type AgentActionProposalUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentActionProposal
+     */
+    select?: AgentActionProposalSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentActionProposal
+     */
+    omit?: AgentActionProposalOmit<ExtArgs> | null
+    /**
+     * The data used to update AgentActionProposals.
+     */
+    data: XOR<AgentActionProposalUpdateManyMutationInput, AgentActionProposalUncheckedUpdateManyInput>
+    /**
+     * Filter which AgentActionProposals to update
+     */
+    where?: AgentActionProposalWhereInput
+    /**
+     * Limit how many AgentActionProposals to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentActionProposalIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AgentActionProposal upsert
+   */
+  export type AgentActionProposalUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentActionProposal
+     */
+    select?: AgentActionProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentActionProposal
+     */
+    omit?: AgentActionProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentActionProposalInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AgentActionProposal to update in case it exists.
+     */
+    where: AgentActionProposalWhereUniqueInput
+    /**
+     * In case the AgentActionProposal found by the `where` argument doesn't exist, create a new AgentActionProposal with this data.
+     */
+    create: XOR<AgentActionProposalCreateInput, AgentActionProposalUncheckedCreateInput>
+    /**
+     * In case the AgentActionProposal was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AgentActionProposalUpdateInput, AgentActionProposalUncheckedUpdateInput>
+  }
+
+  /**
+   * AgentActionProposal delete
+   */
+  export type AgentActionProposalDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentActionProposal
+     */
+    select?: AgentActionProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentActionProposal
+     */
+    omit?: AgentActionProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentActionProposalInclude<ExtArgs> | null
+    /**
+     * Filter which AgentActionProposal to delete.
+     */
+    where: AgentActionProposalWhereUniqueInput
+  }
+
+  /**
+   * AgentActionProposal deleteMany
+   */
+  export type AgentActionProposalDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AgentActionProposals to delete
+     */
+    where?: AgentActionProposalWhereInput
+    /**
+     * Limit how many AgentActionProposals to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AgentActionProposal.reviewed_by
+   */
+  export type AgentActionProposal$reviewed_byArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * AgentActionProposal without action
+   */
+  export type AgentActionProposalDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentActionProposal
+     */
+    select?: AgentActionProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AgentActionProposal
+     */
+    omit?: AgentActionProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentActionProposalInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -17137,6 +22849,9 @@ export namespace Prisma {
   export const UserScalarFieldEnum: {
     id: 'id',
     username: 'username',
+    full_name: 'full_name',
+    nickname: 'nickname',
+    discord_id: 'discord_id',
     address: 'address',
     email: 'email',
     password_hash: 'password_hash',
@@ -17249,6 +22964,7 @@ export namespace Prisma {
     due_date: 'due_date',
     assignee_id: 'assignee_id',
     created_by_id: 'created_by_id',
+    blocked_by_id: 'blocked_by_id',
     is_deleted: 'is_deleted',
     deleted_at: 'deleted_at',
     created_at: 'created_at',
@@ -17313,12 +23029,106 @@ export namespace Prisma {
   export type Notification_fdScalarFieldEnum = (typeof Notification_fdScalarFieldEnum)[keyof typeof Notification_fdScalarFieldEnum]
 
 
+  export const AgentRunScalarFieldEnum: {
+    id: 'id',
+    meetwise_id: 'meetwise_id',
+    triggered_by_id: 'triggered_by_id',
+    meeting_title: 'meeting_title',
+    source_type: 'source_type',
+    model_used: 'model_used',
+    reasoning_trace: 'reasoning_trace',
+    status: 'status',
+    created_at: 'created_at',
+    updated_at: 'updated_at',
+    executed_at: 'executed_at'
+  };
+
+  export type AgentRunScalarFieldEnum = (typeof AgentRunScalarFieldEnum)[keyof typeof AgentRunScalarFieldEnum]
+
+
+  export const MeetingDecisionScalarFieldEnum: {
+    id: 'id',
+    agent_run_id: 'agent_run_id',
+    title: 'title',
+    summary: 'summary',
+    transcript_quote: 'transcript_quote',
+    speaker_name: 'speaker_name',
+    confidence_score: 'confidence_score',
+    decision: 'decision',
+    review_comment: 'review_comment',
+    reviewed_by_id: 'reviewed_by_id',
+    reviewed_at: 'reviewed_at',
+    created_at: 'created_at',
+    updated_at: 'updated_at'
+  };
+
+  export type MeetingDecisionScalarFieldEnum = (typeof MeetingDecisionScalarFieldEnum)[keyof typeof MeetingDecisionScalarFieldEnum]
+
+
+  export const UnresolvedIssueScalarFieldEnum: {
+    id: 'id',
+    agent_run_id: 'agent_run_id',
+    topic: 'topic',
+    question: 'question',
+    transcript_quote: 'transcript_quote',
+    speaker_name: 'speaker_name',
+    is_resolved: 'is_resolved',
+    resolution_note: 'resolution_note',
+    resolved_by_id: 'resolved_by_id',
+    resolved_at: 'resolved_at',
+    created_at: 'created_at',
+    updated_at: 'updated_at'
+  };
+
+  export type UnresolvedIssueScalarFieldEnum = (typeof UnresolvedIssueScalarFieldEnum)[keyof typeof UnresolvedIssueScalarFieldEnum]
+
+
+  export const AgentActionProposalScalarFieldEnum: {
+    id: 'id',
+    agent_run_id: 'agent_run_id',
+    action_type: 'action_type',
+    tool_name: 'tool_name',
+    original_payload: 'original_payload',
+    payload: 'payload',
+    transcript_quote: 'transcript_quote',
+    clarification_note: 'clarification_note',
+    confidence_score: 'confidence_score',
+    rationale: 'rationale',
+    decision: 'decision',
+    review_comment: 'review_comment',
+    is_executed: 'is_executed',
+    executed_at: 'executed_at',
+    reviewed_by_id: 'reviewed_by_id',
+    reviewed_at: 'reviewed_at',
+    execution_result: 'execution_result',
+    created_at: 'created_at',
+    updated_at: 'updated_at'
+  };
+
+  export type AgentActionProposalScalarFieldEnum = (typeof AgentActionProposalScalarFieldEnum)[keyof typeof AgentActionProposalScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
   };
 
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+  export const NullableJsonNullValueInput: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull
+  };
+
+  export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
   export const QueryMode: {
@@ -17335,6 +23145,15 @@ export namespace Prisma {
   };
 
   export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+  export const JsonNullValueFilter: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull,
+    AnyNull: typeof AnyNull
+  };
+
+  export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
   /**
@@ -17462,6 +23281,34 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+  /**
+   * Reference to a field of type 'AgentRunStatus'
+   */
+  export type EnumAgentRunStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AgentRunStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'AgentRunStatus[]'
+   */
+  export type ListEnumAgentRunStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AgentRunStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -17472,6 +23319,34 @@ export namespace Prisma {
    * Reference to a field of type 'Float[]'
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ProposalDecision'
+   */
+  export type EnumProposalDecisionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProposalDecision'>
+    
+
+
+  /**
+   * Reference to a field of type 'ProposalDecision[]'
+   */
+  export type ListEnumProposalDecisionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProposalDecision[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'AgentActionType'
+   */
+  export type EnumAgentActionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AgentActionType'>
+    
+
+
+  /**
+   * Reference to a field of type 'AgentActionType[]'
+   */
+  export type ListEnumAgentActionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AgentActionType[]'>
     
   /**
    * Deep Input Types
@@ -17544,6 +23419,9 @@ export namespace Prisma {
     NOT?: UserWhereInput | UserWhereInput[]
     id?: StringFilter<"User"> | string
     username?: StringFilter<"User"> | string
+    full_name?: StringNullableFilter<"User"> | string | null
+    nickname?: StringNullableFilter<"User"> | string | null
+    discord_id?: StringNullableFilter<"User"> | string | null
     address?: StringNullableFilter<"User"> | string | null
     email?: StringFilter<"User"> | string
     password_hash?: StringFilter<"User"> | string
@@ -17564,12 +23442,19 @@ export namespace Prisma {
     reminders?: ReminderListRelationFilter
     assigned_follow_ups?: FollowUpListRelationFilter
     created_follow_ups?: FollowUpListRelationFilter
+    triggered_agent_runs?: AgentRunListRelationFilter
+    reviewed_agent_proposals?: AgentActionProposalListRelationFilter
+    reviewed_decisions?: MeetingDecisionListRelationFilter
+    resolved_issues?: UnresolvedIssueListRelationFilter
     role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
   }
 
   export type UserOrderByWithRelationInput = {
     id?: SortOrder
     username?: SortOrder
+    full_name?: SortOrderInput | SortOrder
+    nickname?: SortOrderInput | SortOrder
+    discord_id?: SortOrderInput | SortOrder
     address?: SortOrderInput | SortOrder
     email?: SortOrder
     password_hash?: SortOrder
@@ -17590,6 +23475,10 @@ export namespace Prisma {
     reminders?: ReminderOrderByRelationAggregateInput
     assigned_follow_ups?: FollowUpOrderByRelationAggregateInput
     created_follow_ups?: FollowUpOrderByRelationAggregateInput
+    triggered_agent_runs?: AgentRunOrderByRelationAggregateInput
+    reviewed_agent_proposals?: AgentActionProposalOrderByRelationAggregateInput
+    reviewed_decisions?: MeetingDecisionOrderByRelationAggregateInput
+    resolved_issues?: UnresolvedIssueOrderByRelationAggregateInput
     role?: RoleOrderByWithRelationInput
   }
 
@@ -17600,6 +23489,9 @@ export namespace Prisma {
     AND?: UserWhereInput | UserWhereInput[]
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
+    full_name?: StringNullableFilter<"User"> | string | null
+    nickname?: StringNullableFilter<"User"> | string | null
+    discord_id?: StringNullableFilter<"User"> | string | null
     address?: StringNullableFilter<"User"> | string | null
     password_hash?: StringFilter<"User"> | string
     phone_number?: StringNullableFilter<"User"> | string | null
@@ -17619,12 +23511,19 @@ export namespace Prisma {
     reminders?: ReminderListRelationFilter
     assigned_follow_ups?: FollowUpListRelationFilter
     created_follow_ups?: FollowUpListRelationFilter
+    triggered_agent_runs?: AgentRunListRelationFilter
+    reviewed_agent_proposals?: AgentActionProposalListRelationFilter
+    reviewed_decisions?: MeetingDecisionListRelationFilter
+    resolved_issues?: UnresolvedIssueListRelationFilter
     role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
   }, "id" | "username" | "email">
 
   export type UserOrderByWithAggregationInput = {
     id?: SortOrder
     username?: SortOrder
+    full_name?: SortOrderInput | SortOrder
+    nickname?: SortOrderInput | SortOrder
+    discord_id?: SortOrderInput | SortOrder
     address?: SortOrderInput | SortOrder
     email?: SortOrder
     password_hash?: SortOrder
@@ -17647,6 +23546,9 @@ export namespace Prisma {
     NOT?: UserScalarWhereWithAggregatesInput | UserScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"User"> | string
     username?: StringWithAggregatesFilter<"User"> | string
+    full_name?: StringNullableWithAggregatesFilter<"User"> | string | null
+    nickname?: StringNullableWithAggregatesFilter<"User"> | string | null
+    discord_id?: StringNullableWithAggregatesFilter<"User"> | string | null
     address?: StringNullableWithAggregatesFilter<"User"> | string | null
     email?: StringWithAggregatesFilter<"User"> | string
     password_hash?: StringWithAggregatesFilter<"User"> | string
@@ -17809,6 +23711,7 @@ export namespace Prisma {
     updated_at?: DateTimeFilter<"MeetWise"> | Date | string
     deleted_at?: DateTimeNullableFilter<"MeetWise"> | Date | string | null
     document_histories?: DocumentHistoryListRelationFilter
+    agent_runs?: AgentRunListRelationFilter
     author?: XOR<UserScalarRelationFilter, UserWhereInput>
   }
 
@@ -17823,6 +23726,7 @@ export namespace Prisma {
     updated_at?: SortOrder
     deleted_at?: SortOrderInput | SortOrder
     document_histories?: DocumentHistoryOrderByRelationAggregateInput
+    agent_runs?: AgentRunOrderByRelationAggregateInput
     author?: UserOrderByWithRelationInput
   }
 
@@ -17840,6 +23744,7 @@ export namespace Prisma {
     updated_at?: DateTimeFilter<"MeetWise"> | Date | string
     deleted_at?: DateTimeNullableFilter<"MeetWise"> | Date | string | null
     document_histories?: DocumentHistoryListRelationFilter
+    agent_runs?: AgentRunListRelationFilter
     author?: XOR<UserScalarRelationFilter, UserWhereInput>
   }, "id">
 
@@ -18106,12 +24011,15 @@ export namespace Prisma {
     due_date?: DateTimeNullableFilter<"FollowUp"> | Date | string | null
     assignee_id?: StringNullableFilter<"FollowUp"> | string | null
     created_by_id?: StringFilter<"FollowUp"> | string
+    blocked_by_id?: StringNullableFilter<"FollowUp"> | string | null
     is_deleted?: BoolFilter<"FollowUp"> | boolean
     deleted_at?: DateTimeNullableFilter<"FollowUp"> | Date | string | null
     created_at?: DateTimeFilter<"FollowUp"> | Date | string
     updated_at?: DateTimeFilter<"FollowUp"> | Date | string
     assignee?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     created_by?: XOR<UserScalarRelationFilter, UserWhereInput>
+    blocked_by?: XOR<FollowUpNullableScalarRelationFilter, FollowUpWhereInput> | null
+    blocking?: FollowUpListRelationFilter
     tasks?: TaskListRelationFilter
   }
 
@@ -18125,12 +24033,15 @@ export namespace Prisma {
     due_date?: SortOrderInput | SortOrder
     assignee_id?: SortOrderInput | SortOrder
     created_by_id?: SortOrder
+    blocked_by_id?: SortOrderInput | SortOrder
     is_deleted?: SortOrder
     deleted_at?: SortOrderInput | SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
     assignee?: UserOrderByWithRelationInput
     created_by?: UserOrderByWithRelationInput
+    blocked_by?: FollowUpOrderByWithRelationInput
+    blocking?: FollowUpOrderByRelationAggregateInput
     tasks?: TaskOrderByRelationAggregateInput
   }
 
@@ -18147,12 +24058,15 @@ export namespace Prisma {
     due_date?: DateTimeNullableFilter<"FollowUp"> | Date | string | null
     assignee_id?: StringNullableFilter<"FollowUp"> | string | null
     created_by_id?: StringFilter<"FollowUp"> | string
+    blocked_by_id?: StringNullableFilter<"FollowUp"> | string | null
     is_deleted?: BoolFilter<"FollowUp"> | boolean
     deleted_at?: DateTimeNullableFilter<"FollowUp"> | Date | string | null
     created_at?: DateTimeFilter<"FollowUp"> | Date | string
     updated_at?: DateTimeFilter<"FollowUp"> | Date | string
     assignee?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     created_by?: XOR<UserScalarRelationFilter, UserWhereInput>
+    blocked_by?: XOR<FollowUpNullableScalarRelationFilter, FollowUpWhereInput> | null
+    blocking?: FollowUpListRelationFilter
     tasks?: TaskListRelationFilter
   }, "id">
 
@@ -18166,6 +24080,7 @@ export namespace Prisma {
     due_date?: SortOrderInput | SortOrder
     assignee_id?: SortOrderInput | SortOrder
     created_by_id?: SortOrder
+    blocked_by_id?: SortOrderInput | SortOrder
     is_deleted?: SortOrder
     deleted_at?: SortOrderInput | SortOrder
     created_at?: SortOrder
@@ -18188,6 +24103,7 @@ export namespace Prisma {
     due_date?: DateTimeNullableWithAggregatesFilter<"FollowUp"> | Date | string | null
     assignee_id?: StringNullableWithAggregatesFilter<"FollowUp"> | string | null
     created_by_id?: StringWithAggregatesFilter<"FollowUp"> | string
+    blocked_by_id?: StringNullableWithAggregatesFilter<"FollowUp"> | string | null
     is_deleted?: BoolWithAggregatesFilter<"FollowUp"> | boolean
     deleted_at?: DateTimeNullableWithAggregatesFilter<"FollowUp"> | Date | string | null
     created_at?: DateTimeWithAggregatesFilter<"FollowUp"> | Date | string
@@ -18477,6 +24393,426 @@ export namespace Prisma {
     deleted_at?: DateTimeNullableWithAggregatesFilter<"notification_fd"> | Date | string | null
   }
 
+  export type AgentRunWhereInput = {
+    AND?: AgentRunWhereInput | AgentRunWhereInput[]
+    OR?: AgentRunWhereInput[]
+    NOT?: AgentRunWhereInput | AgentRunWhereInput[]
+    id?: StringFilter<"AgentRun"> | string
+    meetwise_id?: StringNullableFilter<"AgentRun"> | string | null
+    triggered_by_id?: StringFilter<"AgentRun"> | string
+    meeting_title?: StringFilter<"AgentRun"> | string
+    source_type?: StringFilter<"AgentRun"> | string
+    model_used?: StringFilter<"AgentRun"> | string
+    reasoning_trace?: JsonFilter<"AgentRun">
+    status?: EnumAgentRunStatusFilter<"AgentRun"> | $Enums.AgentRunStatus
+    created_at?: DateTimeFilter<"AgentRun"> | Date | string
+    updated_at?: DateTimeFilter<"AgentRun"> | Date | string
+    executed_at?: DateTimeNullableFilter<"AgentRun"> | Date | string | null
+    meetwise?: XOR<MeetWiseNullableScalarRelationFilter, MeetWiseWhereInput> | null
+    triggered_by?: XOR<UserScalarRelationFilter, UserWhereInput>
+    proposals?: AgentActionProposalListRelationFilter
+    decisions?: MeetingDecisionListRelationFilter
+    issues?: UnresolvedIssueListRelationFilter
+  }
+
+  export type AgentRunOrderByWithRelationInput = {
+    id?: SortOrder
+    meetwise_id?: SortOrderInput | SortOrder
+    triggered_by_id?: SortOrder
+    meeting_title?: SortOrder
+    source_type?: SortOrder
+    model_used?: SortOrder
+    reasoning_trace?: SortOrder
+    status?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    executed_at?: SortOrderInput | SortOrder
+    meetwise?: MeetWiseOrderByWithRelationInput
+    triggered_by?: UserOrderByWithRelationInput
+    proposals?: AgentActionProposalOrderByRelationAggregateInput
+    decisions?: MeetingDecisionOrderByRelationAggregateInput
+    issues?: UnresolvedIssueOrderByRelationAggregateInput
+  }
+
+  export type AgentRunWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AgentRunWhereInput | AgentRunWhereInput[]
+    OR?: AgentRunWhereInput[]
+    NOT?: AgentRunWhereInput | AgentRunWhereInput[]
+    meetwise_id?: StringNullableFilter<"AgentRun"> | string | null
+    triggered_by_id?: StringFilter<"AgentRun"> | string
+    meeting_title?: StringFilter<"AgentRun"> | string
+    source_type?: StringFilter<"AgentRun"> | string
+    model_used?: StringFilter<"AgentRun"> | string
+    reasoning_trace?: JsonFilter<"AgentRun">
+    status?: EnumAgentRunStatusFilter<"AgentRun"> | $Enums.AgentRunStatus
+    created_at?: DateTimeFilter<"AgentRun"> | Date | string
+    updated_at?: DateTimeFilter<"AgentRun"> | Date | string
+    executed_at?: DateTimeNullableFilter<"AgentRun"> | Date | string | null
+    meetwise?: XOR<MeetWiseNullableScalarRelationFilter, MeetWiseWhereInput> | null
+    triggered_by?: XOR<UserScalarRelationFilter, UserWhereInput>
+    proposals?: AgentActionProposalListRelationFilter
+    decisions?: MeetingDecisionListRelationFilter
+    issues?: UnresolvedIssueListRelationFilter
+  }, "id">
+
+  export type AgentRunOrderByWithAggregationInput = {
+    id?: SortOrder
+    meetwise_id?: SortOrderInput | SortOrder
+    triggered_by_id?: SortOrder
+    meeting_title?: SortOrder
+    source_type?: SortOrder
+    model_used?: SortOrder
+    reasoning_trace?: SortOrder
+    status?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    executed_at?: SortOrderInput | SortOrder
+    _count?: AgentRunCountOrderByAggregateInput
+    _max?: AgentRunMaxOrderByAggregateInput
+    _min?: AgentRunMinOrderByAggregateInput
+  }
+
+  export type AgentRunScalarWhereWithAggregatesInput = {
+    AND?: AgentRunScalarWhereWithAggregatesInput | AgentRunScalarWhereWithAggregatesInput[]
+    OR?: AgentRunScalarWhereWithAggregatesInput[]
+    NOT?: AgentRunScalarWhereWithAggregatesInput | AgentRunScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AgentRun"> | string
+    meetwise_id?: StringNullableWithAggregatesFilter<"AgentRun"> | string | null
+    triggered_by_id?: StringWithAggregatesFilter<"AgentRun"> | string
+    meeting_title?: StringWithAggregatesFilter<"AgentRun"> | string
+    source_type?: StringWithAggregatesFilter<"AgentRun"> | string
+    model_used?: StringWithAggregatesFilter<"AgentRun"> | string
+    reasoning_trace?: JsonWithAggregatesFilter<"AgentRun">
+    status?: EnumAgentRunStatusWithAggregatesFilter<"AgentRun"> | $Enums.AgentRunStatus
+    created_at?: DateTimeWithAggregatesFilter<"AgentRun"> | Date | string
+    updated_at?: DateTimeWithAggregatesFilter<"AgentRun"> | Date | string
+    executed_at?: DateTimeNullableWithAggregatesFilter<"AgentRun"> | Date | string | null
+  }
+
+  export type MeetingDecisionWhereInput = {
+    AND?: MeetingDecisionWhereInput | MeetingDecisionWhereInput[]
+    OR?: MeetingDecisionWhereInput[]
+    NOT?: MeetingDecisionWhereInput | MeetingDecisionWhereInput[]
+    id?: StringFilter<"MeetingDecision"> | string
+    agent_run_id?: StringFilter<"MeetingDecision"> | string
+    title?: StringFilter<"MeetingDecision"> | string
+    summary?: StringFilter<"MeetingDecision"> | string
+    transcript_quote?: StringNullableFilter<"MeetingDecision"> | string | null
+    speaker_name?: StringNullableFilter<"MeetingDecision"> | string | null
+    confidence_score?: FloatFilter<"MeetingDecision"> | number
+    decision?: EnumProposalDecisionFilter<"MeetingDecision"> | $Enums.ProposalDecision
+    review_comment?: StringNullableFilter<"MeetingDecision"> | string | null
+    reviewed_by_id?: StringNullableFilter<"MeetingDecision"> | string | null
+    reviewed_at?: DateTimeNullableFilter<"MeetingDecision"> | Date | string | null
+    created_at?: DateTimeFilter<"MeetingDecision"> | Date | string
+    updated_at?: DateTimeFilter<"MeetingDecision"> | Date | string
+    agent_run?: XOR<AgentRunScalarRelationFilter, AgentRunWhereInput>
+    reviewed_by?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type MeetingDecisionOrderByWithRelationInput = {
+    id?: SortOrder
+    agent_run_id?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    transcript_quote?: SortOrderInput | SortOrder
+    speaker_name?: SortOrderInput | SortOrder
+    confidence_score?: SortOrder
+    decision?: SortOrder
+    review_comment?: SortOrderInput | SortOrder
+    reviewed_by_id?: SortOrderInput | SortOrder
+    reviewed_at?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    agent_run?: AgentRunOrderByWithRelationInput
+    reviewed_by?: UserOrderByWithRelationInput
+  }
+
+  export type MeetingDecisionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: MeetingDecisionWhereInput | MeetingDecisionWhereInput[]
+    OR?: MeetingDecisionWhereInput[]
+    NOT?: MeetingDecisionWhereInput | MeetingDecisionWhereInput[]
+    agent_run_id?: StringFilter<"MeetingDecision"> | string
+    title?: StringFilter<"MeetingDecision"> | string
+    summary?: StringFilter<"MeetingDecision"> | string
+    transcript_quote?: StringNullableFilter<"MeetingDecision"> | string | null
+    speaker_name?: StringNullableFilter<"MeetingDecision"> | string | null
+    confidence_score?: FloatFilter<"MeetingDecision"> | number
+    decision?: EnumProposalDecisionFilter<"MeetingDecision"> | $Enums.ProposalDecision
+    review_comment?: StringNullableFilter<"MeetingDecision"> | string | null
+    reviewed_by_id?: StringNullableFilter<"MeetingDecision"> | string | null
+    reviewed_at?: DateTimeNullableFilter<"MeetingDecision"> | Date | string | null
+    created_at?: DateTimeFilter<"MeetingDecision"> | Date | string
+    updated_at?: DateTimeFilter<"MeetingDecision"> | Date | string
+    agent_run?: XOR<AgentRunScalarRelationFilter, AgentRunWhereInput>
+    reviewed_by?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id">
+
+  export type MeetingDecisionOrderByWithAggregationInput = {
+    id?: SortOrder
+    agent_run_id?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    transcript_quote?: SortOrderInput | SortOrder
+    speaker_name?: SortOrderInput | SortOrder
+    confidence_score?: SortOrder
+    decision?: SortOrder
+    review_comment?: SortOrderInput | SortOrder
+    reviewed_by_id?: SortOrderInput | SortOrder
+    reviewed_at?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    _count?: MeetingDecisionCountOrderByAggregateInput
+    _avg?: MeetingDecisionAvgOrderByAggregateInput
+    _max?: MeetingDecisionMaxOrderByAggregateInput
+    _min?: MeetingDecisionMinOrderByAggregateInput
+    _sum?: MeetingDecisionSumOrderByAggregateInput
+  }
+
+  export type MeetingDecisionScalarWhereWithAggregatesInput = {
+    AND?: MeetingDecisionScalarWhereWithAggregatesInput | MeetingDecisionScalarWhereWithAggregatesInput[]
+    OR?: MeetingDecisionScalarWhereWithAggregatesInput[]
+    NOT?: MeetingDecisionScalarWhereWithAggregatesInput | MeetingDecisionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MeetingDecision"> | string
+    agent_run_id?: StringWithAggregatesFilter<"MeetingDecision"> | string
+    title?: StringWithAggregatesFilter<"MeetingDecision"> | string
+    summary?: StringWithAggregatesFilter<"MeetingDecision"> | string
+    transcript_quote?: StringNullableWithAggregatesFilter<"MeetingDecision"> | string | null
+    speaker_name?: StringNullableWithAggregatesFilter<"MeetingDecision"> | string | null
+    confidence_score?: FloatWithAggregatesFilter<"MeetingDecision"> | number
+    decision?: EnumProposalDecisionWithAggregatesFilter<"MeetingDecision"> | $Enums.ProposalDecision
+    review_comment?: StringNullableWithAggregatesFilter<"MeetingDecision"> | string | null
+    reviewed_by_id?: StringNullableWithAggregatesFilter<"MeetingDecision"> | string | null
+    reviewed_at?: DateTimeNullableWithAggregatesFilter<"MeetingDecision"> | Date | string | null
+    created_at?: DateTimeWithAggregatesFilter<"MeetingDecision"> | Date | string
+    updated_at?: DateTimeWithAggregatesFilter<"MeetingDecision"> | Date | string
+  }
+
+  export type UnresolvedIssueWhereInput = {
+    AND?: UnresolvedIssueWhereInput | UnresolvedIssueWhereInput[]
+    OR?: UnresolvedIssueWhereInput[]
+    NOT?: UnresolvedIssueWhereInput | UnresolvedIssueWhereInput[]
+    id?: StringFilter<"UnresolvedIssue"> | string
+    agent_run_id?: StringFilter<"UnresolvedIssue"> | string
+    topic?: StringFilter<"UnresolvedIssue"> | string
+    question?: StringFilter<"UnresolvedIssue"> | string
+    transcript_quote?: StringNullableFilter<"UnresolvedIssue"> | string | null
+    speaker_name?: StringNullableFilter<"UnresolvedIssue"> | string | null
+    is_resolved?: BoolFilter<"UnresolvedIssue"> | boolean
+    resolution_note?: StringNullableFilter<"UnresolvedIssue"> | string | null
+    resolved_by_id?: StringNullableFilter<"UnresolvedIssue"> | string | null
+    resolved_at?: DateTimeNullableFilter<"UnresolvedIssue"> | Date | string | null
+    created_at?: DateTimeFilter<"UnresolvedIssue"> | Date | string
+    updated_at?: DateTimeFilter<"UnresolvedIssue"> | Date | string
+    agent_run?: XOR<AgentRunScalarRelationFilter, AgentRunWhereInput>
+    resolved_by?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type UnresolvedIssueOrderByWithRelationInput = {
+    id?: SortOrder
+    agent_run_id?: SortOrder
+    topic?: SortOrder
+    question?: SortOrder
+    transcript_quote?: SortOrderInput | SortOrder
+    speaker_name?: SortOrderInput | SortOrder
+    is_resolved?: SortOrder
+    resolution_note?: SortOrderInput | SortOrder
+    resolved_by_id?: SortOrderInput | SortOrder
+    resolved_at?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    agent_run?: AgentRunOrderByWithRelationInput
+    resolved_by?: UserOrderByWithRelationInput
+  }
+
+  export type UnresolvedIssueWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: UnresolvedIssueWhereInput | UnresolvedIssueWhereInput[]
+    OR?: UnresolvedIssueWhereInput[]
+    NOT?: UnresolvedIssueWhereInput | UnresolvedIssueWhereInput[]
+    agent_run_id?: StringFilter<"UnresolvedIssue"> | string
+    topic?: StringFilter<"UnresolvedIssue"> | string
+    question?: StringFilter<"UnresolvedIssue"> | string
+    transcript_quote?: StringNullableFilter<"UnresolvedIssue"> | string | null
+    speaker_name?: StringNullableFilter<"UnresolvedIssue"> | string | null
+    is_resolved?: BoolFilter<"UnresolvedIssue"> | boolean
+    resolution_note?: StringNullableFilter<"UnresolvedIssue"> | string | null
+    resolved_by_id?: StringNullableFilter<"UnresolvedIssue"> | string | null
+    resolved_at?: DateTimeNullableFilter<"UnresolvedIssue"> | Date | string | null
+    created_at?: DateTimeFilter<"UnresolvedIssue"> | Date | string
+    updated_at?: DateTimeFilter<"UnresolvedIssue"> | Date | string
+    agent_run?: XOR<AgentRunScalarRelationFilter, AgentRunWhereInput>
+    resolved_by?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id">
+
+  export type UnresolvedIssueOrderByWithAggregationInput = {
+    id?: SortOrder
+    agent_run_id?: SortOrder
+    topic?: SortOrder
+    question?: SortOrder
+    transcript_quote?: SortOrderInput | SortOrder
+    speaker_name?: SortOrderInput | SortOrder
+    is_resolved?: SortOrder
+    resolution_note?: SortOrderInput | SortOrder
+    resolved_by_id?: SortOrderInput | SortOrder
+    resolved_at?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    _count?: UnresolvedIssueCountOrderByAggregateInput
+    _max?: UnresolvedIssueMaxOrderByAggregateInput
+    _min?: UnresolvedIssueMinOrderByAggregateInput
+  }
+
+  export type UnresolvedIssueScalarWhereWithAggregatesInput = {
+    AND?: UnresolvedIssueScalarWhereWithAggregatesInput | UnresolvedIssueScalarWhereWithAggregatesInput[]
+    OR?: UnresolvedIssueScalarWhereWithAggregatesInput[]
+    NOT?: UnresolvedIssueScalarWhereWithAggregatesInput | UnresolvedIssueScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"UnresolvedIssue"> | string
+    agent_run_id?: StringWithAggregatesFilter<"UnresolvedIssue"> | string
+    topic?: StringWithAggregatesFilter<"UnresolvedIssue"> | string
+    question?: StringWithAggregatesFilter<"UnresolvedIssue"> | string
+    transcript_quote?: StringNullableWithAggregatesFilter<"UnresolvedIssue"> | string | null
+    speaker_name?: StringNullableWithAggregatesFilter<"UnresolvedIssue"> | string | null
+    is_resolved?: BoolWithAggregatesFilter<"UnresolvedIssue"> | boolean
+    resolution_note?: StringNullableWithAggregatesFilter<"UnresolvedIssue"> | string | null
+    resolved_by_id?: StringNullableWithAggregatesFilter<"UnresolvedIssue"> | string | null
+    resolved_at?: DateTimeNullableWithAggregatesFilter<"UnresolvedIssue"> | Date | string | null
+    created_at?: DateTimeWithAggregatesFilter<"UnresolvedIssue"> | Date | string
+    updated_at?: DateTimeWithAggregatesFilter<"UnresolvedIssue"> | Date | string
+  }
+
+  export type AgentActionProposalWhereInput = {
+    AND?: AgentActionProposalWhereInput | AgentActionProposalWhereInput[]
+    OR?: AgentActionProposalWhereInput[]
+    NOT?: AgentActionProposalWhereInput | AgentActionProposalWhereInput[]
+    id?: StringFilter<"AgentActionProposal"> | string
+    agent_run_id?: StringFilter<"AgentActionProposal"> | string
+    action_type?: EnumAgentActionTypeFilter<"AgentActionProposal"> | $Enums.AgentActionType
+    tool_name?: StringFilter<"AgentActionProposal"> | string
+    original_payload?: JsonNullableFilter<"AgentActionProposal">
+    payload?: JsonFilter<"AgentActionProposal">
+    transcript_quote?: StringNullableFilter<"AgentActionProposal"> | string | null
+    clarification_note?: StringNullableFilter<"AgentActionProposal"> | string | null
+    confidence_score?: FloatFilter<"AgentActionProposal"> | number
+    rationale?: StringFilter<"AgentActionProposal"> | string
+    decision?: EnumProposalDecisionFilter<"AgentActionProposal"> | $Enums.ProposalDecision
+    review_comment?: StringNullableFilter<"AgentActionProposal"> | string | null
+    is_executed?: BoolFilter<"AgentActionProposal"> | boolean
+    executed_at?: DateTimeNullableFilter<"AgentActionProposal"> | Date | string | null
+    reviewed_by_id?: StringNullableFilter<"AgentActionProposal"> | string | null
+    reviewed_at?: DateTimeNullableFilter<"AgentActionProposal"> | Date | string | null
+    execution_result?: JsonNullableFilter<"AgentActionProposal">
+    created_at?: DateTimeFilter<"AgentActionProposal"> | Date | string
+    updated_at?: DateTimeFilter<"AgentActionProposal"> | Date | string
+    agent_run?: XOR<AgentRunScalarRelationFilter, AgentRunWhereInput>
+    reviewed_by?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type AgentActionProposalOrderByWithRelationInput = {
+    id?: SortOrder
+    agent_run_id?: SortOrder
+    action_type?: SortOrder
+    tool_name?: SortOrder
+    original_payload?: SortOrderInput | SortOrder
+    payload?: SortOrder
+    transcript_quote?: SortOrderInput | SortOrder
+    clarification_note?: SortOrderInput | SortOrder
+    confidence_score?: SortOrder
+    rationale?: SortOrder
+    decision?: SortOrder
+    review_comment?: SortOrderInput | SortOrder
+    is_executed?: SortOrder
+    executed_at?: SortOrderInput | SortOrder
+    reviewed_by_id?: SortOrderInput | SortOrder
+    reviewed_at?: SortOrderInput | SortOrder
+    execution_result?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    agent_run?: AgentRunOrderByWithRelationInput
+    reviewed_by?: UserOrderByWithRelationInput
+  }
+
+  export type AgentActionProposalWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AgentActionProposalWhereInput | AgentActionProposalWhereInput[]
+    OR?: AgentActionProposalWhereInput[]
+    NOT?: AgentActionProposalWhereInput | AgentActionProposalWhereInput[]
+    agent_run_id?: StringFilter<"AgentActionProposal"> | string
+    action_type?: EnumAgentActionTypeFilter<"AgentActionProposal"> | $Enums.AgentActionType
+    tool_name?: StringFilter<"AgentActionProposal"> | string
+    original_payload?: JsonNullableFilter<"AgentActionProposal">
+    payload?: JsonFilter<"AgentActionProposal">
+    transcript_quote?: StringNullableFilter<"AgentActionProposal"> | string | null
+    clarification_note?: StringNullableFilter<"AgentActionProposal"> | string | null
+    confidence_score?: FloatFilter<"AgentActionProposal"> | number
+    rationale?: StringFilter<"AgentActionProposal"> | string
+    decision?: EnumProposalDecisionFilter<"AgentActionProposal"> | $Enums.ProposalDecision
+    review_comment?: StringNullableFilter<"AgentActionProposal"> | string | null
+    is_executed?: BoolFilter<"AgentActionProposal"> | boolean
+    executed_at?: DateTimeNullableFilter<"AgentActionProposal"> | Date | string | null
+    reviewed_by_id?: StringNullableFilter<"AgentActionProposal"> | string | null
+    reviewed_at?: DateTimeNullableFilter<"AgentActionProposal"> | Date | string | null
+    execution_result?: JsonNullableFilter<"AgentActionProposal">
+    created_at?: DateTimeFilter<"AgentActionProposal"> | Date | string
+    updated_at?: DateTimeFilter<"AgentActionProposal"> | Date | string
+    agent_run?: XOR<AgentRunScalarRelationFilter, AgentRunWhereInput>
+    reviewed_by?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id">
+
+  export type AgentActionProposalOrderByWithAggregationInput = {
+    id?: SortOrder
+    agent_run_id?: SortOrder
+    action_type?: SortOrder
+    tool_name?: SortOrder
+    original_payload?: SortOrderInput | SortOrder
+    payload?: SortOrder
+    transcript_quote?: SortOrderInput | SortOrder
+    clarification_note?: SortOrderInput | SortOrder
+    confidence_score?: SortOrder
+    rationale?: SortOrder
+    decision?: SortOrder
+    review_comment?: SortOrderInput | SortOrder
+    is_executed?: SortOrder
+    executed_at?: SortOrderInput | SortOrder
+    reviewed_by_id?: SortOrderInput | SortOrder
+    reviewed_at?: SortOrderInput | SortOrder
+    execution_result?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    _count?: AgentActionProposalCountOrderByAggregateInput
+    _avg?: AgentActionProposalAvgOrderByAggregateInput
+    _max?: AgentActionProposalMaxOrderByAggregateInput
+    _min?: AgentActionProposalMinOrderByAggregateInput
+    _sum?: AgentActionProposalSumOrderByAggregateInput
+  }
+
+  export type AgentActionProposalScalarWhereWithAggregatesInput = {
+    AND?: AgentActionProposalScalarWhereWithAggregatesInput | AgentActionProposalScalarWhereWithAggregatesInput[]
+    OR?: AgentActionProposalScalarWhereWithAggregatesInput[]
+    NOT?: AgentActionProposalScalarWhereWithAggregatesInput | AgentActionProposalScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AgentActionProposal"> | string
+    agent_run_id?: StringWithAggregatesFilter<"AgentActionProposal"> | string
+    action_type?: EnumAgentActionTypeWithAggregatesFilter<"AgentActionProposal"> | $Enums.AgentActionType
+    tool_name?: StringWithAggregatesFilter<"AgentActionProposal"> | string
+    original_payload?: JsonNullableWithAggregatesFilter<"AgentActionProposal">
+    payload?: JsonWithAggregatesFilter<"AgentActionProposal">
+    transcript_quote?: StringNullableWithAggregatesFilter<"AgentActionProposal"> | string | null
+    clarification_note?: StringNullableWithAggregatesFilter<"AgentActionProposal"> | string | null
+    confidence_score?: FloatWithAggregatesFilter<"AgentActionProposal"> | number
+    rationale?: StringWithAggregatesFilter<"AgentActionProposal"> | string
+    decision?: EnumProposalDecisionWithAggregatesFilter<"AgentActionProposal"> | $Enums.ProposalDecision
+    review_comment?: StringNullableWithAggregatesFilter<"AgentActionProposal"> | string | null
+    is_executed?: BoolWithAggregatesFilter<"AgentActionProposal"> | boolean
+    executed_at?: DateTimeNullableWithAggregatesFilter<"AgentActionProposal"> | Date | string | null
+    reviewed_by_id?: StringNullableWithAggregatesFilter<"AgentActionProposal"> | string | null
+    reviewed_at?: DateTimeNullableWithAggregatesFilter<"AgentActionProposal"> | Date | string | null
+    execution_result?: JsonNullableWithAggregatesFilter<"AgentActionProposal">
+    created_at?: DateTimeWithAggregatesFilter<"AgentActionProposal"> | Date | string
+    updated_at?: DateTimeWithAggregatesFilter<"AgentActionProposal"> | Date | string
+  }
+
   export type RoleCreateInput = {
     id?: string
     name: string
@@ -18547,6 +24883,9 @@ export namespace Prisma {
   export type UserCreateInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -18566,12 +24905,19 @@ export namespace Prisma {
     reminders?: ReminderCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueCreateNestedManyWithoutResolved_byInput
     role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -18592,11 +24938,18 @@ export namespace Prisma {
     reminders?: ReminderUncheckedCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunUncheckedCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutResolved_byInput
   }
 
   export type UserUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -18616,12 +24969,19 @@ export namespace Prisma {
     reminders?: ReminderUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUpdateManyWithoutResolved_byNestedInput
     role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -18642,11 +25002,18 @@ export namespace Prisma {
     reminders?: ReminderUncheckedUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUncheckedUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUncheckedUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUncheckedUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUncheckedUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUncheckedUpdateManyWithoutResolved_byNestedInput
   }
 
   export type UserCreateManyInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -18663,6 +25030,9 @@ export namespace Prisma {
   export type UserUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -18678,6 +25048,9 @@ export namespace Prisma {
   export type UserUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -18846,6 +25219,7 @@ export namespace Prisma {
     updated_at?: Date | string
     deleted_at?: Date | string | null
     document_histories?: DocumentHistoryCreateNestedManyWithoutDocumentInput
+    agent_runs?: AgentRunCreateNestedManyWithoutMeetwiseInput
     author: UserCreateNestedOneWithoutMeetwise_documentsInput
   }
 
@@ -18860,6 +25234,7 @@ export namespace Prisma {
     updated_at?: Date | string
     deleted_at?: Date | string | null
     document_histories?: DocumentHistoryUncheckedCreateNestedManyWithoutDocumentInput
+    agent_runs?: AgentRunUncheckedCreateNestedManyWithoutMeetwiseInput
   }
 
   export type MeetWiseUpdateInput = {
@@ -18872,6 +25247,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     document_histories?: DocumentHistoryUpdateManyWithoutDocumentNestedInput
+    agent_runs?: AgentRunUpdateManyWithoutMeetwiseNestedInput
     author?: UserUpdateOneRequiredWithoutMeetwise_documentsNestedInput
   }
 
@@ -18886,6 +25262,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     document_histories?: DocumentHistoryUncheckedUpdateManyWithoutDocumentNestedInput
+    agent_runs?: AgentRunUncheckedUpdateManyWithoutMeetwiseNestedInput
   }
 
   export type MeetWiseCreateManyInput = {
@@ -19179,6 +25556,8 @@ export namespace Prisma {
     updated_at?: Date | string
     assignee?: UserCreateNestedOneWithoutAssigned_follow_upsInput
     created_by: UserCreateNestedOneWithoutCreated_follow_upsInput
+    blocked_by?: FollowUpCreateNestedOneWithoutBlockingInput
+    blocking?: FollowUpCreateNestedManyWithoutBlocked_byInput
     tasks?: TaskCreateNestedManyWithoutFollow_upInput
   }
 
@@ -19192,10 +25571,12 @@ export namespace Prisma {
     due_date?: Date | string | null
     assignee_id?: string | null
     created_by_id: string
+    blocked_by_id?: string | null
     is_deleted?: boolean
     deleted_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
+    blocking?: FollowUpUncheckedCreateNestedManyWithoutBlocked_byInput
     tasks?: TaskUncheckedCreateNestedManyWithoutFollow_upInput
   }
 
@@ -19213,6 +25594,8 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     assignee?: UserUpdateOneWithoutAssigned_follow_upsNestedInput
     created_by?: UserUpdateOneRequiredWithoutCreated_follow_upsNestedInput
+    blocked_by?: FollowUpUpdateOneWithoutBlockingNestedInput
+    blocking?: FollowUpUpdateManyWithoutBlocked_byNestedInput
     tasks?: TaskUpdateManyWithoutFollow_upNestedInput
   }
 
@@ -19226,10 +25609,12 @@ export namespace Prisma {
     due_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assignee_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_by_id?: StringFieldUpdateOperationsInput | string
+    blocked_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     is_deleted?: BoolFieldUpdateOperationsInput | boolean
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    blocking?: FollowUpUncheckedUpdateManyWithoutBlocked_byNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutFollow_upNestedInput
   }
 
@@ -19243,6 +25628,7 @@ export namespace Prisma {
     due_date?: Date | string | null
     assignee_id?: string | null
     created_by_id: string
+    blocked_by_id?: string | null
     is_deleted?: boolean
     deleted_at?: Date | string | null
     created_at?: Date | string
@@ -19273,6 +25659,7 @@ export namespace Prisma {
     due_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assignee_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_by_id?: StringFieldUpdateOperationsInput | string
+    blocked_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     is_deleted?: BoolFieldUpdateOperationsInput | boolean
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -19580,6 +25967,479 @@ export namespace Prisma {
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type AgentRunCreateInput = {
+    id?: string
+    meeting_title: string
+    source_type?: string
+    model_used: string
+    reasoning_trace: JsonNullValueInput | InputJsonValue
+    status?: $Enums.AgentRunStatus
+    created_at?: Date | string
+    updated_at?: Date | string
+    executed_at?: Date | string | null
+    meetwise?: MeetWiseCreateNestedOneWithoutAgent_runsInput
+    triggered_by: UserCreateNestedOneWithoutTriggered_agent_runsInput
+    proposals?: AgentActionProposalCreateNestedManyWithoutAgent_runInput
+    decisions?: MeetingDecisionCreateNestedManyWithoutAgent_runInput
+    issues?: UnresolvedIssueCreateNestedManyWithoutAgent_runInput
+  }
+
+  export type AgentRunUncheckedCreateInput = {
+    id?: string
+    meetwise_id?: string | null
+    triggered_by_id: string
+    meeting_title: string
+    source_type?: string
+    model_used: string
+    reasoning_trace: JsonNullValueInput | InputJsonValue
+    status?: $Enums.AgentRunStatus
+    created_at?: Date | string
+    updated_at?: Date | string
+    executed_at?: Date | string | null
+    proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutAgent_runInput
+    decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutAgent_runInput
+    issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutAgent_runInput
+  }
+
+  export type AgentRunUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meeting_title?: StringFieldUpdateOperationsInput | string
+    source_type?: StringFieldUpdateOperationsInput | string
+    model_used?: StringFieldUpdateOperationsInput | string
+    reasoning_trace?: JsonNullValueInput | InputJsonValue
+    status?: EnumAgentRunStatusFieldUpdateOperationsInput | $Enums.AgentRunStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    meetwise?: MeetWiseUpdateOneWithoutAgent_runsNestedInput
+    triggered_by?: UserUpdateOneRequiredWithoutTriggered_agent_runsNestedInput
+    proposals?: AgentActionProposalUpdateManyWithoutAgent_runNestedInput
+    decisions?: MeetingDecisionUpdateManyWithoutAgent_runNestedInput
+    issues?: UnresolvedIssueUpdateManyWithoutAgent_runNestedInput
+  }
+
+  export type AgentRunUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meetwise_id?: NullableStringFieldUpdateOperationsInput | string | null
+    triggered_by_id?: StringFieldUpdateOperationsInput | string
+    meeting_title?: StringFieldUpdateOperationsInput | string
+    source_type?: StringFieldUpdateOperationsInput | string
+    model_used?: StringFieldUpdateOperationsInput | string
+    reasoning_trace?: JsonNullValueInput | InputJsonValue
+    status?: EnumAgentRunStatusFieldUpdateOperationsInput | $Enums.AgentRunStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    proposals?: AgentActionProposalUncheckedUpdateManyWithoutAgent_runNestedInput
+    decisions?: MeetingDecisionUncheckedUpdateManyWithoutAgent_runNestedInput
+    issues?: UnresolvedIssueUncheckedUpdateManyWithoutAgent_runNestedInput
+  }
+
+  export type AgentRunCreateManyInput = {
+    id?: string
+    meetwise_id?: string | null
+    triggered_by_id: string
+    meeting_title: string
+    source_type?: string
+    model_used: string
+    reasoning_trace: JsonNullValueInput | InputJsonValue
+    status?: $Enums.AgentRunStatus
+    created_at?: Date | string
+    updated_at?: Date | string
+    executed_at?: Date | string | null
+  }
+
+  export type AgentRunUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meeting_title?: StringFieldUpdateOperationsInput | string
+    source_type?: StringFieldUpdateOperationsInput | string
+    model_used?: StringFieldUpdateOperationsInput | string
+    reasoning_trace?: JsonNullValueInput | InputJsonValue
+    status?: EnumAgentRunStatusFieldUpdateOperationsInput | $Enums.AgentRunStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AgentRunUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meetwise_id?: NullableStringFieldUpdateOperationsInput | string | null
+    triggered_by_id?: StringFieldUpdateOperationsInput | string
+    meeting_title?: StringFieldUpdateOperationsInput | string
+    source_type?: StringFieldUpdateOperationsInput | string
+    model_used?: StringFieldUpdateOperationsInput | string
+    reasoning_trace?: JsonNullValueInput | InputJsonValue
+    status?: EnumAgentRunStatusFieldUpdateOperationsInput | $Enums.AgentRunStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type MeetingDecisionCreateInput = {
+    id?: string
+    title: string
+    summary: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    confidence_score?: number
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    reviewed_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    agent_run: AgentRunCreateNestedOneWithoutDecisionsInput
+    reviewed_by?: UserCreateNestedOneWithoutReviewed_decisionsInput
+  }
+
+  export type MeetingDecisionUncheckedCreateInput = {
+    id?: string
+    agent_run_id: string
+    title: string
+    summary: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    confidence_score?: number
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    reviewed_by_id?: string | null
+    reviewed_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type MeetingDecisionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    agent_run?: AgentRunUpdateOneRequiredWithoutDecisionsNestedInput
+    reviewed_by?: UserUpdateOneWithoutReviewed_decisionsNestedInput
+  }
+
+  export type MeetingDecisionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    agent_run_id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MeetingDecisionCreateManyInput = {
+    id?: string
+    agent_run_id: string
+    title: string
+    summary: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    confidence_score?: number
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    reviewed_by_id?: string | null
+    reviewed_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type MeetingDecisionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MeetingDecisionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    agent_run_id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UnresolvedIssueCreateInput = {
+    id?: string
+    topic: string
+    question: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    is_resolved?: boolean
+    resolution_note?: string | null
+    resolved_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    agent_run: AgentRunCreateNestedOneWithoutIssuesInput
+    resolved_by?: UserCreateNestedOneWithoutResolved_issuesInput
+  }
+
+  export type UnresolvedIssueUncheckedCreateInput = {
+    id?: string
+    agent_run_id: string
+    topic: string
+    question: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    is_resolved?: boolean
+    resolution_note?: string | null
+    resolved_by_id?: string | null
+    resolved_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type UnresolvedIssueUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    topic?: StringFieldUpdateOperationsInput | string
+    question?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    is_resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolution_note?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    agent_run?: AgentRunUpdateOneRequiredWithoutIssuesNestedInput
+    resolved_by?: UserUpdateOneWithoutResolved_issuesNestedInput
+  }
+
+  export type UnresolvedIssueUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    agent_run_id?: StringFieldUpdateOperationsInput | string
+    topic?: StringFieldUpdateOperationsInput | string
+    question?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    is_resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolution_note?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UnresolvedIssueCreateManyInput = {
+    id?: string
+    agent_run_id: string
+    topic: string
+    question: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    is_resolved?: boolean
+    resolution_note?: string | null
+    resolved_by_id?: string | null
+    resolved_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type UnresolvedIssueUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    topic?: StringFieldUpdateOperationsInput | string
+    question?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    is_resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolution_note?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UnresolvedIssueUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    agent_run_id?: StringFieldUpdateOperationsInput | string
+    topic?: StringFieldUpdateOperationsInput | string
+    question?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    is_resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolution_note?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgentActionProposalCreateInput = {
+    id?: string
+    action_type: $Enums.AgentActionType
+    tool_name: string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload: JsonNullValueInput | InputJsonValue
+    transcript_quote?: string | null
+    clarification_note?: string | null
+    confidence_score?: number
+    rationale: string
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    is_executed?: boolean
+    executed_at?: Date | string | null
+    reviewed_at?: Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    updated_at?: Date | string
+    agent_run: AgentRunCreateNestedOneWithoutProposalsInput
+    reviewed_by?: UserCreateNestedOneWithoutReviewed_agent_proposalsInput
+  }
+
+  export type AgentActionProposalUncheckedCreateInput = {
+    id?: string
+    agent_run_id: string
+    action_type: $Enums.AgentActionType
+    tool_name: string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload: JsonNullValueInput | InputJsonValue
+    transcript_quote?: string | null
+    clarification_note?: string | null
+    confidence_score?: number
+    rationale: string
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    is_executed?: boolean
+    executed_at?: Date | string | null
+    reviewed_by_id?: string | null
+    reviewed_at?: Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type AgentActionProposalUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action_type?: EnumAgentActionTypeFieldUpdateOperationsInput | $Enums.AgentActionType
+    tool_name?: StringFieldUpdateOperationsInput | string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload?: JsonNullValueInput | InputJsonValue
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    clarification_note?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    rationale?: StringFieldUpdateOperationsInput | string
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    is_executed?: BoolFieldUpdateOperationsInput | boolean
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    agent_run?: AgentRunUpdateOneRequiredWithoutProposalsNestedInput
+    reviewed_by?: UserUpdateOneWithoutReviewed_agent_proposalsNestedInput
+  }
+
+  export type AgentActionProposalUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    agent_run_id?: StringFieldUpdateOperationsInput | string
+    action_type?: EnumAgentActionTypeFieldUpdateOperationsInput | $Enums.AgentActionType
+    tool_name?: StringFieldUpdateOperationsInput | string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload?: JsonNullValueInput | InputJsonValue
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    clarification_note?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    rationale?: StringFieldUpdateOperationsInput | string
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    is_executed?: BoolFieldUpdateOperationsInput | boolean
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgentActionProposalCreateManyInput = {
+    id?: string
+    agent_run_id: string
+    action_type: $Enums.AgentActionType
+    tool_name: string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload: JsonNullValueInput | InputJsonValue
+    transcript_quote?: string | null
+    clarification_note?: string | null
+    confidence_score?: number
+    rationale: string
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    is_executed?: boolean
+    executed_at?: Date | string | null
+    reviewed_by_id?: string | null
+    reviewed_at?: Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type AgentActionProposalUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action_type?: EnumAgentActionTypeFieldUpdateOperationsInput | $Enums.AgentActionType
+    tool_name?: StringFieldUpdateOperationsInput | string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload?: JsonNullValueInput | InputJsonValue
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    clarification_note?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    rationale?: StringFieldUpdateOperationsInput | string
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    is_executed?: BoolFieldUpdateOperationsInput | boolean
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgentActionProposalUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    agent_run_id?: StringFieldUpdateOperationsInput | string
+    action_type?: EnumAgentActionTypeFieldUpdateOperationsInput | $Enums.AgentActionType
+    tool_name?: StringFieldUpdateOperationsInput | string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload?: JsonNullValueInput | InputJsonValue
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    clarification_note?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    rationale?: StringFieldUpdateOperationsInput | string
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    is_executed?: BoolFieldUpdateOperationsInput | boolean
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -19768,6 +26628,30 @@ export namespace Prisma {
     none?: FollowUpWhereInput
   }
 
+  export type AgentRunListRelationFilter = {
+    every?: AgentRunWhereInput
+    some?: AgentRunWhereInput
+    none?: AgentRunWhereInput
+  }
+
+  export type AgentActionProposalListRelationFilter = {
+    every?: AgentActionProposalWhereInput
+    some?: AgentActionProposalWhereInput
+    none?: AgentActionProposalWhereInput
+  }
+
+  export type MeetingDecisionListRelationFilter = {
+    every?: MeetingDecisionWhereInput
+    some?: MeetingDecisionWhereInput
+    none?: MeetingDecisionWhereInput
+  }
+
+  export type UnresolvedIssueListRelationFilter = {
+    every?: UnresolvedIssueWhereInput
+    some?: UnresolvedIssueWhereInput
+    none?: UnresolvedIssueWhereInput
+  }
+
   export type RoleScalarRelationFilter = {
     is?: RoleWhereInput
     isNot?: RoleWhereInput
@@ -19806,9 +26690,28 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type AgentRunOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AgentActionProposalOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type MeetingDecisionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type UnresolvedIssueOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type UserCountOrderByAggregateInput = {
     id?: SortOrder
     username?: SortOrder
+    full_name?: SortOrder
+    nickname?: SortOrder
+    discord_id?: SortOrder
     address?: SortOrder
     email?: SortOrder
     password_hash?: SortOrder
@@ -19825,6 +26728,9 @@ export namespace Prisma {
   export type UserMaxOrderByAggregateInput = {
     id?: SortOrder
     username?: SortOrder
+    full_name?: SortOrder
+    nickname?: SortOrder
+    discord_id?: SortOrder
     address?: SortOrder
     email?: SortOrder
     password_hash?: SortOrder
@@ -19841,6 +26747,9 @@ export namespace Prisma {
   export type UserMinOrderByAggregateInput = {
     id?: SortOrder
     username?: SortOrder
+    full_name?: SortOrder
+    nickname?: SortOrder
+    discord_id?: SortOrder
     address?: SortOrder
     email?: SortOrder
     password_hash?: SortOrder
@@ -20173,6 +27082,11 @@ export namespace Prisma {
     isNot?: UserWhereInput | null
   }
 
+  export type FollowUpNullableScalarRelationFilter = {
+    is?: FollowUpWhereInput | null
+    isNot?: FollowUpWhereInput | null
+  }
+
   export type TaskListRelationFilter = {
     every?: TaskWhereInput
     some?: TaskWhereInput
@@ -20193,6 +27107,7 @@ export namespace Prisma {
     due_date?: SortOrder
     assignee_id?: SortOrder
     created_by_id?: SortOrder
+    blocked_by_id?: SortOrder
     is_deleted?: SortOrder
     deleted_at?: SortOrder
     created_at?: SortOrder
@@ -20209,6 +27124,7 @@ export namespace Prisma {
     due_date?: SortOrder
     assignee_id?: SortOrder
     created_by_id?: SortOrder
+    blocked_by_id?: SortOrder
     is_deleted?: SortOrder
     deleted_at?: SortOrder
     created_at?: SortOrder
@@ -20225,6 +27141,7 @@ export namespace Prisma {
     due_date?: SortOrder
     assignee_id?: SortOrder
     created_by_id?: SortOrder
+    blocked_by_id?: SortOrder
     is_deleted?: SortOrder
     deleted_at?: SortOrder
     created_at?: SortOrder
@@ -20454,6 +27371,401 @@ export namespace Prisma {
     _min?: NestedEnumNotificationTypeNameNullableFilter<$PrismaModel>
     _max?: NestedEnumNotificationTypeNameNullableFilter<$PrismaModel>
   }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type EnumAgentRunStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.AgentRunStatus | EnumAgentRunStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.AgentRunStatus[] | ListEnumAgentRunStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AgentRunStatus[] | ListEnumAgentRunStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumAgentRunStatusFilter<$PrismaModel> | $Enums.AgentRunStatus
+  }
+
+  export type MeetWiseNullableScalarRelationFilter = {
+    is?: MeetWiseWhereInput | null
+    isNot?: MeetWiseWhereInput | null
+  }
+
+  export type AgentRunCountOrderByAggregateInput = {
+    id?: SortOrder
+    meetwise_id?: SortOrder
+    triggered_by_id?: SortOrder
+    meeting_title?: SortOrder
+    source_type?: SortOrder
+    model_used?: SortOrder
+    reasoning_trace?: SortOrder
+    status?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    executed_at?: SortOrder
+  }
+
+  export type AgentRunMaxOrderByAggregateInput = {
+    id?: SortOrder
+    meetwise_id?: SortOrder
+    triggered_by_id?: SortOrder
+    meeting_title?: SortOrder
+    source_type?: SortOrder
+    model_used?: SortOrder
+    status?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    executed_at?: SortOrder
+  }
+
+  export type AgentRunMinOrderByAggregateInput = {
+    id?: SortOrder
+    meetwise_id?: SortOrder
+    triggered_by_id?: SortOrder
+    meeting_title?: SortOrder
+    source_type?: SortOrder
+    model_used?: SortOrder
+    status?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    executed_at?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
+
+  export type EnumAgentRunStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AgentRunStatus | EnumAgentRunStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.AgentRunStatus[] | ListEnumAgentRunStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AgentRunStatus[] | ListEnumAgentRunStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumAgentRunStatusWithAggregatesFilter<$PrismaModel> | $Enums.AgentRunStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAgentRunStatusFilter<$PrismaModel>
+    _max?: NestedEnumAgentRunStatusFilter<$PrismaModel>
+  }
+
+  export type FloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type EnumProposalDecisionFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProposalDecision | EnumProposalDecisionFieldRefInput<$PrismaModel>
+    in?: $Enums.ProposalDecision[] | ListEnumProposalDecisionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProposalDecision[] | ListEnumProposalDecisionFieldRefInput<$PrismaModel>
+    not?: NestedEnumProposalDecisionFilter<$PrismaModel> | $Enums.ProposalDecision
+  }
+
+  export type AgentRunScalarRelationFilter = {
+    is?: AgentRunWhereInput
+    isNot?: AgentRunWhereInput
+  }
+
+  export type MeetingDecisionCountOrderByAggregateInput = {
+    id?: SortOrder
+    agent_run_id?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    transcript_quote?: SortOrder
+    speaker_name?: SortOrder
+    confidence_score?: SortOrder
+    decision?: SortOrder
+    review_comment?: SortOrder
+    reviewed_by_id?: SortOrder
+    reviewed_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type MeetingDecisionAvgOrderByAggregateInput = {
+    confidence_score?: SortOrder
+  }
+
+  export type MeetingDecisionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    agent_run_id?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    transcript_quote?: SortOrder
+    speaker_name?: SortOrder
+    confidence_score?: SortOrder
+    decision?: SortOrder
+    review_comment?: SortOrder
+    reviewed_by_id?: SortOrder
+    reviewed_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type MeetingDecisionMinOrderByAggregateInput = {
+    id?: SortOrder
+    agent_run_id?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    transcript_quote?: SortOrder
+    speaker_name?: SortOrder
+    confidence_score?: SortOrder
+    decision?: SortOrder
+    review_comment?: SortOrder
+    reviewed_by_id?: SortOrder
+    reviewed_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type MeetingDecisionSumOrderByAggregateInput = {
+    confidence_score?: SortOrder
+  }
+
+  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type EnumProposalDecisionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProposalDecision | EnumProposalDecisionFieldRefInput<$PrismaModel>
+    in?: $Enums.ProposalDecision[] | ListEnumProposalDecisionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProposalDecision[] | ListEnumProposalDecisionFieldRefInput<$PrismaModel>
+    not?: NestedEnumProposalDecisionWithAggregatesFilter<$PrismaModel> | $Enums.ProposalDecision
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumProposalDecisionFilter<$PrismaModel>
+    _max?: NestedEnumProposalDecisionFilter<$PrismaModel>
+  }
+
+  export type UnresolvedIssueCountOrderByAggregateInput = {
+    id?: SortOrder
+    agent_run_id?: SortOrder
+    topic?: SortOrder
+    question?: SortOrder
+    transcript_quote?: SortOrder
+    speaker_name?: SortOrder
+    is_resolved?: SortOrder
+    resolution_note?: SortOrder
+    resolved_by_id?: SortOrder
+    resolved_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type UnresolvedIssueMaxOrderByAggregateInput = {
+    id?: SortOrder
+    agent_run_id?: SortOrder
+    topic?: SortOrder
+    question?: SortOrder
+    transcript_quote?: SortOrder
+    speaker_name?: SortOrder
+    is_resolved?: SortOrder
+    resolution_note?: SortOrder
+    resolved_by_id?: SortOrder
+    resolved_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type UnresolvedIssueMinOrderByAggregateInput = {
+    id?: SortOrder
+    agent_run_id?: SortOrder
+    topic?: SortOrder
+    question?: SortOrder
+    transcript_quote?: SortOrder
+    speaker_name?: SortOrder
+    is_resolved?: SortOrder
+    resolution_note?: SortOrder
+    resolved_by_id?: SortOrder
+    resolved_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type EnumAgentActionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.AgentActionType | EnumAgentActionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.AgentActionType[] | ListEnumAgentActionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AgentActionType[] | ListEnumAgentActionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumAgentActionTypeFilter<$PrismaModel> | $Enums.AgentActionType
+  }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type AgentActionProposalCountOrderByAggregateInput = {
+    id?: SortOrder
+    agent_run_id?: SortOrder
+    action_type?: SortOrder
+    tool_name?: SortOrder
+    original_payload?: SortOrder
+    payload?: SortOrder
+    transcript_quote?: SortOrder
+    clarification_note?: SortOrder
+    confidence_score?: SortOrder
+    rationale?: SortOrder
+    decision?: SortOrder
+    review_comment?: SortOrder
+    is_executed?: SortOrder
+    executed_at?: SortOrder
+    reviewed_by_id?: SortOrder
+    reviewed_at?: SortOrder
+    execution_result?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type AgentActionProposalAvgOrderByAggregateInput = {
+    confidence_score?: SortOrder
+  }
+
+  export type AgentActionProposalMaxOrderByAggregateInput = {
+    id?: SortOrder
+    agent_run_id?: SortOrder
+    action_type?: SortOrder
+    tool_name?: SortOrder
+    transcript_quote?: SortOrder
+    clarification_note?: SortOrder
+    confidence_score?: SortOrder
+    rationale?: SortOrder
+    decision?: SortOrder
+    review_comment?: SortOrder
+    is_executed?: SortOrder
+    executed_at?: SortOrder
+    reviewed_by_id?: SortOrder
+    reviewed_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type AgentActionProposalMinOrderByAggregateInput = {
+    id?: SortOrder
+    agent_run_id?: SortOrder
+    action_type?: SortOrder
+    tool_name?: SortOrder
+    transcript_quote?: SortOrder
+    clarification_note?: SortOrder
+    confidence_score?: SortOrder
+    rationale?: SortOrder
+    decision?: SortOrder
+    review_comment?: SortOrder
+    is_executed?: SortOrder
+    executed_at?: SortOrder
+    reviewed_by_id?: SortOrder
+    reviewed_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type AgentActionProposalSumOrderByAggregateInput = {
+    confidence_score?: SortOrder
+  }
+
+  export type EnumAgentActionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AgentActionType | EnumAgentActionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.AgentActionType[] | ListEnumAgentActionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AgentActionType[] | ListEnumAgentActionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumAgentActionTypeWithAggregatesFilter<$PrismaModel> | $Enums.AgentActionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAgentActionTypeFilter<$PrismaModel>
+    _max?: NestedEnumAgentActionTypeFilter<$PrismaModel>
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
 
   export type UserCreateNestedManyWithoutRoleInput = {
     create?: XOR<UserCreateWithoutRoleInput, UserUncheckedCreateWithoutRoleInput> | UserCreateWithoutRoleInput[] | UserUncheckedCreateWithoutRoleInput[]
@@ -20571,6 +27883,34 @@ export namespace Prisma {
     connect?: FollowUpWhereUniqueInput | FollowUpWhereUniqueInput[]
   }
 
+  export type AgentRunCreateNestedManyWithoutTriggered_byInput = {
+    create?: XOR<AgentRunCreateWithoutTriggered_byInput, AgentRunUncheckedCreateWithoutTriggered_byInput> | AgentRunCreateWithoutTriggered_byInput[] | AgentRunUncheckedCreateWithoutTriggered_byInput[]
+    connectOrCreate?: AgentRunCreateOrConnectWithoutTriggered_byInput | AgentRunCreateOrConnectWithoutTriggered_byInput[]
+    createMany?: AgentRunCreateManyTriggered_byInputEnvelope
+    connect?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+  }
+
+  export type AgentActionProposalCreateNestedManyWithoutReviewed_byInput = {
+    create?: XOR<AgentActionProposalCreateWithoutReviewed_byInput, AgentActionProposalUncheckedCreateWithoutReviewed_byInput> | AgentActionProposalCreateWithoutReviewed_byInput[] | AgentActionProposalUncheckedCreateWithoutReviewed_byInput[]
+    connectOrCreate?: AgentActionProposalCreateOrConnectWithoutReviewed_byInput | AgentActionProposalCreateOrConnectWithoutReviewed_byInput[]
+    createMany?: AgentActionProposalCreateManyReviewed_byInputEnvelope
+    connect?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+  }
+
+  export type MeetingDecisionCreateNestedManyWithoutReviewed_byInput = {
+    create?: XOR<MeetingDecisionCreateWithoutReviewed_byInput, MeetingDecisionUncheckedCreateWithoutReviewed_byInput> | MeetingDecisionCreateWithoutReviewed_byInput[] | MeetingDecisionUncheckedCreateWithoutReviewed_byInput[]
+    connectOrCreate?: MeetingDecisionCreateOrConnectWithoutReviewed_byInput | MeetingDecisionCreateOrConnectWithoutReviewed_byInput[]
+    createMany?: MeetingDecisionCreateManyReviewed_byInputEnvelope
+    connect?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+  }
+
+  export type UnresolvedIssueCreateNestedManyWithoutResolved_byInput = {
+    create?: XOR<UnresolvedIssueCreateWithoutResolved_byInput, UnresolvedIssueUncheckedCreateWithoutResolved_byInput> | UnresolvedIssueCreateWithoutResolved_byInput[] | UnresolvedIssueUncheckedCreateWithoutResolved_byInput[]
+    connectOrCreate?: UnresolvedIssueCreateOrConnectWithoutResolved_byInput | UnresolvedIssueCreateOrConnectWithoutResolved_byInput[]
+    createMany?: UnresolvedIssueCreateManyResolved_byInputEnvelope
+    connect?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+  }
+
   export type RoleCreateNestedOneWithoutUsersInput = {
     create?: XOR<RoleCreateWithoutUsersInput, RoleUncheckedCreateWithoutUsersInput>
     connectOrCreate?: RoleCreateOrConnectWithoutUsersInput
@@ -20637,6 +27977,34 @@ export namespace Prisma {
     connectOrCreate?: FollowUpCreateOrConnectWithoutCreated_byInput | FollowUpCreateOrConnectWithoutCreated_byInput[]
     createMany?: FollowUpCreateManyCreated_byInputEnvelope
     connect?: FollowUpWhereUniqueInput | FollowUpWhereUniqueInput[]
+  }
+
+  export type AgentRunUncheckedCreateNestedManyWithoutTriggered_byInput = {
+    create?: XOR<AgentRunCreateWithoutTriggered_byInput, AgentRunUncheckedCreateWithoutTriggered_byInput> | AgentRunCreateWithoutTriggered_byInput[] | AgentRunUncheckedCreateWithoutTriggered_byInput[]
+    connectOrCreate?: AgentRunCreateOrConnectWithoutTriggered_byInput | AgentRunCreateOrConnectWithoutTriggered_byInput[]
+    createMany?: AgentRunCreateManyTriggered_byInputEnvelope
+    connect?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+  }
+
+  export type AgentActionProposalUncheckedCreateNestedManyWithoutReviewed_byInput = {
+    create?: XOR<AgentActionProposalCreateWithoutReviewed_byInput, AgentActionProposalUncheckedCreateWithoutReviewed_byInput> | AgentActionProposalCreateWithoutReviewed_byInput[] | AgentActionProposalUncheckedCreateWithoutReviewed_byInput[]
+    connectOrCreate?: AgentActionProposalCreateOrConnectWithoutReviewed_byInput | AgentActionProposalCreateOrConnectWithoutReviewed_byInput[]
+    createMany?: AgentActionProposalCreateManyReviewed_byInputEnvelope
+    connect?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+  }
+
+  export type MeetingDecisionUncheckedCreateNestedManyWithoutReviewed_byInput = {
+    create?: XOR<MeetingDecisionCreateWithoutReviewed_byInput, MeetingDecisionUncheckedCreateWithoutReviewed_byInput> | MeetingDecisionCreateWithoutReviewed_byInput[] | MeetingDecisionUncheckedCreateWithoutReviewed_byInput[]
+    connectOrCreate?: MeetingDecisionCreateOrConnectWithoutReviewed_byInput | MeetingDecisionCreateOrConnectWithoutReviewed_byInput[]
+    createMany?: MeetingDecisionCreateManyReviewed_byInputEnvelope
+    connect?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+  }
+
+  export type UnresolvedIssueUncheckedCreateNestedManyWithoutResolved_byInput = {
+    create?: XOR<UnresolvedIssueCreateWithoutResolved_byInput, UnresolvedIssueUncheckedCreateWithoutResolved_byInput> | UnresolvedIssueCreateWithoutResolved_byInput[] | UnresolvedIssueUncheckedCreateWithoutResolved_byInput[]
+    connectOrCreate?: UnresolvedIssueCreateOrConnectWithoutResolved_byInput | UnresolvedIssueCreateOrConnectWithoutResolved_byInput[]
+    createMany?: UnresolvedIssueCreateManyResolved_byInputEnvelope
+    connect?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
   }
 
   export type NullableStringFieldUpdateOperationsInput = {
@@ -20773,6 +28141,62 @@ export namespace Prisma {
     deleteMany?: FollowUpScalarWhereInput | FollowUpScalarWhereInput[]
   }
 
+  export type AgentRunUpdateManyWithoutTriggered_byNestedInput = {
+    create?: XOR<AgentRunCreateWithoutTriggered_byInput, AgentRunUncheckedCreateWithoutTriggered_byInput> | AgentRunCreateWithoutTriggered_byInput[] | AgentRunUncheckedCreateWithoutTriggered_byInput[]
+    connectOrCreate?: AgentRunCreateOrConnectWithoutTriggered_byInput | AgentRunCreateOrConnectWithoutTriggered_byInput[]
+    upsert?: AgentRunUpsertWithWhereUniqueWithoutTriggered_byInput | AgentRunUpsertWithWhereUniqueWithoutTriggered_byInput[]
+    createMany?: AgentRunCreateManyTriggered_byInputEnvelope
+    set?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+    disconnect?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+    delete?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+    connect?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+    update?: AgentRunUpdateWithWhereUniqueWithoutTriggered_byInput | AgentRunUpdateWithWhereUniqueWithoutTriggered_byInput[]
+    updateMany?: AgentRunUpdateManyWithWhereWithoutTriggered_byInput | AgentRunUpdateManyWithWhereWithoutTriggered_byInput[]
+    deleteMany?: AgentRunScalarWhereInput | AgentRunScalarWhereInput[]
+  }
+
+  export type AgentActionProposalUpdateManyWithoutReviewed_byNestedInput = {
+    create?: XOR<AgentActionProposalCreateWithoutReviewed_byInput, AgentActionProposalUncheckedCreateWithoutReviewed_byInput> | AgentActionProposalCreateWithoutReviewed_byInput[] | AgentActionProposalUncheckedCreateWithoutReviewed_byInput[]
+    connectOrCreate?: AgentActionProposalCreateOrConnectWithoutReviewed_byInput | AgentActionProposalCreateOrConnectWithoutReviewed_byInput[]
+    upsert?: AgentActionProposalUpsertWithWhereUniqueWithoutReviewed_byInput | AgentActionProposalUpsertWithWhereUniqueWithoutReviewed_byInput[]
+    createMany?: AgentActionProposalCreateManyReviewed_byInputEnvelope
+    set?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+    disconnect?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+    delete?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+    connect?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+    update?: AgentActionProposalUpdateWithWhereUniqueWithoutReviewed_byInput | AgentActionProposalUpdateWithWhereUniqueWithoutReviewed_byInput[]
+    updateMany?: AgentActionProposalUpdateManyWithWhereWithoutReviewed_byInput | AgentActionProposalUpdateManyWithWhereWithoutReviewed_byInput[]
+    deleteMany?: AgentActionProposalScalarWhereInput | AgentActionProposalScalarWhereInput[]
+  }
+
+  export type MeetingDecisionUpdateManyWithoutReviewed_byNestedInput = {
+    create?: XOR<MeetingDecisionCreateWithoutReviewed_byInput, MeetingDecisionUncheckedCreateWithoutReviewed_byInput> | MeetingDecisionCreateWithoutReviewed_byInput[] | MeetingDecisionUncheckedCreateWithoutReviewed_byInput[]
+    connectOrCreate?: MeetingDecisionCreateOrConnectWithoutReviewed_byInput | MeetingDecisionCreateOrConnectWithoutReviewed_byInput[]
+    upsert?: MeetingDecisionUpsertWithWhereUniqueWithoutReviewed_byInput | MeetingDecisionUpsertWithWhereUniqueWithoutReviewed_byInput[]
+    createMany?: MeetingDecisionCreateManyReviewed_byInputEnvelope
+    set?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+    disconnect?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+    delete?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+    connect?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+    update?: MeetingDecisionUpdateWithWhereUniqueWithoutReviewed_byInput | MeetingDecisionUpdateWithWhereUniqueWithoutReviewed_byInput[]
+    updateMany?: MeetingDecisionUpdateManyWithWhereWithoutReviewed_byInput | MeetingDecisionUpdateManyWithWhereWithoutReviewed_byInput[]
+    deleteMany?: MeetingDecisionScalarWhereInput | MeetingDecisionScalarWhereInput[]
+  }
+
+  export type UnresolvedIssueUpdateManyWithoutResolved_byNestedInput = {
+    create?: XOR<UnresolvedIssueCreateWithoutResolved_byInput, UnresolvedIssueUncheckedCreateWithoutResolved_byInput> | UnresolvedIssueCreateWithoutResolved_byInput[] | UnresolvedIssueUncheckedCreateWithoutResolved_byInput[]
+    connectOrCreate?: UnresolvedIssueCreateOrConnectWithoutResolved_byInput | UnresolvedIssueCreateOrConnectWithoutResolved_byInput[]
+    upsert?: UnresolvedIssueUpsertWithWhereUniqueWithoutResolved_byInput | UnresolvedIssueUpsertWithWhereUniqueWithoutResolved_byInput[]
+    createMany?: UnresolvedIssueCreateManyResolved_byInputEnvelope
+    set?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+    disconnect?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+    delete?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+    connect?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+    update?: UnresolvedIssueUpdateWithWhereUniqueWithoutResolved_byInput | UnresolvedIssueUpdateWithWhereUniqueWithoutResolved_byInput[]
+    updateMany?: UnresolvedIssueUpdateManyWithWhereWithoutResolved_byInput | UnresolvedIssueUpdateManyWithWhereWithoutResolved_byInput[]
+    deleteMany?: UnresolvedIssueScalarWhereInput | UnresolvedIssueScalarWhereInput[]
+  }
+
   export type RoleUpdateOneRequiredWithoutUsersNestedInput = {
     create?: XOR<RoleCreateWithoutUsersInput, RoleUncheckedCreateWithoutUsersInput>
     connectOrCreate?: RoleCreateOrConnectWithoutUsersInput
@@ -20903,6 +28327,62 @@ export namespace Prisma {
     deleteMany?: FollowUpScalarWhereInput | FollowUpScalarWhereInput[]
   }
 
+  export type AgentRunUncheckedUpdateManyWithoutTriggered_byNestedInput = {
+    create?: XOR<AgentRunCreateWithoutTriggered_byInput, AgentRunUncheckedCreateWithoutTriggered_byInput> | AgentRunCreateWithoutTriggered_byInput[] | AgentRunUncheckedCreateWithoutTriggered_byInput[]
+    connectOrCreate?: AgentRunCreateOrConnectWithoutTriggered_byInput | AgentRunCreateOrConnectWithoutTriggered_byInput[]
+    upsert?: AgentRunUpsertWithWhereUniqueWithoutTriggered_byInput | AgentRunUpsertWithWhereUniqueWithoutTriggered_byInput[]
+    createMany?: AgentRunCreateManyTriggered_byInputEnvelope
+    set?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+    disconnect?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+    delete?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+    connect?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+    update?: AgentRunUpdateWithWhereUniqueWithoutTriggered_byInput | AgentRunUpdateWithWhereUniqueWithoutTriggered_byInput[]
+    updateMany?: AgentRunUpdateManyWithWhereWithoutTriggered_byInput | AgentRunUpdateManyWithWhereWithoutTriggered_byInput[]
+    deleteMany?: AgentRunScalarWhereInput | AgentRunScalarWhereInput[]
+  }
+
+  export type AgentActionProposalUncheckedUpdateManyWithoutReviewed_byNestedInput = {
+    create?: XOR<AgentActionProposalCreateWithoutReviewed_byInput, AgentActionProposalUncheckedCreateWithoutReviewed_byInput> | AgentActionProposalCreateWithoutReviewed_byInput[] | AgentActionProposalUncheckedCreateWithoutReviewed_byInput[]
+    connectOrCreate?: AgentActionProposalCreateOrConnectWithoutReviewed_byInput | AgentActionProposalCreateOrConnectWithoutReviewed_byInput[]
+    upsert?: AgentActionProposalUpsertWithWhereUniqueWithoutReviewed_byInput | AgentActionProposalUpsertWithWhereUniqueWithoutReviewed_byInput[]
+    createMany?: AgentActionProposalCreateManyReviewed_byInputEnvelope
+    set?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+    disconnect?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+    delete?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+    connect?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+    update?: AgentActionProposalUpdateWithWhereUniqueWithoutReviewed_byInput | AgentActionProposalUpdateWithWhereUniqueWithoutReviewed_byInput[]
+    updateMany?: AgentActionProposalUpdateManyWithWhereWithoutReviewed_byInput | AgentActionProposalUpdateManyWithWhereWithoutReviewed_byInput[]
+    deleteMany?: AgentActionProposalScalarWhereInput | AgentActionProposalScalarWhereInput[]
+  }
+
+  export type MeetingDecisionUncheckedUpdateManyWithoutReviewed_byNestedInput = {
+    create?: XOR<MeetingDecisionCreateWithoutReviewed_byInput, MeetingDecisionUncheckedCreateWithoutReviewed_byInput> | MeetingDecisionCreateWithoutReviewed_byInput[] | MeetingDecisionUncheckedCreateWithoutReviewed_byInput[]
+    connectOrCreate?: MeetingDecisionCreateOrConnectWithoutReviewed_byInput | MeetingDecisionCreateOrConnectWithoutReviewed_byInput[]
+    upsert?: MeetingDecisionUpsertWithWhereUniqueWithoutReviewed_byInput | MeetingDecisionUpsertWithWhereUniqueWithoutReviewed_byInput[]
+    createMany?: MeetingDecisionCreateManyReviewed_byInputEnvelope
+    set?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+    disconnect?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+    delete?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+    connect?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+    update?: MeetingDecisionUpdateWithWhereUniqueWithoutReviewed_byInput | MeetingDecisionUpdateWithWhereUniqueWithoutReviewed_byInput[]
+    updateMany?: MeetingDecisionUpdateManyWithWhereWithoutReviewed_byInput | MeetingDecisionUpdateManyWithWhereWithoutReviewed_byInput[]
+    deleteMany?: MeetingDecisionScalarWhereInput | MeetingDecisionScalarWhereInput[]
+  }
+
+  export type UnresolvedIssueUncheckedUpdateManyWithoutResolved_byNestedInput = {
+    create?: XOR<UnresolvedIssueCreateWithoutResolved_byInput, UnresolvedIssueUncheckedCreateWithoutResolved_byInput> | UnresolvedIssueCreateWithoutResolved_byInput[] | UnresolvedIssueUncheckedCreateWithoutResolved_byInput[]
+    connectOrCreate?: UnresolvedIssueCreateOrConnectWithoutResolved_byInput | UnresolvedIssueCreateOrConnectWithoutResolved_byInput[]
+    upsert?: UnresolvedIssueUpsertWithWhereUniqueWithoutResolved_byInput | UnresolvedIssueUpsertWithWhereUniqueWithoutResolved_byInput[]
+    createMany?: UnresolvedIssueCreateManyResolved_byInputEnvelope
+    set?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+    disconnect?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+    delete?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+    connect?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+    update?: UnresolvedIssueUpdateWithWhereUniqueWithoutResolved_byInput | UnresolvedIssueUpdateWithWhereUniqueWithoutResolved_byInput[]
+    updateMany?: UnresolvedIssueUpdateManyWithWhereWithoutResolved_byInput | UnresolvedIssueUpdateManyWithWhereWithoutResolved_byInput[]
+    deleteMany?: UnresolvedIssueScalarWhereInput | UnresolvedIssueScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutGoogle_meet_credentialInput = {
     create?: XOR<UserCreateWithoutGoogle_meet_credentialInput, UserUncheckedCreateWithoutGoogle_meet_credentialInput>
     connectOrCreate?: UserCreateOrConnectWithoutGoogle_meet_credentialInput
@@ -20938,6 +28418,13 @@ export namespace Prisma {
     connect?: DocumentHistoryWhereUniqueInput | DocumentHistoryWhereUniqueInput[]
   }
 
+  export type AgentRunCreateNestedManyWithoutMeetwiseInput = {
+    create?: XOR<AgentRunCreateWithoutMeetwiseInput, AgentRunUncheckedCreateWithoutMeetwiseInput> | AgentRunCreateWithoutMeetwiseInput[] | AgentRunUncheckedCreateWithoutMeetwiseInput[]
+    connectOrCreate?: AgentRunCreateOrConnectWithoutMeetwiseInput | AgentRunCreateOrConnectWithoutMeetwiseInput[]
+    createMany?: AgentRunCreateManyMeetwiseInputEnvelope
+    connect?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+  }
+
   export type UserCreateNestedOneWithoutMeetwise_documentsInput = {
     create?: XOR<UserCreateWithoutMeetwise_documentsInput, UserUncheckedCreateWithoutMeetwise_documentsInput>
     connectOrCreate?: UserCreateOrConnectWithoutMeetwise_documentsInput
@@ -20949,6 +28436,13 @@ export namespace Prisma {
     connectOrCreate?: DocumentHistoryCreateOrConnectWithoutDocumentInput | DocumentHistoryCreateOrConnectWithoutDocumentInput[]
     createMany?: DocumentHistoryCreateManyDocumentInputEnvelope
     connect?: DocumentHistoryWhereUniqueInput | DocumentHistoryWhereUniqueInput[]
+  }
+
+  export type AgentRunUncheckedCreateNestedManyWithoutMeetwiseInput = {
+    create?: XOR<AgentRunCreateWithoutMeetwiseInput, AgentRunUncheckedCreateWithoutMeetwiseInput> | AgentRunCreateWithoutMeetwiseInput[] | AgentRunUncheckedCreateWithoutMeetwiseInput[]
+    connectOrCreate?: AgentRunCreateOrConnectWithoutMeetwiseInput | AgentRunCreateOrConnectWithoutMeetwiseInput[]
+    createMany?: AgentRunCreateManyMeetwiseInputEnvelope
+    connect?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
   }
 
   export type DocumentHistoryUpdateManyWithoutDocumentNestedInput = {
@@ -20963,6 +28457,20 @@ export namespace Prisma {
     update?: DocumentHistoryUpdateWithWhereUniqueWithoutDocumentInput | DocumentHistoryUpdateWithWhereUniqueWithoutDocumentInput[]
     updateMany?: DocumentHistoryUpdateManyWithWhereWithoutDocumentInput | DocumentHistoryUpdateManyWithWhereWithoutDocumentInput[]
     deleteMany?: DocumentHistoryScalarWhereInput | DocumentHistoryScalarWhereInput[]
+  }
+
+  export type AgentRunUpdateManyWithoutMeetwiseNestedInput = {
+    create?: XOR<AgentRunCreateWithoutMeetwiseInput, AgentRunUncheckedCreateWithoutMeetwiseInput> | AgentRunCreateWithoutMeetwiseInput[] | AgentRunUncheckedCreateWithoutMeetwiseInput[]
+    connectOrCreate?: AgentRunCreateOrConnectWithoutMeetwiseInput | AgentRunCreateOrConnectWithoutMeetwiseInput[]
+    upsert?: AgentRunUpsertWithWhereUniqueWithoutMeetwiseInput | AgentRunUpsertWithWhereUniqueWithoutMeetwiseInput[]
+    createMany?: AgentRunCreateManyMeetwiseInputEnvelope
+    set?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+    disconnect?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+    delete?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+    connect?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+    update?: AgentRunUpdateWithWhereUniqueWithoutMeetwiseInput | AgentRunUpdateWithWhereUniqueWithoutMeetwiseInput[]
+    updateMany?: AgentRunUpdateManyWithWhereWithoutMeetwiseInput | AgentRunUpdateManyWithWhereWithoutMeetwiseInput[]
+    deleteMany?: AgentRunScalarWhereInput | AgentRunScalarWhereInput[]
   }
 
   export type UserUpdateOneRequiredWithoutMeetwise_documentsNestedInput = {
@@ -20985,6 +28493,20 @@ export namespace Prisma {
     update?: DocumentHistoryUpdateWithWhereUniqueWithoutDocumentInput | DocumentHistoryUpdateWithWhereUniqueWithoutDocumentInput[]
     updateMany?: DocumentHistoryUpdateManyWithWhereWithoutDocumentInput | DocumentHistoryUpdateManyWithWhereWithoutDocumentInput[]
     deleteMany?: DocumentHistoryScalarWhereInput | DocumentHistoryScalarWhereInput[]
+  }
+
+  export type AgentRunUncheckedUpdateManyWithoutMeetwiseNestedInput = {
+    create?: XOR<AgentRunCreateWithoutMeetwiseInput, AgentRunUncheckedCreateWithoutMeetwiseInput> | AgentRunCreateWithoutMeetwiseInput[] | AgentRunUncheckedCreateWithoutMeetwiseInput[]
+    connectOrCreate?: AgentRunCreateOrConnectWithoutMeetwiseInput | AgentRunCreateOrConnectWithoutMeetwiseInput[]
+    upsert?: AgentRunUpsertWithWhereUniqueWithoutMeetwiseInput | AgentRunUpsertWithWhereUniqueWithoutMeetwiseInput[]
+    createMany?: AgentRunCreateManyMeetwiseInputEnvelope
+    set?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+    disconnect?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+    delete?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+    connect?: AgentRunWhereUniqueInput | AgentRunWhereUniqueInput[]
+    update?: AgentRunUpdateWithWhereUniqueWithoutMeetwiseInput | AgentRunUpdateWithWhereUniqueWithoutMeetwiseInput[]
+    updateMany?: AgentRunUpdateManyWithWhereWithoutMeetwiseInput | AgentRunUpdateManyWithWhereWithoutMeetwiseInput[]
+    deleteMany?: AgentRunScalarWhereInput | AgentRunScalarWhereInput[]
   }
 
   export type MeetWiseCreateNestedOneWithoutDocument_historiesInput = {
@@ -21049,11 +28571,31 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type FollowUpCreateNestedOneWithoutBlockingInput = {
+    create?: XOR<FollowUpCreateWithoutBlockingInput, FollowUpUncheckedCreateWithoutBlockingInput>
+    connectOrCreate?: FollowUpCreateOrConnectWithoutBlockingInput
+    connect?: FollowUpWhereUniqueInput
+  }
+
+  export type FollowUpCreateNestedManyWithoutBlocked_byInput = {
+    create?: XOR<FollowUpCreateWithoutBlocked_byInput, FollowUpUncheckedCreateWithoutBlocked_byInput> | FollowUpCreateWithoutBlocked_byInput[] | FollowUpUncheckedCreateWithoutBlocked_byInput[]
+    connectOrCreate?: FollowUpCreateOrConnectWithoutBlocked_byInput | FollowUpCreateOrConnectWithoutBlocked_byInput[]
+    createMany?: FollowUpCreateManyBlocked_byInputEnvelope
+    connect?: FollowUpWhereUniqueInput | FollowUpWhereUniqueInput[]
+  }
+
   export type TaskCreateNestedManyWithoutFollow_upInput = {
     create?: XOR<TaskCreateWithoutFollow_upInput, TaskUncheckedCreateWithoutFollow_upInput> | TaskCreateWithoutFollow_upInput[] | TaskUncheckedCreateWithoutFollow_upInput[]
     connectOrCreate?: TaskCreateOrConnectWithoutFollow_upInput | TaskCreateOrConnectWithoutFollow_upInput[]
     createMany?: TaskCreateManyFollow_upInputEnvelope
     connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+  }
+
+  export type FollowUpUncheckedCreateNestedManyWithoutBlocked_byInput = {
+    create?: XOR<FollowUpCreateWithoutBlocked_byInput, FollowUpUncheckedCreateWithoutBlocked_byInput> | FollowUpCreateWithoutBlocked_byInput[] | FollowUpUncheckedCreateWithoutBlocked_byInput[]
+    connectOrCreate?: FollowUpCreateOrConnectWithoutBlocked_byInput | FollowUpCreateOrConnectWithoutBlocked_byInput[]
+    createMany?: FollowUpCreateManyBlocked_byInputEnvelope
+    connect?: FollowUpWhereUniqueInput | FollowUpWhereUniqueInput[]
   }
 
   export type TaskUncheckedCreateNestedManyWithoutFollow_upInput = {
@@ -21089,6 +28631,30 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCreated_follow_upsInput, UserUpdateWithoutCreated_follow_upsInput>, UserUncheckedUpdateWithoutCreated_follow_upsInput>
   }
 
+  export type FollowUpUpdateOneWithoutBlockingNestedInput = {
+    create?: XOR<FollowUpCreateWithoutBlockingInput, FollowUpUncheckedCreateWithoutBlockingInput>
+    connectOrCreate?: FollowUpCreateOrConnectWithoutBlockingInput
+    upsert?: FollowUpUpsertWithoutBlockingInput
+    disconnect?: FollowUpWhereInput | boolean
+    delete?: FollowUpWhereInput | boolean
+    connect?: FollowUpWhereUniqueInput
+    update?: XOR<XOR<FollowUpUpdateToOneWithWhereWithoutBlockingInput, FollowUpUpdateWithoutBlockingInput>, FollowUpUncheckedUpdateWithoutBlockingInput>
+  }
+
+  export type FollowUpUpdateManyWithoutBlocked_byNestedInput = {
+    create?: XOR<FollowUpCreateWithoutBlocked_byInput, FollowUpUncheckedCreateWithoutBlocked_byInput> | FollowUpCreateWithoutBlocked_byInput[] | FollowUpUncheckedCreateWithoutBlocked_byInput[]
+    connectOrCreate?: FollowUpCreateOrConnectWithoutBlocked_byInput | FollowUpCreateOrConnectWithoutBlocked_byInput[]
+    upsert?: FollowUpUpsertWithWhereUniqueWithoutBlocked_byInput | FollowUpUpsertWithWhereUniqueWithoutBlocked_byInput[]
+    createMany?: FollowUpCreateManyBlocked_byInputEnvelope
+    set?: FollowUpWhereUniqueInput | FollowUpWhereUniqueInput[]
+    disconnect?: FollowUpWhereUniqueInput | FollowUpWhereUniqueInput[]
+    delete?: FollowUpWhereUniqueInput | FollowUpWhereUniqueInput[]
+    connect?: FollowUpWhereUniqueInput | FollowUpWhereUniqueInput[]
+    update?: FollowUpUpdateWithWhereUniqueWithoutBlocked_byInput | FollowUpUpdateWithWhereUniqueWithoutBlocked_byInput[]
+    updateMany?: FollowUpUpdateManyWithWhereWithoutBlocked_byInput | FollowUpUpdateManyWithWhereWithoutBlocked_byInput[]
+    deleteMany?: FollowUpScalarWhereInput | FollowUpScalarWhereInput[]
+  }
+
   export type TaskUpdateManyWithoutFollow_upNestedInput = {
     create?: XOR<TaskCreateWithoutFollow_upInput, TaskUncheckedCreateWithoutFollow_upInput> | TaskCreateWithoutFollow_upInput[] | TaskUncheckedCreateWithoutFollow_upInput[]
     connectOrCreate?: TaskCreateOrConnectWithoutFollow_upInput | TaskCreateOrConnectWithoutFollow_upInput[]
@@ -21101,6 +28667,20 @@ export namespace Prisma {
     update?: TaskUpdateWithWhereUniqueWithoutFollow_upInput | TaskUpdateWithWhereUniqueWithoutFollow_upInput[]
     updateMany?: TaskUpdateManyWithWhereWithoutFollow_upInput | TaskUpdateManyWithWhereWithoutFollow_upInput[]
     deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
+  }
+
+  export type FollowUpUncheckedUpdateManyWithoutBlocked_byNestedInput = {
+    create?: XOR<FollowUpCreateWithoutBlocked_byInput, FollowUpUncheckedCreateWithoutBlocked_byInput> | FollowUpCreateWithoutBlocked_byInput[] | FollowUpUncheckedCreateWithoutBlocked_byInput[]
+    connectOrCreate?: FollowUpCreateOrConnectWithoutBlocked_byInput | FollowUpCreateOrConnectWithoutBlocked_byInput[]
+    upsert?: FollowUpUpsertWithWhereUniqueWithoutBlocked_byInput | FollowUpUpsertWithWhereUniqueWithoutBlocked_byInput[]
+    createMany?: FollowUpCreateManyBlocked_byInputEnvelope
+    set?: FollowUpWhereUniqueInput | FollowUpWhereUniqueInput[]
+    disconnect?: FollowUpWhereUniqueInput | FollowUpWhereUniqueInput[]
+    delete?: FollowUpWhereUniqueInput | FollowUpWhereUniqueInput[]
+    connect?: FollowUpWhereUniqueInput | FollowUpWhereUniqueInput[]
+    update?: FollowUpUpdateWithWhereUniqueWithoutBlocked_byInput | FollowUpUpdateWithWhereUniqueWithoutBlocked_byInput[]
+    updateMany?: FollowUpUpdateManyWithWhereWithoutBlocked_byInput | FollowUpUpdateManyWithWhereWithoutBlocked_byInput[]
+    deleteMany?: FollowUpScalarWhereInput | FollowUpScalarWhereInput[]
   }
 
   export type TaskUncheckedUpdateManyWithoutFollow_upNestedInput = {
@@ -21225,6 +28805,272 @@ export namespace Prisma {
 
   export type NullableEnumNotificationTypeNameFieldUpdateOperationsInput = {
     set?: $Enums.NotificationTypeName | null
+  }
+
+  export type MeetWiseCreateNestedOneWithoutAgent_runsInput = {
+    create?: XOR<MeetWiseCreateWithoutAgent_runsInput, MeetWiseUncheckedCreateWithoutAgent_runsInput>
+    connectOrCreate?: MeetWiseCreateOrConnectWithoutAgent_runsInput
+    connect?: MeetWiseWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutTriggered_agent_runsInput = {
+    create?: XOR<UserCreateWithoutTriggered_agent_runsInput, UserUncheckedCreateWithoutTriggered_agent_runsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutTriggered_agent_runsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type AgentActionProposalCreateNestedManyWithoutAgent_runInput = {
+    create?: XOR<AgentActionProposalCreateWithoutAgent_runInput, AgentActionProposalUncheckedCreateWithoutAgent_runInput> | AgentActionProposalCreateWithoutAgent_runInput[] | AgentActionProposalUncheckedCreateWithoutAgent_runInput[]
+    connectOrCreate?: AgentActionProposalCreateOrConnectWithoutAgent_runInput | AgentActionProposalCreateOrConnectWithoutAgent_runInput[]
+    createMany?: AgentActionProposalCreateManyAgent_runInputEnvelope
+    connect?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+  }
+
+  export type MeetingDecisionCreateNestedManyWithoutAgent_runInput = {
+    create?: XOR<MeetingDecisionCreateWithoutAgent_runInput, MeetingDecisionUncheckedCreateWithoutAgent_runInput> | MeetingDecisionCreateWithoutAgent_runInput[] | MeetingDecisionUncheckedCreateWithoutAgent_runInput[]
+    connectOrCreate?: MeetingDecisionCreateOrConnectWithoutAgent_runInput | MeetingDecisionCreateOrConnectWithoutAgent_runInput[]
+    createMany?: MeetingDecisionCreateManyAgent_runInputEnvelope
+    connect?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+  }
+
+  export type UnresolvedIssueCreateNestedManyWithoutAgent_runInput = {
+    create?: XOR<UnresolvedIssueCreateWithoutAgent_runInput, UnresolvedIssueUncheckedCreateWithoutAgent_runInput> | UnresolvedIssueCreateWithoutAgent_runInput[] | UnresolvedIssueUncheckedCreateWithoutAgent_runInput[]
+    connectOrCreate?: UnresolvedIssueCreateOrConnectWithoutAgent_runInput | UnresolvedIssueCreateOrConnectWithoutAgent_runInput[]
+    createMany?: UnresolvedIssueCreateManyAgent_runInputEnvelope
+    connect?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+  }
+
+  export type AgentActionProposalUncheckedCreateNestedManyWithoutAgent_runInput = {
+    create?: XOR<AgentActionProposalCreateWithoutAgent_runInput, AgentActionProposalUncheckedCreateWithoutAgent_runInput> | AgentActionProposalCreateWithoutAgent_runInput[] | AgentActionProposalUncheckedCreateWithoutAgent_runInput[]
+    connectOrCreate?: AgentActionProposalCreateOrConnectWithoutAgent_runInput | AgentActionProposalCreateOrConnectWithoutAgent_runInput[]
+    createMany?: AgentActionProposalCreateManyAgent_runInputEnvelope
+    connect?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+  }
+
+  export type MeetingDecisionUncheckedCreateNestedManyWithoutAgent_runInput = {
+    create?: XOR<MeetingDecisionCreateWithoutAgent_runInput, MeetingDecisionUncheckedCreateWithoutAgent_runInput> | MeetingDecisionCreateWithoutAgent_runInput[] | MeetingDecisionUncheckedCreateWithoutAgent_runInput[]
+    connectOrCreate?: MeetingDecisionCreateOrConnectWithoutAgent_runInput | MeetingDecisionCreateOrConnectWithoutAgent_runInput[]
+    createMany?: MeetingDecisionCreateManyAgent_runInputEnvelope
+    connect?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+  }
+
+  export type UnresolvedIssueUncheckedCreateNestedManyWithoutAgent_runInput = {
+    create?: XOR<UnresolvedIssueCreateWithoutAgent_runInput, UnresolvedIssueUncheckedCreateWithoutAgent_runInput> | UnresolvedIssueCreateWithoutAgent_runInput[] | UnresolvedIssueUncheckedCreateWithoutAgent_runInput[]
+    connectOrCreate?: UnresolvedIssueCreateOrConnectWithoutAgent_runInput | UnresolvedIssueCreateOrConnectWithoutAgent_runInput[]
+    createMany?: UnresolvedIssueCreateManyAgent_runInputEnvelope
+    connect?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+  }
+
+  export type EnumAgentRunStatusFieldUpdateOperationsInput = {
+    set?: $Enums.AgentRunStatus
+  }
+
+  export type MeetWiseUpdateOneWithoutAgent_runsNestedInput = {
+    create?: XOR<MeetWiseCreateWithoutAgent_runsInput, MeetWiseUncheckedCreateWithoutAgent_runsInput>
+    connectOrCreate?: MeetWiseCreateOrConnectWithoutAgent_runsInput
+    upsert?: MeetWiseUpsertWithoutAgent_runsInput
+    disconnect?: MeetWiseWhereInput | boolean
+    delete?: MeetWiseWhereInput | boolean
+    connect?: MeetWiseWhereUniqueInput
+    update?: XOR<XOR<MeetWiseUpdateToOneWithWhereWithoutAgent_runsInput, MeetWiseUpdateWithoutAgent_runsInput>, MeetWiseUncheckedUpdateWithoutAgent_runsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutTriggered_agent_runsNestedInput = {
+    create?: XOR<UserCreateWithoutTriggered_agent_runsInput, UserUncheckedCreateWithoutTriggered_agent_runsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutTriggered_agent_runsInput
+    upsert?: UserUpsertWithoutTriggered_agent_runsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutTriggered_agent_runsInput, UserUpdateWithoutTriggered_agent_runsInput>, UserUncheckedUpdateWithoutTriggered_agent_runsInput>
+  }
+
+  export type AgentActionProposalUpdateManyWithoutAgent_runNestedInput = {
+    create?: XOR<AgentActionProposalCreateWithoutAgent_runInput, AgentActionProposalUncheckedCreateWithoutAgent_runInput> | AgentActionProposalCreateWithoutAgent_runInput[] | AgentActionProposalUncheckedCreateWithoutAgent_runInput[]
+    connectOrCreate?: AgentActionProposalCreateOrConnectWithoutAgent_runInput | AgentActionProposalCreateOrConnectWithoutAgent_runInput[]
+    upsert?: AgentActionProposalUpsertWithWhereUniqueWithoutAgent_runInput | AgentActionProposalUpsertWithWhereUniqueWithoutAgent_runInput[]
+    createMany?: AgentActionProposalCreateManyAgent_runInputEnvelope
+    set?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+    disconnect?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+    delete?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+    connect?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+    update?: AgentActionProposalUpdateWithWhereUniqueWithoutAgent_runInput | AgentActionProposalUpdateWithWhereUniqueWithoutAgent_runInput[]
+    updateMany?: AgentActionProposalUpdateManyWithWhereWithoutAgent_runInput | AgentActionProposalUpdateManyWithWhereWithoutAgent_runInput[]
+    deleteMany?: AgentActionProposalScalarWhereInput | AgentActionProposalScalarWhereInput[]
+  }
+
+  export type MeetingDecisionUpdateManyWithoutAgent_runNestedInput = {
+    create?: XOR<MeetingDecisionCreateWithoutAgent_runInput, MeetingDecisionUncheckedCreateWithoutAgent_runInput> | MeetingDecisionCreateWithoutAgent_runInput[] | MeetingDecisionUncheckedCreateWithoutAgent_runInput[]
+    connectOrCreate?: MeetingDecisionCreateOrConnectWithoutAgent_runInput | MeetingDecisionCreateOrConnectWithoutAgent_runInput[]
+    upsert?: MeetingDecisionUpsertWithWhereUniqueWithoutAgent_runInput | MeetingDecisionUpsertWithWhereUniqueWithoutAgent_runInput[]
+    createMany?: MeetingDecisionCreateManyAgent_runInputEnvelope
+    set?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+    disconnect?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+    delete?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+    connect?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+    update?: MeetingDecisionUpdateWithWhereUniqueWithoutAgent_runInput | MeetingDecisionUpdateWithWhereUniqueWithoutAgent_runInput[]
+    updateMany?: MeetingDecisionUpdateManyWithWhereWithoutAgent_runInput | MeetingDecisionUpdateManyWithWhereWithoutAgent_runInput[]
+    deleteMany?: MeetingDecisionScalarWhereInput | MeetingDecisionScalarWhereInput[]
+  }
+
+  export type UnresolvedIssueUpdateManyWithoutAgent_runNestedInput = {
+    create?: XOR<UnresolvedIssueCreateWithoutAgent_runInput, UnresolvedIssueUncheckedCreateWithoutAgent_runInput> | UnresolvedIssueCreateWithoutAgent_runInput[] | UnresolvedIssueUncheckedCreateWithoutAgent_runInput[]
+    connectOrCreate?: UnresolvedIssueCreateOrConnectWithoutAgent_runInput | UnresolvedIssueCreateOrConnectWithoutAgent_runInput[]
+    upsert?: UnresolvedIssueUpsertWithWhereUniqueWithoutAgent_runInput | UnresolvedIssueUpsertWithWhereUniqueWithoutAgent_runInput[]
+    createMany?: UnresolvedIssueCreateManyAgent_runInputEnvelope
+    set?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+    disconnect?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+    delete?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+    connect?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+    update?: UnresolvedIssueUpdateWithWhereUniqueWithoutAgent_runInput | UnresolvedIssueUpdateWithWhereUniqueWithoutAgent_runInput[]
+    updateMany?: UnresolvedIssueUpdateManyWithWhereWithoutAgent_runInput | UnresolvedIssueUpdateManyWithWhereWithoutAgent_runInput[]
+    deleteMany?: UnresolvedIssueScalarWhereInput | UnresolvedIssueScalarWhereInput[]
+  }
+
+  export type AgentActionProposalUncheckedUpdateManyWithoutAgent_runNestedInput = {
+    create?: XOR<AgentActionProposalCreateWithoutAgent_runInput, AgentActionProposalUncheckedCreateWithoutAgent_runInput> | AgentActionProposalCreateWithoutAgent_runInput[] | AgentActionProposalUncheckedCreateWithoutAgent_runInput[]
+    connectOrCreate?: AgentActionProposalCreateOrConnectWithoutAgent_runInput | AgentActionProposalCreateOrConnectWithoutAgent_runInput[]
+    upsert?: AgentActionProposalUpsertWithWhereUniqueWithoutAgent_runInput | AgentActionProposalUpsertWithWhereUniqueWithoutAgent_runInput[]
+    createMany?: AgentActionProposalCreateManyAgent_runInputEnvelope
+    set?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+    disconnect?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+    delete?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+    connect?: AgentActionProposalWhereUniqueInput | AgentActionProposalWhereUniqueInput[]
+    update?: AgentActionProposalUpdateWithWhereUniqueWithoutAgent_runInput | AgentActionProposalUpdateWithWhereUniqueWithoutAgent_runInput[]
+    updateMany?: AgentActionProposalUpdateManyWithWhereWithoutAgent_runInput | AgentActionProposalUpdateManyWithWhereWithoutAgent_runInput[]
+    deleteMany?: AgentActionProposalScalarWhereInput | AgentActionProposalScalarWhereInput[]
+  }
+
+  export type MeetingDecisionUncheckedUpdateManyWithoutAgent_runNestedInput = {
+    create?: XOR<MeetingDecisionCreateWithoutAgent_runInput, MeetingDecisionUncheckedCreateWithoutAgent_runInput> | MeetingDecisionCreateWithoutAgent_runInput[] | MeetingDecisionUncheckedCreateWithoutAgent_runInput[]
+    connectOrCreate?: MeetingDecisionCreateOrConnectWithoutAgent_runInput | MeetingDecisionCreateOrConnectWithoutAgent_runInput[]
+    upsert?: MeetingDecisionUpsertWithWhereUniqueWithoutAgent_runInput | MeetingDecisionUpsertWithWhereUniqueWithoutAgent_runInput[]
+    createMany?: MeetingDecisionCreateManyAgent_runInputEnvelope
+    set?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+    disconnect?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+    delete?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+    connect?: MeetingDecisionWhereUniqueInput | MeetingDecisionWhereUniqueInput[]
+    update?: MeetingDecisionUpdateWithWhereUniqueWithoutAgent_runInput | MeetingDecisionUpdateWithWhereUniqueWithoutAgent_runInput[]
+    updateMany?: MeetingDecisionUpdateManyWithWhereWithoutAgent_runInput | MeetingDecisionUpdateManyWithWhereWithoutAgent_runInput[]
+    deleteMany?: MeetingDecisionScalarWhereInput | MeetingDecisionScalarWhereInput[]
+  }
+
+  export type UnresolvedIssueUncheckedUpdateManyWithoutAgent_runNestedInput = {
+    create?: XOR<UnresolvedIssueCreateWithoutAgent_runInput, UnresolvedIssueUncheckedCreateWithoutAgent_runInput> | UnresolvedIssueCreateWithoutAgent_runInput[] | UnresolvedIssueUncheckedCreateWithoutAgent_runInput[]
+    connectOrCreate?: UnresolvedIssueCreateOrConnectWithoutAgent_runInput | UnresolvedIssueCreateOrConnectWithoutAgent_runInput[]
+    upsert?: UnresolvedIssueUpsertWithWhereUniqueWithoutAgent_runInput | UnresolvedIssueUpsertWithWhereUniqueWithoutAgent_runInput[]
+    createMany?: UnresolvedIssueCreateManyAgent_runInputEnvelope
+    set?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+    disconnect?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+    delete?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+    connect?: UnresolvedIssueWhereUniqueInput | UnresolvedIssueWhereUniqueInput[]
+    update?: UnresolvedIssueUpdateWithWhereUniqueWithoutAgent_runInput | UnresolvedIssueUpdateWithWhereUniqueWithoutAgent_runInput[]
+    updateMany?: UnresolvedIssueUpdateManyWithWhereWithoutAgent_runInput | UnresolvedIssueUpdateManyWithWhereWithoutAgent_runInput[]
+    deleteMany?: UnresolvedIssueScalarWhereInput | UnresolvedIssueScalarWhereInput[]
+  }
+
+  export type AgentRunCreateNestedOneWithoutDecisionsInput = {
+    create?: XOR<AgentRunCreateWithoutDecisionsInput, AgentRunUncheckedCreateWithoutDecisionsInput>
+    connectOrCreate?: AgentRunCreateOrConnectWithoutDecisionsInput
+    connect?: AgentRunWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutReviewed_decisionsInput = {
+    create?: XOR<UserCreateWithoutReviewed_decisionsInput, UserUncheckedCreateWithoutReviewed_decisionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutReviewed_decisionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type FloatFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type EnumProposalDecisionFieldUpdateOperationsInput = {
+    set?: $Enums.ProposalDecision
+  }
+
+  export type AgentRunUpdateOneRequiredWithoutDecisionsNestedInput = {
+    create?: XOR<AgentRunCreateWithoutDecisionsInput, AgentRunUncheckedCreateWithoutDecisionsInput>
+    connectOrCreate?: AgentRunCreateOrConnectWithoutDecisionsInput
+    upsert?: AgentRunUpsertWithoutDecisionsInput
+    connect?: AgentRunWhereUniqueInput
+    update?: XOR<XOR<AgentRunUpdateToOneWithWhereWithoutDecisionsInput, AgentRunUpdateWithoutDecisionsInput>, AgentRunUncheckedUpdateWithoutDecisionsInput>
+  }
+
+  export type UserUpdateOneWithoutReviewed_decisionsNestedInput = {
+    create?: XOR<UserCreateWithoutReviewed_decisionsInput, UserUncheckedCreateWithoutReviewed_decisionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutReviewed_decisionsInput
+    upsert?: UserUpsertWithoutReviewed_decisionsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutReviewed_decisionsInput, UserUpdateWithoutReviewed_decisionsInput>, UserUncheckedUpdateWithoutReviewed_decisionsInput>
+  }
+
+  export type AgentRunCreateNestedOneWithoutIssuesInput = {
+    create?: XOR<AgentRunCreateWithoutIssuesInput, AgentRunUncheckedCreateWithoutIssuesInput>
+    connectOrCreate?: AgentRunCreateOrConnectWithoutIssuesInput
+    connect?: AgentRunWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutResolved_issuesInput = {
+    create?: XOR<UserCreateWithoutResolved_issuesInput, UserUncheckedCreateWithoutResolved_issuesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutResolved_issuesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type AgentRunUpdateOneRequiredWithoutIssuesNestedInput = {
+    create?: XOR<AgentRunCreateWithoutIssuesInput, AgentRunUncheckedCreateWithoutIssuesInput>
+    connectOrCreate?: AgentRunCreateOrConnectWithoutIssuesInput
+    upsert?: AgentRunUpsertWithoutIssuesInput
+    connect?: AgentRunWhereUniqueInput
+    update?: XOR<XOR<AgentRunUpdateToOneWithWhereWithoutIssuesInput, AgentRunUpdateWithoutIssuesInput>, AgentRunUncheckedUpdateWithoutIssuesInput>
+  }
+
+  export type UserUpdateOneWithoutResolved_issuesNestedInput = {
+    create?: XOR<UserCreateWithoutResolved_issuesInput, UserUncheckedCreateWithoutResolved_issuesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutResolved_issuesInput
+    upsert?: UserUpsertWithoutResolved_issuesInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutResolved_issuesInput, UserUpdateWithoutResolved_issuesInput>, UserUncheckedUpdateWithoutResolved_issuesInput>
+  }
+
+  export type AgentRunCreateNestedOneWithoutProposalsInput = {
+    create?: XOR<AgentRunCreateWithoutProposalsInput, AgentRunUncheckedCreateWithoutProposalsInput>
+    connectOrCreate?: AgentRunCreateOrConnectWithoutProposalsInput
+    connect?: AgentRunWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutReviewed_agent_proposalsInput = {
+    create?: XOR<UserCreateWithoutReviewed_agent_proposalsInput, UserUncheckedCreateWithoutReviewed_agent_proposalsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutReviewed_agent_proposalsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumAgentActionTypeFieldUpdateOperationsInput = {
+    set?: $Enums.AgentActionType
+  }
+
+  export type AgentRunUpdateOneRequiredWithoutProposalsNestedInput = {
+    create?: XOR<AgentRunCreateWithoutProposalsInput, AgentRunUncheckedCreateWithoutProposalsInput>
+    connectOrCreate?: AgentRunCreateOrConnectWithoutProposalsInput
+    upsert?: AgentRunUpsertWithoutProposalsInput
+    connect?: AgentRunWhereUniqueInput
+    update?: XOR<XOR<AgentRunUpdateToOneWithWhereWithoutProposalsInput, AgentRunUpdateWithoutProposalsInput>, AgentRunUncheckedUpdateWithoutProposalsInput>
+  }
+
+  export type UserUpdateOneWithoutReviewed_agent_proposalsNestedInput = {
+    create?: XOR<UserCreateWithoutReviewed_agent_proposalsInput, UserUncheckedCreateWithoutReviewed_agent_proposalsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutReviewed_agent_proposalsInput
+    upsert?: UserUpsertWithoutReviewed_agent_proposalsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutReviewed_agent_proposalsInput, UserUpdateWithoutReviewed_agent_proposalsInput>, UserUncheckedUpdateWithoutReviewed_agent_proposalsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -21503,9 +29349,125 @@ export namespace Prisma {
     _max?: NestedEnumNotificationTypeNameNullableFilter<$PrismaModel>
   }
 
+  export type NestedEnumAgentRunStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.AgentRunStatus | EnumAgentRunStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.AgentRunStatus[] | ListEnumAgentRunStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AgentRunStatus[] | ListEnumAgentRunStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumAgentRunStatusFilter<$PrismaModel> | $Enums.AgentRunStatus
+  }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedEnumAgentRunStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AgentRunStatus | EnumAgentRunStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.AgentRunStatus[] | ListEnumAgentRunStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AgentRunStatus[] | ListEnumAgentRunStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumAgentRunStatusWithAggregatesFilter<$PrismaModel> | $Enums.AgentRunStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAgentRunStatusFilter<$PrismaModel>
+    _max?: NestedEnumAgentRunStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumProposalDecisionFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProposalDecision | EnumProposalDecisionFieldRefInput<$PrismaModel>
+    in?: $Enums.ProposalDecision[] | ListEnumProposalDecisionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProposalDecision[] | ListEnumProposalDecisionFieldRefInput<$PrismaModel>
+    not?: NestedEnumProposalDecisionFilter<$PrismaModel> | $Enums.ProposalDecision
+  }
+
+  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type NestedEnumProposalDecisionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProposalDecision | EnumProposalDecisionFieldRefInput<$PrismaModel>
+    in?: $Enums.ProposalDecision[] | ListEnumProposalDecisionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProposalDecision[] | ListEnumProposalDecisionFieldRefInput<$PrismaModel>
+    not?: NestedEnumProposalDecisionWithAggregatesFilter<$PrismaModel> | $Enums.ProposalDecision
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumProposalDecisionFilter<$PrismaModel>
+    _max?: NestedEnumProposalDecisionFilter<$PrismaModel>
+  }
+
+  export type NestedEnumAgentActionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.AgentActionType | EnumAgentActionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.AgentActionType[] | ListEnumAgentActionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AgentActionType[] | ListEnumAgentActionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumAgentActionTypeFilter<$PrismaModel> | $Enums.AgentActionType
+  }
+
+  export type NestedEnumAgentActionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AgentActionType | EnumAgentActionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.AgentActionType[] | ListEnumAgentActionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AgentActionType[] | ListEnumAgentActionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumAgentActionTypeWithAggregatesFilter<$PrismaModel> | $Enums.AgentActionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAgentActionTypeFilter<$PrismaModel>
+    _max?: NestedEnumAgentActionTypeFilter<$PrismaModel>
+  }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
   export type UserCreateWithoutRoleInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -21525,11 +29487,18 @@ export namespace Prisma {
     reminders?: ReminderCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueCreateNestedManyWithoutResolved_byInput
   }
 
   export type UserUncheckedCreateWithoutRoleInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -21549,6 +29518,10 @@ export namespace Prisma {
     reminders?: ReminderUncheckedCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunUncheckedCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutResolved_byInput
   }
 
   export type UserCreateOrConnectWithoutRoleInput = {
@@ -21583,6 +29556,9 @@ export namespace Prisma {
     NOT?: UserScalarWhereInput | UserScalarWhereInput[]
     id?: StringFilter<"User"> | string
     username?: StringFilter<"User"> | string
+    full_name?: StringNullableFilter<"User"> | string | null
+    nickname?: StringNullableFilter<"User"> | string | null
+    discord_id?: StringNullableFilter<"User"> | string | null
     address?: StringNullableFilter<"User"> | string | null
     email?: StringFilter<"User"> | string
     password_hash?: StringFilter<"User"> | string
@@ -21713,6 +29689,7 @@ export namespace Prisma {
     updated_at?: Date | string
     deleted_at?: Date | string | null
     document_histories?: DocumentHistoryCreateNestedManyWithoutDocumentInput
+    agent_runs?: AgentRunCreateNestedManyWithoutMeetwiseInput
   }
 
   export type MeetWiseUncheckedCreateWithoutAuthorInput = {
@@ -21725,6 +29702,7 @@ export namespace Prisma {
     updated_at?: Date | string
     deleted_at?: Date | string | null
     document_histories?: DocumentHistoryUncheckedCreateNestedManyWithoutDocumentInput
+    agent_runs?: AgentRunUncheckedCreateNestedManyWithoutMeetwiseInput
   }
 
   export type MeetWiseCreateOrConnectWithoutAuthorInput = {
@@ -21816,6 +29794,8 @@ export namespace Prisma {
     created_at?: Date | string
     updated_at?: Date | string
     created_by: UserCreateNestedOneWithoutCreated_follow_upsInput
+    blocked_by?: FollowUpCreateNestedOneWithoutBlockingInput
+    blocking?: FollowUpCreateNestedManyWithoutBlocked_byInput
     tasks?: TaskCreateNestedManyWithoutFollow_upInput
   }
 
@@ -21828,10 +29808,12 @@ export namespace Prisma {
     status?: $Enums.FollowUpStatusName
     due_date?: Date | string | null
     created_by_id: string
+    blocked_by_id?: string | null
     is_deleted?: boolean
     deleted_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
+    blocking?: FollowUpUncheckedCreateNestedManyWithoutBlocked_byInput
     tasks?: TaskUncheckedCreateNestedManyWithoutFollow_upInput
   }
 
@@ -21858,6 +29840,8 @@ export namespace Prisma {
     created_at?: Date | string
     updated_at?: Date | string
     assignee?: UserCreateNestedOneWithoutAssigned_follow_upsInput
+    blocked_by?: FollowUpCreateNestedOneWithoutBlockingInput
+    blocking?: FollowUpCreateNestedManyWithoutBlocked_byInput
     tasks?: TaskCreateNestedManyWithoutFollow_upInput
   }
 
@@ -21870,10 +29854,12 @@ export namespace Prisma {
     status?: $Enums.FollowUpStatusName
     due_date?: Date | string | null
     assignee_id?: string | null
+    blocked_by_id?: string | null
     is_deleted?: boolean
     deleted_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
+    blocking?: FollowUpUncheckedCreateNestedManyWithoutBlocked_byInput
     tasks?: TaskUncheckedCreateNestedManyWithoutFollow_upInput
   }
 
@@ -21884,6 +29870,178 @@ export namespace Prisma {
 
   export type FollowUpCreateManyCreated_byInputEnvelope = {
     data: FollowUpCreateManyCreated_byInput | FollowUpCreateManyCreated_byInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AgentRunCreateWithoutTriggered_byInput = {
+    id?: string
+    meeting_title: string
+    source_type?: string
+    model_used: string
+    reasoning_trace: JsonNullValueInput | InputJsonValue
+    status?: $Enums.AgentRunStatus
+    created_at?: Date | string
+    updated_at?: Date | string
+    executed_at?: Date | string | null
+    meetwise?: MeetWiseCreateNestedOneWithoutAgent_runsInput
+    proposals?: AgentActionProposalCreateNestedManyWithoutAgent_runInput
+    decisions?: MeetingDecisionCreateNestedManyWithoutAgent_runInput
+    issues?: UnresolvedIssueCreateNestedManyWithoutAgent_runInput
+  }
+
+  export type AgentRunUncheckedCreateWithoutTriggered_byInput = {
+    id?: string
+    meetwise_id?: string | null
+    meeting_title: string
+    source_type?: string
+    model_used: string
+    reasoning_trace: JsonNullValueInput | InputJsonValue
+    status?: $Enums.AgentRunStatus
+    created_at?: Date | string
+    updated_at?: Date | string
+    executed_at?: Date | string | null
+    proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutAgent_runInput
+    decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutAgent_runInput
+    issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutAgent_runInput
+  }
+
+  export type AgentRunCreateOrConnectWithoutTriggered_byInput = {
+    where: AgentRunWhereUniqueInput
+    create: XOR<AgentRunCreateWithoutTriggered_byInput, AgentRunUncheckedCreateWithoutTriggered_byInput>
+  }
+
+  export type AgentRunCreateManyTriggered_byInputEnvelope = {
+    data: AgentRunCreateManyTriggered_byInput | AgentRunCreateManyTriggered_byInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AgentActionProposalCreateWithoutReviewed_byInput = {
+    id?: string
+    action_type: $Enums.AgentActionType
+    tool_name: string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload: JsonNullValueInput | InputJsonValue
+    transcript_quote?: string | null
+    clarification_note?: string | null
+    confidence_score?: number
+    rationale: string
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    is_executed?: boolean
+    executed_at?: Date | string | null
+    reviewed_at?: Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    updated_at?: Date | string
+    agent_run: AgentRunCreateNestedOneWithoutProposalsInput
+  }
+
+  export type AgentActionProposalUncheckedCreateWithoutReviewed_byInput = {
+    id?: string
+    agent_run_id: string
+    action_type: $Enums.AgentActionType
+    tool_name: string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload: JsonNullValueInput | InputJsonValue
+    transcript_quote?: string | null
+    clarification_note?: string | null
+    confidence_score?: number
+    rationale: string
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    is_executed?: boolean
+    executed_at?: Date | string | null
+    reviewed_at?: Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type AgentActionProposalCreateOrConnectWithoutReviewed_byInput = {
+    where: AgentActionProposalWhereUniqueInput
+    create: XOR<AgentActionProposalCreateWithoutReviewed_byInput, AgentActionProposalUncheckedCreateWithoutReviewed_byInput>
+  }
+
+  export type AgentActionProposalCreateManyReviewed_byInputEnvelope = {
+    data: AgentActionProposalCreateManyReviewed_byInput | AgentActionProposalCreateManyReviewed_byInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MeetingDecisionCreateWithoutReviewed_byInput = {
+    id?: string
+    title: string
+    summary: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    confidence_score?: number
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    reviewed_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    agent_run: AgentRunCreateNestedOneWithoutDecisionsInput
+  }
+
+  export type MeetingDecisionUncheckedCreateWithoutReviewed_byInput = {
+    id?: string
+    agent_run_id: string
+    title: string
+    summary: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    confidence_score?: number
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    reviewed_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type MeetingDecisionCreateOrConnectWithoutReviewed_byInput = {
+    where: MeetingDecisionWhereUniqueInput
+    create: XOR<MeetingDecisionCreateWithoutReviewed_byInput, MeetingDecisionUncheckedCreateWithoutReviewed_byInput>
+  }
+
+  export type MeetingDecisionCreateManyReviewed_byInputEnvelope = {
+    data: MeetingDecisionCreateManyReviewed_byInput | MeetingDecisionCreateManyReviewed_byInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UnresolvedIssueCreateWithoutResolved_byInput = {
+    id?: string
+    topic: string
+    question: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    is_resolved?: boolean
+    resolution_note?: string | null
+    resolved_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    agent_run: AgentRunCreateNestedOneWithoutIssuesInput
+  }
+
+  export type UnresolvedIssueUncheckedCreateWithoutResolved_byInput = {
+    id?: string
+    agent_run_id: string
+    topic: string
+    question: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    is_resolved?: boolean
+    resolution_note?: string | null
+    resolved_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type UnresolvedIssueCreateOrConnectWithoutResolved_byInput = {
+    where: UnresolvedIssueWhereUniqueInput
+    create: XOR<UnresolvedIssueCreateWithoutResolved_byInput, UnresolvedIssueUncheckedCreateWithoutResolved_byInput>
+  }
+
+  export type UnresolvedIssueCreateManyResolved_byInputEnvelope = {
+    data: UnresolvedIssueCreateManyResolved_byInput | UnresolvedIssueCreateManyResolved_byInput[]
     skipDuplicates?: boolean
   }
 
@@ -22148,6 +30306,7 @@ export namespace Prisma {
     due_date?: DateTimeNullableFilter<"FollowUp"> | Date | string | null
     assignee_id?: StringNullableFilter<"FollowUp"> | string | null
     created_by_id?: StringFilter<"FollowUp"> | string
+    blocked_by_id?: StringNullableFilter<"FollowUp"> | string | null
     is_deleted?: BoolFilter<"FollowUp"> | boolean
     deleted_at?: DateTimeNullableFilter<"FollowUp"> | Date | string | null
     created_at?: DateTimeFilter<"FollowUp"> | Date | string
@@ -22168,6 +30327,149 @@ export namespace Prisma {
   export type FollowUpUpdateManyWithWhereWithoutCreated_byInput = {
     where: FollowUpScalarWhereInput
     data: XOR<FollowUpUpdateManyMutationInput, FollowUpUncheckedUpdateManyWithoutCreated_byInput>
+  }
+
+  export type AgentRunUpsertWithWhereUniqueWithoutTriggered_byInput = {
+    where: AgentRunWhereUniqueInput
+    update: XOR<AgentRunUpdateWithoutTriggered_byInput, AgentRunUncheckedUpdateWithoutTriggered_byInput>
+    create: XOR<AgentRunCreateWithoutTriggered_byInput, AgentRunUncheckedCreateWithoutTriggered_byInput>
+  }
+
+  export type AgentRunUpdateWithWhereUniqueWithoutTriggered_byInput = {
+    where: AgentRunWhereUniqueInput
+    data: XOR<AgentRunUpdateWithoutTriggered_byInput, AgentRunUncheckedUpdateWithoutTriggered_byInput>
+  }
+
+  export type AgentRunUpdateManyWithWhereWithoutTriggered_byInput = {
+    where: AgentRunScalarWhereInput
+    data: XOR<AgentRunUpdateManyMutationInput, AgentRunUncheckedUpdateManyWithoutTriggered_byInput>
+  }
+
+  export type AgentRunScalarWhereInput = {
+    AND?: AgentRunScalarWhereInput | AgentRunScalarWhereInput[]
+    OR?: AgentRunScalarWhereInput[]
+    NOT?: AgentRunScalarWhereInput | AgentRunScalarWhereInput[]
+    id?: StringFilter<"AgentRun"> | string
+    meetwise_id?: StringNullableFilter<"AgentRun"> | string | null
+    triggered_by_id?: StringFilter<"AgentRun"> | string
+    meeting_title?: StringFilter<"AgentRun"> | string
+    source_type?: StringFilter<"AgentRun"> | string
+    model_used?: StringFilter<"AgentRun"> | string
+    reasoning_trace?: JsonFilter<"AgentRun">
+    status?: EnumAgentRunStatusFilter<"AgentRun"> | $Enums.AgentRunStatus
+    created_at?: DateTimeFilter<"AgentRun"> | Date | string
+    updated_at?: DateTimeFilter<"AgentRun"> | Date | string
+    executed_at?: DateTimeNullableFilter<"AgentRun"> | Date | string | null
+  }
+
+  export type AgentActionProposalUpsertWithWhereUniqueWithoutReviewed_byInput = {
+    where: AgentActionProposalWhereUniqueInput
+    update: XOR<AgentActionProposalUpdateWithoutReviewed_byInput, AgentActionProposalUncheckedUpdateWithoutReviewed_byInput>
+    create: XOR<AgentActionProposalCreateWithoutReviewed_byInput, AgentActionProposalUncheckedCreateWithoutReviewed_byInput>
+  }
+
+  export type AgentActionProposalUpdateWithWhereUniqueWithoutReviewed_byInput = {
+    where: AgentActionProposalWhereUniqueInput
+    data: XOR<AgentActionProposalUpdateWithoutReviewed_byInput, AgentActionProposalUncheckedUpdateWithoutReviewed_byInput>
+  }
+
+  export type AgentActionProposalUpdateManyWithWhereWithoutReviewed_byInput = {
+    where: AgentActionProposalScalarWhereInput
+    data: XOR<AgentActionProposalUpdateManyMutationInput, AgentActionProposalUncheckedUpdateManyWithoutReviewed_byInput>
+  }
+
+  export type AgentActionProposalScalarWhereInput = {
+    AND?: AgentActionProposalScalarWhereInput | AgentActionProposalScalarWhereInput[]
+    OR?: AgentActionProposalScalarWhereInput[]
+    NOT?: AgentActionProposalScalarWhereInput | AgentActionProposalScalarWhereInput[]
+    id?: StringFilter<"AgentActionProposal"> | string
+    agent_run_id?: StringFilter<"AgentActionProposal"> | string
+    action_type?: EnumAgentActionTypeFilter<"AgentActionProposal"> | $Enums.AgentActionType
+    tool_name?: StringFilter<"AgentActionProposal"> | string
+    original_payload?: JsonNullableFilter<"AgentActionProposal">
+    payload?: JsonFilter<"AgentActionProposal">
+    transcript_quote?: StringNullableFilter<"AgentActionProposal"> | string | null
+    clarification_note?: StringNullableFilter<"AgentActionProposal"> | string | null
+    confidence_score?: FloatFilter<"AgentActionProposal"> | number
+    rationale?: StringFilter<"AgentActionProposal"> | string
+    decision?: EnumProposalDecisionFilter<"AgentActionProposal"> | $Enums.ProposalDecision
+    review_comment?: StringNullableFilter<"AgentActionProposal"> | string | null
+    is_executed?: BoolFilter<"AgentActionProposal"> | boolean
+    executed_at?: DateTimeNullableFilter<"AgentActionProposal"> | Date | string | null
+    reviewed_by_id?: StringNullableFilter<"AgentActionProposal"> | string | null
+    reviewed_at?: DateTimeNullableFilter<"AgentActionProposal"> | Date | string | null
+    execution_result?: JsonNullableFilter<"AgentActionProposal">
+    created_at?: DateTimeFilter<"AgentActionProposal"> | Date | string
+    updated_at?: DateTimeFilter<"AgentActionProposal"> | Date | string
+  }
+
+  export type MeetingDecisionUpsertWithWhereUniqueWithoutReviewed_byInput = {
+    where: MeetingDecisionWhereUniqueInput
+    update: XOR<MeetingDecisionUpdateWithoutReviewed_byInput, MeetingDecisionUncheckedUpdateWithoutReviewed_byInput>
+    create: XOR<MeetingDecisionCreateWithoutReviewed_byInput, MeetingDecisionUncheckedCreateWithoutReviewed_byInput>
+  }
+
+  export type MeetingDecisionUpdateWithWhereUniqueWithoutReviewed_byInput = {
+    where: MeetingDecisionWhereUniqueInput
+    data: XOR<MeetingDecisionUpdateWithoutReviewed_byInput, MeetingDecisionUncheckedUpdateWithoutReviewed_byInput>
+  }
+
+  export type MeetingDecisionUpdateManyWithWhereWithoutReviewed_byInput = {
+    where: MeetingDecisionScalarWhereInput
+    data: XOR<MeetingDecisionUpdateManyMutationInput, MeetingDecisionUncheckedUpdateManyWithoutReviewed_byInput>
+  }
+
+  export type MeetingDecisionScalarWhereInput = {
+    AND?: MeetingDecisionScalarWhereInput | MeetingDecisionScalarWhereInput[]
+    OR?: MeetingDecisionScalarWhereInput[]
+    NOT?: MeetingDecisionScalarWhereInput | MeetingDecisionScalarWhereInput[]
+    id?: StringFilter<"MeetingDecision"> | string
+    agent_run_id?: StringFilter<"MeetingDecision"> | string
+    title?: StringFilter<"MeetingDecision"> | string
+    summary?: StringFilter<"MeetingDecision"> | string
+    transcript_quote?: StringNullableFilter<"MeetingDecision"> | string | null
+    speaker_name?: StringNullableFilter<"MeetingDecision"> | string | null
+    confidence_score?: FloatFilter<"MeetingDecision"> | number
+    decision?: EnumProposalDecisionFilter<"MeetingDecision"> | $Enums.ProposalDecision
+    review_comment?: StringNullableFilter<"MeetingDecision"> | string | null
+    reviewed_by_id?: StringNullableFilter<"MeetingDecision"> | string | null
+    reviewed_at?: DateTimeNullableFilter<"MeetingDecision"> | Date | string | null
+    created_at?: DateTimeFilter<"MeetingDecision"> | Date | string
+    updated_at?: DateTimeFilter<"MeetingDecision"> | Date | string
+  }
+
+  export type UnresolvedIssueUpsertWithWhereUniqueWithoutResolved_byInput = {
+    where: UnresolvedIssueWhereUniqueInput
+    update: XOR<UnresolvedIssueUpdateWithoutResolved_byInput, UnresolvedIssueUncheckedUpdateWithoutResolved_byInput>
+    create: XOR<UnresolvedIssueCreateWithoutResolved_byInput, UnresolvedIssueUncheckedCreateWithoutResolved_byInput>
+  }
+
+  export type UnresolvedIssueUpdateWithWhereUniqueWithoutResolved_byInput = {
+    where: UnresolvedIssueWhereUniqueInput
+    data: XOR<UnresolvedIssueUpdateWithoutResolved_byInput, UnresolvedIssueUncheckedUpdateWithoutResolved_byInput>
+  }
+
+  export type UnresolvedIssueUpdateManyWithWhereWithoutResolved_byInput = {
+    where: UnresolvedIssueScalarWhereInput
+    data: XOR<UnresolvedIssueUpdateManyMutationInput, UnresolvedIssueUncheckedUpdateManyWithoutResolved_byInput>
+  }
+
+  export type UnresolvedIssueScalarWhereInput = {
+    AND?: UnresolvedIssueScalarWhereInput | UnresolvedIssueScalarWhereInput[]
+    OR?: UnresolvedIssueScalarWhereInput[]
+    NOT?: UnresolvedIssueScalarWhereInput | UnresolvedIssueScalarWhereInput[]
+    id?: StringFilter<"UnresolvedIssue"> | string
+    agent_run_id?: StringFilter<"UnresolvedIssue"> | string
+    topic?: StringFilter<"UnresolvedIssue"> | string
+    question?: StringFilter<"UnresolvedIssue"> | string
+    transcript_quote?: StringNullableFilter<"UnresolvedIssue"> | string | null
+    speaker_name?: StringNullableFilter<"UnresolvedIssue"> | string | null
+    is_resolved?: BoolFilter<"UnresolvedIssue"> | boolean
+    resolution_note?: StringNullableFilter<"UnresolvedIssue"> | string | null
+    resolved_by_id?: StringNullableFilter<"UnresolvedIssue"> | string | null
+    resolved_at?: DateTimeNullableFilter<"UnresolvedIssue"> | Date | string | null
+    created_at?: DateTimeFilter<"UnresolvedIssue"> | Date | string
+    updated_at?: DateTimeFilter<"UnresolvedIssue"> | Date | string
   }
 
   export type RoleUpsertWithoutUsersInput = {
@@ -22202,6 +30504,9 @@ export namespace Prisma {
   export type UserCreateWithoutGoogle_meet_credentialInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -22220,12 +30525,19 @@ export namespace Prisma {
     reminders?: ReminderCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueCreateNestedManyWithoutResolved_byInput
     role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutGoogle_meet_credentialInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -22245,6 +30557,10 @@ export namespace Prisma {
     reminders?: ReminderUncheckedCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunUncheckedCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutResolved_byInput
   }
 
   export type UserCreateOrConnectWithoutGoogle_meet_credentialInput = {
@@ -22266,6 +30582,9 @@ export namespace Prisma {
   export type UserUpdateWithoutGoogle_meet_credentialInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -22284,12 +30603,19 @@ export namespace Prisma {
     reminders?: ReminderUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUpdateManyWithoutResolved_byNestedInput
     role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutGoogle_meet_credentialInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -22309,11 +30635,18 @@ export namespace Prisma {
     reminders?: ReminderUncheckedUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUncheckedUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUncheckedUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUncheckedUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUncheckedUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUncheckedUpdateManyWithoutResolved_byNestedInput
   }
 
   export type UserCreateWithoutGoogle_meet_sessionsInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -22332,12 +30665,19 @@ export namespace Prisma {
     reminders?: ReminderCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueCreateNestedManyWithoutResolved_byInput
     role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutGoogle_meet_sessionsInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -22357,6 +30697,10 @@ export namespace Prisma {
     reminders?: ReminderUncheckedCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunUncheckedCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutResolved_byInput
   }
 
   export type UserCreateOrConnectWithoutGoogle_meet_sessionsInput = {
@@ -22378,6 +30722,9 @@ export namespace Prisma {
   export type UserUpdateWithoutGoogle_meet_sessionsInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -22396,12 +30743,19 @@ export namespace Prisma {
     reminders?: ReminderUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUpdateManyWithoutResolved_byNestedInput
     role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutGoogle_meet_sessionsInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -22421,6 +30775,10 @@ export namespace Prisma {
     reminders?: ReminderUncheckedUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUncheckedUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUncheckedUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUncheckedUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUncheckedUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUncheckedUpdateManyWithoutResolved_byNestedInput
   }
 
   export type DocumentHistoryCreateWithoutDocumentInput = {
@@ -22451,9 +30809,54 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type AgentRunCreateWithoutMeetwiseInput = {
+    id?: string
+    meeting_title: string
+    source_type?: string
+    model_used: string
+    reasoning_trace: JsonNullValueInput | InputJsonValue
+    status?: $Enums.AgentRunStatus
+    created_at?: Date | string
+    updated_at?: Date | string
+    executed_at?: Date | string | null
+    triggered_by: UserCreateNestedOneWithoutTriggered_agent_runsInput
+    proposals?: AgentActionProposalCreateNestedManyWithoutAgent_runInput
+    decisions?: MeetingDecisionCreateNestedManyWithoutAgent_runInput
+    issues?: UnresolvedIssueCreateNestedManyWithoutAgent_runInput
+  }
+
+  export type AgentRunUncheckedCreateWithoutMeetwiseInput = {
+    id?: string
+    triggered_by_id: string
+    meeting_title: string
+    source_type?: string
+    model_used: string
+    reasoning_trace: JsonNullValueInput | InputJsonValue
+    status?: $Enums.AgentRunStatus
+    created_at?: Date | string
+    updated_at?: Date | string
+    executed_at?: Date | string | null
+    proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutAgent_runInput
+    decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutAgent_runInput
+    issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutAgent_runInput
+  }
+
+  export type AgentRunCreateOrConnectWithoutMeetwiseInput = {
+    where: AgentRunWhereUniqueInput
+    create: XOR<AgentRunCreateWithoutMeetwiseInput, AgentRunUncheckedCreateWithoutMeetwiseInput>
+  }
+
+  export type AgentRunCreateManyMeetwiseInputEnvelope = {
+    data: AgentRunCreateManyMeetwiseInput | AgentRunCreateManyMeetwiseInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserCreateWithoutMeetwise_documentsInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -22472,12 +30875,19 @@ export namespace Prisma {
     reminders?: ReminderCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueCreateNestedManyWithoutResolved_byInput
     role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutMeetwise_documentsInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -22497,6 +30907,10 @@ export namespace Prisma {
     reminders?: ReminderUncheckedCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunUncheckedCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutResolved_byInput
   }
 
   export type UserCreateOrConnectWithoutMeetwise_documentsInput = {
@@ -22533,6 +30947,22 @@ export namespace Prisma {
     deleted_at?: DateTimeNullableFilter<"DocumentHistory"> | Date | string | null
   }
 
+  export type AgentRunUpsertWithWhereUniqueWithoutMeetwiseInput = {
+    where: AgentRunWhereUniqueInput
+    update: XOR<AgentRunUpdateWithoutMeetwiseInput, AgentRunUncheckedUpdateWithoutMeetwiseInput>
+    create: XOR<AgentRunCreateWithoutMeetwiseInput, AgentRunUncheckedCreateWithoutMeetwiseInput>
+  }
+
+  export type AgentRunUpdateWithWhereUniqueWithoutMeetwiseInput = {
+    where: AgentRunWhereUniqueInput
+    data: XOR<AgentRunUpdateWithoutMeetwiseInput, AgentRunUncheckedUpdateWithoutMeetwiseInput>
+  }
+
+  export type AgentRunUpdateManyWithWhereWithoutMeetwiseInput = {
+    where: AgentRunScalarWhereInput
+    data: XOR<AgentRunUpdateManyMutationInput, AgentRunUncheckedUpdateManyWithoutMeetwiseInput>
+  }
+
   export type UserUpsertWithoutMeetwise_documentsInput = {
     update: XOR<UserUpdateWithoutMeetwise_documentsInput, UserUncheckedUpdateWithoutMeetwise_documentsInput>
     create: XOR<UserCreateWithoutMeetwise_documentsInput, UserUncheckedCreateWithoutMeetwise_documentsInput>
@@ -22547,6 +30977,9 @@ export namespace Prisma {
   export type UserUpdateWithoutMeetwise_documentsInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -22565,12 +30998,19 @@ export namespace Prisma {
     reminders?: ReminderUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUpdateManyWithoutResolved_byNestedInput
     role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMeetwise_documentsInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -22590,6 +31030,10 @@ export namespace Prisma {
     reminders?: ReminderUncheckedUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUncheckedUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUncheckedUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUncheckedUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUncheckedUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUncheckedUpdateManyWithoutResolved_byNestedInput
   }
 
   export type MeetWiseCreateWithoutDocument_historiesInput = {
@@ -22601,6 +31045,7 @@ export namespace Prisma {
     created_at?: Date | string
     updated_at?: Date | string
     deleted_at?: Date | string | null
+    agent_runs?: AgentRunCreateNestedManyWithoutMeetwiseInput
     author: UserCreateNestedOneWithoutMeetwise_documentsInput
   }
 
@@ -22614,6 +31059,7 @@ export namespace Prisma {
     created_at?: Date | string
     updated_at?: Date | string
     deleted_at?: Date | string | null
+    agent_runs?: AgentRunUncheckedCreateNestedManyWithoutMeetwiseInput
   }
 
   export type MeetWiseCreateOrConnectWithoutDocument_historiesInput = {
@@ -22641,6 +31087,7 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    agent_runs?: AgentRunUpdateManyWithoutMeetwiseNestedInput
     author?: UserUpdateOneRequiredWithoutMeetwise_documentsNestedInput
   }
 
@@ -22654,11 +31101,15 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    agent_runs?: AgentRunUncheckedUpdateManyWithoutMeetwiseNestedInput
   }
 
   export type UserCreateWithoutNotificationsInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -22677,12 +31128,19 @@ export namespace Prisma {
     reminders?: ReminderCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueCreateNestedManyWithoutResolved_byInput
     role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutNotificationsInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -22702,6 +31160,10 @@ export namespace Prisma {
     reminders?: ReminderUncheckedCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunUncheckedCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutResolved_byInput
   }
 
   export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -22723,6 +31185,9 @@ export namespace Prisma {
   export type UserUpdateWithoutNotificationsInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -22741,12 +31206,19 @@ export namespace Prisma {
     reminders?: ReminderUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUpdateManyWithoutResolved_byNestedInput
     role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutNotificationsInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -22766,11 +31238,18 @@ export namespace Prisma {
     reminders?: ReminderUncheckedUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUncheckedUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUncheckedUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUncheckedUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUncheckedUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUncheckedUpdateManyWithoutResolved_byNestedInput
   }
 
   export type UserCreateWithoutRemindersInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -22789,12 +31268,19 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueCreateNestedManyWithoutResolved_byInput
     role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutRemindersInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -22814,6 +31300,10 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunUncheckedCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutResolved_byInput
   }
 
   export type UserCreateOrConnectWithoutRemindersInput = {
@@ -22835,6 +31325,9 @@ export namespace Prisma {
   export type UserUpdateWithoutRemindersInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -22853,12 +31346,19 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUpdateManyWithoutResolved_byNestedInput
     role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRemindersInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -22878,11 +31378,18 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUncheckedUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUncheckedUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUncheckedUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUncheckedUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUncheckedUpdateManyWithoutResolved_byNestedInput
   }
 
   export type UserCreateWithoutAssigned_follow_upsInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -22901,12 +31408,19 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutUserInput
     reminders?: ReminderCreateNestedManyWithoutUserInput
     created_follow_ups?: FollowUpCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueCreateNestedManyWithoutResolved_byInput
     role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutAssigned_follow_upsInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -22926,6 +31440,10 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     reminders?: ReminderUncheckedCreateNestedManyWithoutUserInput
     created_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunUncheckedCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutResolved_byInput
   }
 
   export type UserCreateOrConnectWithoutAssigned_follow_upsInput = {
@@ -22936,6 +31454,9 @@ export namespace Prisma {
   export type UserCreateWithoutCreated_follow_upsInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -22954,12 +31475,19 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutUserInput
     reminders?: ReminderCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpCreateNestedManyWithoutAssigneeInput
+    triggered_agent_runs?: AgentRunCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueCreateNestedManyWithoutResolved_byInput
     role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutCreated_follow_upsInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -22979,11 +31507,102 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     reminders?: ReminderUncheckedCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutAssigneeInput
+    triggered_agent_runs?: AgentRunUncheckedCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutResolved_byInput
   }
 
   export type UserCreateOrConnectWithoutCreated_follow_upsInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutCreated_follow_upsInput, UserUncheckedCreateWithoutCreated_follow_upsInput>
+  }
+
+  export type FollowUpCreateWithoutBlockingInput = {
+    id?: string
+    title: string
+    meeting_title?: string | null
+    description?: string | null
+    priority?: $Enums.FollowUpPriorityName
+    status?: $Enums.FollowUpStatusName
+    due_date?: Date | string | null
+    is_deleted?: boolean
+    deleted_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    assignee?: UserCreateNestedOneWithoutAssigned_follow_upsInput
+    created_by: UserCreateNestedOneWithoutCreated_follow_upsInput
+    blocked_by?: FollowUpCreateNestedOneWithoutBlockingInput
+    tasks?: TaskCreateNestedManyWithoutFollow_upInput
+  }
+
+  export type FollowUpUncheckedCreateWithoutBlockingInput = {
+    id?: string
+    title: string
+    meeting_title?: string | null
+    description?: string | null
+    priority?: $Enums.FollowUpPriorityName
+    status?: $Enums.FollowUpStatusName
+    due_date?: Date | string | null
+    assignee_id?: string | null
+    created_by_id: string
+    blocked_by_id?: string | null
+    is_deleted?: boolean
+    deleted_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    tasks?: TaskUncheckedCreateNestedManyWithoutFollow_upInput
+  }
+
+  export type FollowUpCreateOrConnectWithoutBlockingInput = {
+    where: FollowUpWhereUniqueInput
+    create: XOR<FollowUpCreateWithoutBlockingInput, FollowUpUncheckedCreateWithoutBlockingInput>
+  }
+
+  export type FollowUpCreateWithoutBlocked_byInput = {
+    id?: string
+    title: string
+    meeting_title?: string | null
+    description?: string | null
+    priority?: $Enums.FollowUpPriorityName
+    status?: $Enums.FollowUpStatusName
+    due_date?: Date | string | null
+    is_deleted?: boolean
+    deleted_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    assignee?: UserCreateNestedOneWithoutAssigned_follow_upsInput
+    created_by: UserCreateNestedOneWithoutCreated_follow_upsInput
+    blocking?: FollowUpCreateNestedManyWithoutBlocked_byInput
+    tasks?: TaskCreateNestedManyWithoutFollow_upInput
+  }
+
+  export type FollowUpUncheckedCreateWithoutBlocked_byInput = {
+    id?: string
+    title: string
+    meeting_title?: string | null
+    description?: string | null
+    priority?: $Enums.FollowUpPriorityName
+    status?: $Enums.FollowUpStatusName
+    due_date?: Date | string | null
+    assignee_id?: string | null
+    created_by_id: string
+    is_deleted?: boolean
+    deleted_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    blocking?: FollowUpUncheckedCreateNestedManyWithoutBlocked_byInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutFollow_upInput
+  }
+
+  export type FollowUpCreateOrConnectWithoutBlocked_byInput = {
+    where: FollowUpWhereUniqueInput
+    create: XOR<FollowUpCreateWithoutBlocked_byInput, FollowUpUncheckedCreateWithoutBlocked_byInput>
+  }
+
+  export type FollowUpCreateManyBlocked_byInputEnvelope = {
+    data: FollowUpCreateManyBlocked_byInput | FollowUpCreateManyBlocked_byInput[]
+    skipDuplicates?: boolean
   }
 
   export type TaskCreateWithoutFollow_upInput = {
@@ -23032,6 +31651,9 @@ export namespace Prisma {
   export type UserUpdateWithoutAssigned_follow_upsInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -23050,12 +31672,19 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     reminders?: ReminderUpdateManyWithoutUserNestedInput
     created_follow_ups?: FollowUpUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUpdateManyWithoutResolved_byNestedInput
     role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAssigned_follow_upsInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -23075,6 +31704,10 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     reminders?: ReminderUncheckedUpdateManyWithoutUserNestedInput
     created_follow_ups?: FollowUpUncheckedUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUncheckedUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUncheckedUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUncheckedUpdateManyWithoutResolved_byNestedInput
   }
 
   export type UserUpsertWithoutCreated_follow_upsInput = {
@@ -23091,6 +31724,9 @@ export namespace Prisma {
   export type UserUpdateWithoutCreated_follow_upsInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -23109,12 +31745,19 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     reminders?: ReminderUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUpdateManyWithoutAssigneeNestedInput
+    triggered_agent_runs?: AgentRunUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUpdateManyWithoutResolved_byNestedInput
     role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCreated_follow_upsInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -23134,6 +31777,73 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     reminders?: ReminderUncheckedUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUncheckedUpdateManyWithoutAssigneeNestedInput
+    triggered_agent_runs?: AgentRunUncheckedUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUncheckedUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUncheckedUpdateManyWithoutResolved_byNestedInput
+  }
+
+  export type FollowUpUpsertWithoutBlockingInput = {
+    update: XOR<FollowUpUpdateWithoutBlockingInput, FollowUpUncheckedUpdateWithoutBlockingInput>
+    create: XOR<FollowUpCreateWithoutBlockingInput, FollowUpUncheckedCreateWithoutBlockingInput>
+    where?: FollowUpWhereInput
+  }
+
+  export type FollowUpUpdateToOneWithWhereWithoutBlockingInput = {
+    where?: FollowUpWhereInput
+    data: XOR<FollowUpUpdateWithoutBlockingInput, FollowUpUncheckedUpdateWithoutBlockingInput>
+  }
+
+  export type FollowUpUpdateWithoutBlockingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    meeting_title?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: EnumFollowUpPriorityNameFieldUpdateOperationsInput | $Enums.FollowUpPriorityName
+    status?: EnumFollowUpStatusNameFieldUpdateOperationsInput | $Enums.FollowUpStatusName
+    due_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    is_deleted?: BoolFieldUpdateOperationsInput | boolean
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    assignee?: UserUpdateOneWithoutAssigned_follow_upsNestedInput
+    created_by?: UserUpdateOneRequiredWithoutCreated_follow_upsNestedInput
+    blocked_by?: FollowUpUpdateOneWithoutBlockingNestedInput
+    tasks?: TaskUpdateManyWithoutFollow_upNestedInput
+  }
+
+  export type FollowUpUncheckedUpdateWithoutBlockingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    meeting_title?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: EnumFollowUpPriorityNameFieldUpdateOperationsInput | $Enums.FollowUpPriorityName
+    status?: EnumFollowUpStatusNameFieldUpdateOperationsInput | $Enums.FollowUpStatusName
+    due_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignee_id?: NullableStringFieldUpdateOperationsInput | string | null
+    created_by_id?: StringFieldUpdateOperationsInput | string
+    blocked_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    is_deleted?: BoolFieldUpdateOperationsInput | boolean
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUncheckedUpdateManyWithoutFollow_upNestedInput
+  }
+
+  export type FollowUpUpsertWithWhereUniqueWithoutBlocked_byInput = {
+    where: FollowUpWhereUniqueInput
+    update: XOR<FollowUpUpdateWithoutBlocked_byInput, FollowUpUncheckedUpdateWithoutBlocked_byInput>
+    create: XOR<FollowUpCreateWithoutBlocked_byInput, FollowUpUncheckedCreateWithoutBlocked_byInput>
+  }
+
+  export type FollowUpUpdateWithWhereUniqueWithoutBlocked_byInput = {
+    where: FollowUpWhereUniqueInput
+    data: XOR<FollowUpUpdateWithoutBlocked_byInput, FollowUpUncheckedUpdateWithoutBlocked_byInput>
+  }
+
+  export type FollowUpUpdateManyWithWhereWithoutBlocked_byInput = {
+    where: FollowUpScalarWhereInput
+    data: XOR<FollowUpUpdateManyMutationInput, FollowUpUncheckedUpdateManyWithoutBlocked_byInput>
   }
 
   export type TaskUpsertWithWhereUniqueWithoutFollow_upInput = {
@@ -23181,6 +31891,8 @@ export namespace Prisma {
     updated_at?: Date | string
     assignee?: UserCreateNestedOneWithoutAssigned_follow_upsInput
     created_by: UserCreateNestedOneWithoutCreated_follow_upsInput
+    blocked_by?: FollowUpCreateNestedOneWithoutBlockingInput
+    blocking?: FollowUpCreateNestedManyWithoutBlocked_byInput
   }
 
   export type FollowUpUncheckedCreateWithoutTasksInput = {
@@ -23193,10 +31905,12 @@ export namespace Prisma {
     due_date?: Date | string | null
     assignee_id?: string | null
     created_by_id: string
+    blocked_by_id?: string | null
     is_deleted?: boolean
     deleted_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
+    blocking?: FollowUpUncheckedCreateNestedManyWithoutBlocked_byInput
   }
 
   export type FollowUpCreateOrConnectWithoutTasksInput = {
@@ -23229,6 +31943,8 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     assignee?: UserUpdateOneWithoutAssigned_follow_upsNestedInput
     created_by?: UserUpdateOneRequiredWithoutCreated_follow_upsNestedInput
+    blocked_by?: FollowUpUpdateOneWithoutBlockingNestedInput
+    blocking?: FollowUpUpdateManyWithoutBlocked_byNestedInput
   }
 
   export type FollowUpUncheckedUpdateWithoutTasksInput = {
@@ -23241,10 +31957,12 @@ export namespace Prisma {
     due_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assignee_id?: NullableStringFieldUpdateOperationsInput | string | null
     created_by_id?: StringFieldUpdateOperationsInput | string
+    blocked_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     is_deleted?: BoolFieldUpdateOperationsInput | boolean
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    blocking?: FollowUpUncheckedUpdateManyWithoutBlocked_byNestedInput
   }
 
   export type ChatReminderHistoryDetailCreateWithoutParent_chatInput = {
@@ -23276,6 +31994,9 @@ export namespace Prisma {
   export type UserCreateWithoutChat_sub_reminder_historiesInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -23294,12 +32015,19 @@ export namespace Prisma {
     reminders?: ReminderCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueCreateNestedManyWithoutResolved_byInput
     role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutChat_sub_reminder_historiesInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -23319,6 +32047,10 @@ export namespace Prisma {
     reminders?: ReminderUncheckedCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunUncheckedCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutResolved_byInput
   }
 
   export type UserCreateOrConnectWithoutChat_sub_reminder_historiesInput = {
@@ -23356,6 +32088,9 @@ export namespace Prisma {
   export type UserUpdateWithoutChat_sub_reminder_historiesInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -23374,12 +32109,19 @@ export namespace Prisma {
     reminders?: ReminderUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUpdateManyWithoutResolved_byNestedInput
     role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutChat_sub_reminder_historiesInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -23399,6 +32141,10 @@ export namespace Prisma {
     reminders?: ReminderUncheckedUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUncheckedUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUncheckedUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUncheckedUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUncheckedUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUncheckedUpdateManyWithoutResolved_byNestedInput
   }
 
   export type ChatSubReminderHistoryCreateWithoutDetailsInput = {
@@ -23427,6 +32173,9 @@ export namespace Prisma {
   export type UserCreateWithoutChat_reminder_detailsInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -23445,12 +32194,19 @@ export namespace Prisma {
     reminders?: ReminderCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueCreateNestedManyWithoutResolved_byInput
     role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutChat_reminder_detailsInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -23470,6 +32226,10 @@ export namespace Prisma {
     reminders?: ReminderUncheckedCreateNestedManyWithoutUserInput
     assigned_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutAssigneeInput
     created_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunUncheckedCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutResolved_byInput
   }
 
   export type UserCreateOrConnectWithoutChat_reminder_detailsInput = {
@@ -23520,6 +32280,9 @@ export namespace Prisma {
   export type UserUpdateWithoutChat_reminder_detailsInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -23538,12 +32301,19 @@ export namespace Prisma {
     reminders?: ReminderUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUpdateManyWithoutResolved_byNestedInput
     role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutChat_reminder_detailsInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -23563,11 +32333,49 @@ export namespace Prisma {
     reminders?: ReminderUncheckedUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUncheckedUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUncheckedUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUncheckedUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUncheckedUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUncheckedUpdateManyWithoutResolved_byNestedInput
   }
 
-  export type UserCreateManyRoleInput = {
+  export type MeetWiseCreateWithoutAgent_runsInput = {
+    id?: string
+    name_document: string
+    text?: string | null
+    pdf_path?: string | null
+    is_deleted?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    deleted_at?: Date | string | null
+    document_histories?: DocumentHistoryCreateNestedManyWithoutDocumentInput
+    author: UserCreateNestedOneWithoutMeetwise_documentsInput
+  }
+
+  export type MeetWiseUncheckedCreateWithoutAgent_runsInput = {
+    id?: string
+    name_document: string
+    author_id: string
+    text?: string | null
+    pdf_path?: string | null
+    is_deleted?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    deleted_at?: Date | string | null
+    document_histories?: DocumentHistoryUncheckedCreateNestedManyWithoutDocumentInput
+  }
+
+  export type MeetWiseCreateOrConnectWithoutAgent_runsInput = {
+    where: MeetWiseWhereUniqueInput
+    create: XOR<MeetWiseCreateWithoutAgent_runsInput, MeetWiseUncheckedCreateWithoutAgent_runsInput>
+  }
+
+  export type UserCreateWithoutTriggered_agent_runsInput = {
     id?: string
     username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
     address?: string | null
     email: string
     password_hash: string
@@ -23578,11 +32386,241 @@ export namespace Prisma {
     created_at?: Date | string
     updated_at?: Date | string
     deleted_at?: Date | string | null
+    chat_reminder_details?: ChatReminderHistoryDetailCreateNestedManyWithoutUserInput
+    chat_sub_reminder_histories?: ChatSubReminderHistoryCreateNestedManyWithoutUserInput
+    google_meet_credential?: GoogleMeetCredentialCreateNestedOneWithoutUserInput
+    google_meet_sessions?: GoogleMeetSessionCreateNestedManyWithoutUserInput
+    meetwise_documents?: MeetWiseCreateNestedManyWithoutAuthorInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    reminders?: ReminderCreateNestedManyWithoutUserInput
+    assigned_follow_ups?: FollowUpCreateNestedManyWithoutAssigneeInput
+    created_follow_ups?: FollowUpCreateNestedManyWithoutCreated_byInput
+    reviewed_agent_proposals?: AgentActionProposalCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueCreateNestedManyWithoutResolved_byInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
-  export type UserUpdateWithoutRoleInput = {
+  export type UserUncheckedCreateWithoutTriggered_agent_runsInput = {
+    id?: string
+    username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
+    address?: string | null
+    email: string
+    password_hash: string
+    phone_number?: string | null
+    profile_picture?: string | null
+    status?: $Enums.StatusUserName
+    is_verified?: boolean
+    role_id: string
+    created_at?: Date | string
+    updated_at?: Date | string
+    deleted_at?: Date | string | null
+    chat_reminder_details?: ChatReminderHistoryDetailUncheckedCreateNestedManyWithoutUserInput
+    chat_sub_reminder_histories?: ChatSubReminderHistoryUncheckedCreateNestedManyWithoutUserInput
+    google_meet_credential?: GoogleMeetCredentialUncheckedCreateNestedOneWithoutUserInput
+    google_meet_sessions?: GoogleMeetSessionUncheckedCreateNestedManyWithoutUserInput
+    meetwise_documents?: MeetWiseUncheckedCreateNestedManyWithoutAuthorInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    reminders?: ReminderUncheckedCreateNestedManyWithoutUserInput
+    assigned_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutAssigneeInput
+    created_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutCreated_byInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutResolved_byInput
+  }
+
+  export type UserCreateOrConnectWithoutTriggered_agent_runsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutTriggered_agent_runsInput, UserUncheckedCreateWithoutTriggered_agent_runsInput>
+  }
+
+  export type AgentActionProposalCreateWithoutAgent_runInput = {
+    id?: string
+    action_type: $Enums.AgentActionType
+    tool_name: string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload: JsonNullValueInput | InputJsonValue
+    transcript_quote?: string | null
+    clarification_note?: string | null
+    confidence_score?: number
+    rationale: string
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    is_executed?: boolean
+    executed_at?: Date | string | null
+    reviewed_at?: Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    updated_at?: Date | string
+    reviewed_by?: UserCreateNestedOneWithoutReviewed_agent_proposalsInput
+  }
+
+  export type AgentActionProposalUncheckedCreateWithoutAgent_runInput = {
+    id?: string
+    action_type: $Enums.AgentActionType
+    tool_name: string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload: JsonNullValueInput | InputJsonValue
+    transcript_quote?: string | null
+    clarification_note?: string | null
+    confidence_score?: number
+    rationale: string
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    is_executed?: boolean
+    executed_at?: Date | string | null
+    reviewed_by_id?: string | null
+    reviewed_at?: Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type AgentActionProposalCreateOrConnectWithoutAgent_runInput = {
+    where: AgentActionProposalWhereUniqueInput
+    create: XOR<AgentActionProposalCreateWithoutAgent_runInput, AgentActionProposalUncheckedCreateWithoutAgent_runInput>
+  }
+
+  export type AgentActionProposalCreateManyAgent_runInputEnvelope = {
+    data: AgentActionProposalCreateManyAgent_runInput | AgentActionProposalCreateManyAgent_runInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MeetingDecisionCreateWithoutAgent_runInput = {
+    id?: string
+    title: string
+    summary: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    confidence_score?: number
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    reviewed_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    reviewed_by?: UserCreateNestedOneWithoutReviewed_decisionsInput
+  }
+
+  export type MeetingDecisionUncheckedCreateWithoutAgent_runInput = {
+    id?: string
+    title: string
+    summary: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    confidence_score?: number
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    reviewed_by_id?: string | null
+    reviewed_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type MeetingDecisionCreateOrConnectWithoutAgent_runInput = {
+    where: MeetingDecisionWhereUniqueInput
+    create: XOR<MeetingDecisionCreateWithoutAgent_runInput, MeetingDecisionUncheckedCreateWithoutAgent_runInput>
+  }
+
+  export type MeetingDecisionCreateManyAgent_runInputEnvelope = {
+    data: MeetingDecisionCreateManyAgent_runInput | MeetingDecisionCreateManyAgent_runInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UnresolvedIssueCreateWithoutAgent_runInput = {
+    id?: string
+    topic: string
+    question: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    is_resolved?: boolean
+    resolution_note?: string | null
+    resolved_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    resolved_by?: UserCreateNestedOneWithoutResolved_issuesInput
+  }
+
+  export type UnresolvedIssueUncheckedCreateWithoutAgent_runInput = {
+    id?: string
+    topic: string
+    question: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    is_resolved?: boolean
+    resolution_note?: string | null
+    resolved_by_id?: string | null
+    resolved_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type UnresolvedIssueCreateOrConnectWithoutAgent_runInput = {
+    where: UnresolvedIssueWhereUniqueInput
+    create: XOR<UnresolvedIssueCreateWithoutAgent_runInput, UnresolvedIssueUncheckedCreateWithoutAgent_runInput>
+  }
+
+  export type UnresolvedIssueCreateManyAgent_runInputEnvelope = {
+    data: UnresolvedIssueCreateManyAgent_runInput | UnresolvedIssueCreateManyAgent_runInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MeetWiseUpsertWithoutAgent_runsInput = {
+    update: XOR<MeetWiseUpdateWithoutAgent_runsInput, MeetWiseUncheckedUpdateWithoutAgent_runsInput>
+    create: XOR<MeetWiseCreateWithoutAgent_runsInput, MeetWiseUncheckedCreateWithoutAgent_runsInput>
+    where?: MeetWiseWhereInput
+  }
+
+  export type MeetWiseUpdateToOneWithWhereWithoutAgent_runsInput = {
+    where?: MeetWiseWhereInput
+    data: XOR<MeetWiseUpdateWithoutAgent_runsInput, MeetWiseUncheckedUpdateWithoutAgent_runsInput>
+  }
+
+  export type MeetWiseUpdateWithoutAgent_runsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name_document?: StringFieldUpdateOperationsInput | string
+    text?: NullableStringFieldUpdateOperationsInput | string | null
+    pdf_path?: NullableStringFieldUpdateOperationsInput | string | null
+    is_deleted?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    document_histories?: DocumentHistoryUpdateManyWithoutDocumentNestedInput
+    author?: UserUpdateOneRequiredWithoutMeetwise_documentsNestedInput
+  }
+
+  export type MeetWiseUncheckedUpdateWithoutAgent_runsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name_document?: StringFieldUpdateOperationsInput | string
+    author_id?: StringFieldUpdateOperationsInput | string
+    text?: NullableStringFieldUpdateOperationsInput | string | null
+    pdf_path?: NullableStringFieldUpdateOperationsInput | string | null
+    is_deleted?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    document_histories?: DocumentHistoryUncheckedUpdateManyWithoutDocumentNestedInput
+  }
+
+  export type UserUpsertWithoutTriggered_agent_runsInput = {
+    update: XOR<UserUpdateWithoutTriggered_agent_runsInput, UserUncheckedUpdateWithoutTriggered_agent_runsInput>
+    create: XOR<UserCreateWithoutTriggered_agent_runsInput, UserUncheckedCreateWithoutTriggered_agent_runsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutTriggered_agent_runsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutTriggered_agent_runsInput, UserUncheckedUpdateWithoutTriggered_agent_runsInput>
+  }
+
+  export type UserUpdateWithoutTriggered_agent_runsInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -23602,11 +32640,806 @@ export namespace Prisma {
     reminders?: ReminderUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUpdateManyWithoutCreated_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUpdateManyWithoutResolved_byNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutTriggered_agent_runsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password_hash?: StringFieldUpdateOperationsInput | string
+    phone_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumStatusUserNameFieldUpdateOperationsInput | $Enums.StatusUserName
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    role_id?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chat_reminder_details?: ChatReminderHistoryDetailUncheckedUpdateManyWithoutUserNestedInput
+    chat_sub_reminder_histories?: ChatSubReminderHistoryUncheckedUpdateManyWithoutUserNestedInput
+    google_meet_credential?: GoogleMeetCredentialUncheckedUpdateOneWithoutUserNestedInput
+    google_meet_sessions?: GoogleMeetSessionUncheckedUpdateManyWithoutUserNestedInput
+    meetwise_documents?: MeetWiseUncheckedUpdateManyWithoutAuthorNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    reminders?: ReminderUncheckedUpdateManyWithoutUserNestedInput
+    assigned_follow_ups?: FollowUpUncheckedUpdateManyWithoutAssigneeNestedInput
+    created_follow_ups?: FollowUpUncheckedUpdateManyWithoutCreated_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUncheckedUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUncheckedUpdateManyWithoutResolved_byNestedInput
+  }
+
+  export type AgentActionProposalUpsertWithWhereUniqueWithoutAgent_runInput = {
+    where: AgentActionProposalWhereUniqueInput
+    update: XOR<AgentActionProposalUpdateWithoutAgent_runInput, AgentActionProposalUncheckedUpdateWithoutAgent_runInput>
+    create: XOR<AgentActionProposalCreateWithoutAgent_runInput, AgentActionProposalUncheckedCreateWithoutAgent_runInput>
+  }
+
+  export type AgentActionProposalUpdateWithWhereUniqueWithoutAgent_runInput = {
+    where: AgentActionProposalWhereUniqueInput
+    data: XOR<AgentActionProposalUpdateWithoutAgent_runInput, AgentActionProposalUncheckedUpdateWithoutAgent_runInput>
+  }
+
+  export type AgentActionProposalUpdateManyWithWhereWithoutAgent_runInput = {
+    where: AgentActionProposalScalarWhereInput
+    data: XOR<AgentActionProposalUpdateManyMutationInput, AgentActionProposalUncheckedUpdateManyWithoutAgent_runInput>
+  }
+
+  export type MeetingDecisionUpsertWithWhereUniqueWithoutAgent_runInput = {
+    where: MeetingDecisionWhereUniqueInput
+    update: XOR<MeetingDecisionUpdateWithoutAgent_runInput, MeetingDecisionUncheckedUpdateWithoutAgent_runInput>
+    create: XOR<MeetingDecisionCreateWithoutAgent_runInput, MeetingDecisionUncheckedCreateWithoutAgent_runInput>
+  }
+
+  export type MeetingDecisionUpdateWithWhereUniqueWithoutAgent_runInput = {
+    where: MeetingDecisionWhereUniqueInput
+    data: XOR<MeetingDecisionUpdateWithoutAgent_runInput, MeetingDecisionUncheckedUpdateWithoutAgent_runInput>
+  }
+
+  export type MeetingDecisionUpdateManyWithWhereWithoutAgent_runInput = {
+    where: MeetingDecisionScalarWhereInput
+    data: XOR<MeetingDecisionUpdateManyMutationInput, MeetingDecisionUncheckedUpdateManyWithoutAgent_runInput>
+  }
+
+  export type UnresolvedIssueUpsertWithWhereUniqueWithoutAgent_runInput = {
+    where: UnresolvedIssueWhereUniqueInput
+    update: XOR<UnresolvedIssueUpdateWithoutAgent_runInput, UnresolvedIssueUncheckedUpdateWithoutAgent_runInput>
+    create: XOR<UnresolvedIssueCreateWithoutAgent_runInput, UnresolvedIssueUncheckedCreateWithoutAgent_runInput>
+  }
+
+  export type UnresolvedIssueUpdateWithWhereUniqueWithoutAgent_runInput = {
+    where: UnresolvedIssueWhereUniqueInput
+    data: XOR<UnresolvedIssueUpdateWithoutAgent_runInput, UnresolvedIssueUncheckedUpdateWithoutAgent_runInput>
+  }
+
+  export type UnresolvedIssueUpdateManyWithWhereWithoutAgent_runInput = {
+    where: UnresolvedIssueScalarWhereInput
+    data: XOR<UnresolvedIssueUpdateManyMutationInput, UnresolvedIssueUncheckedUpdateManyWithoutAgent_runInput>
+  }
+
+  export type AgentRunCreateWithoutDecisionsInput = {
+    id?: string
+    meeting_title: string
+    source_type?: string
+    model_used: string
+    reasoning_trace: JsonNullValueInput | InputJsonValue
+    status?: $Enums.AgentRunStatus
+    created_at?: Date | string
+    updated_at?: Date | string
+    executed_at?: Date | string | null
+    meetwise?: MeetWiseCreateNestedOneWithoutAgent_runsInput
+    triggered_by: UserCreateNestedOneWithoutTriggered_agent_runsInput
+    proposals?: AgentActionProposalCreateNestedManyWithoutAgent_runInput
+    issues?: UnresolvedIssueCreateNestedManyWithoutAgent_runInput
+  }
+
+  export type AgentRunUncheckedCreateWithoutDecisionsInput = {
+    id?: string
+    meetwise_id?: string | null
+    triggered_by_id: string
+    meeting_title: string
+    source_type?: string
+    model_used: string
+    reasoning_trace: JsonNullValueInput | InputJsonValue
+    status?: $Enums.AgentRunStatus
+    created_at?: Date | string
+    updated_at?: Date | string
+    executed_at?: Date | string | null
+    proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutAgent_runInput
+    issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutAgent_runInput
+  }
+
+  export type AgentRunCreateOrConnectWithoutDecisionsInput = {
+    where: AgentRunWhereUniqueInput
+    create: XOR<AgentRunCreateWithoutDecisionsInput, AgentRunUncheckedCreateWithoutDecisionsInput>
+  }
+
+  export type UserCreateWithoutReviewed_decisionsInput = {
+    id?: string
+    username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
+    address?: string | null
+    email: string
+    password_hash: string
+    phone_number?: string | null
+    profile_picture?: string | null
+    status?: $Enums.StatusUserName
+    is_verified?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    deleted_at?: Date | string | null
+    chat_reminder_details?: ChatReminderHistoryDetailCreateNestedManyWithoutUserInput
+    chat_sub_reminder_histories?: ChatSubReminderHistoryCreateNestedManyWithoutUserInput
+    google_meet_credential?: GoogleMeetCredentialCreateNestedOneWithoutUserInput
+    google_meet_sessions?: GoogleMeetSessionCreateNestedManyWithoutUserInput
+    meetwise_documents?: MeetWiseCreateNestedManyWithoutAuthorInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    reminders?: ReminderCreateNestedManyWithoutUserInput
+    assigned_follow_ups?: FollowUpCreateNestedManyWithoutAssigneeInput
+    created_follow_ups?: FollowUpCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueCreateNestedManyWithoutResolved_byInput
+    role: RoleCreateNestedOneWithoutUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutReviewed_decisionsInput = {
+    id?: string
+    username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
+    address?: string | null
+    email: string
+    password_hash: string
+    phone_number?: string | null
+    profile_picture?: string | null
+    status?: $Enums.StatusUserName
+    is_verified?: boolean
+    role_id: string
+    created_at?: Date | string
+    updated_at?: Date | string
+    deleted_at?: Date | string | null
+    chat_reminder_details?: ChatReminderHistoryDetailUncheckedCreateNestedManyWithoutUserInput
+    chat_sub_reminder_histories?: ChatSubReminderHistoryUncheckedCreateNestedManyWithoutUserInput
+    google_meet_credential?: GoogleMeetCredentialUncheckedCreateNestedOneWithoutUserInput
+    google_meet_sessions?: GoogleMeetSessionUncheckedCreateNestedManyWithoutUserInput
+    meetwise_documents?: MeetWiseUncheckedCreateNestedManyWithoutAuthorInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    reminders?: ReminderUncheckedCreateNestedManyWithoutUserInput
+    assigned_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutAssigneeInput
+    created_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunUncheckedCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutResolved_byInput
+  }
+
+  export type UserCreateOrConnectWithoutReviewed_decisionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutReviewed_decisionsInput, UserUncheckedCreateWithoutReviewed_decisionsInput>
+  }
+
+  export type AgentRunUpsertWithoutDecisionsInput = {
+    update: XOR<AgentRunUpdateWithoutDecisionsInput, AgentRunUncheckedUpdateWithoutDecisionsInput>
+    create: XOR<AgentRunCreateWithoutDecisionsInput, AgentRunUncheckedCreateWithoutDecisionsInput>
+    where?: AgentRunWhereInput
+  }
+
+  export type AgentRunUpdateToOneWithWhereWithoutDecisionsInput = {
+    where?: AgentRunWhereInput
+    data: XOR<AgentRunUpdateWithoutDecisionsInput, AgentRunUncheckedUpdateWithoutDecisionsInput>
+  }
+
+  export type AgentRunUpdateWithoutDecisionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meeting_title?: StringFieldUpdateOperationsInput | string
+    source_type?: StringFieldUpdateOperationsInput | string
+    model_used?: StringFieldUpdateOperationsInput | string
+    reasoning_trace?: JsonNullValueInput | InputJsonValue
+    status?: EnumAgentRunStatusFieldUpdateOperationsInput | $Enums.AgentRunStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    meetwise?: MeetWiseUpdateOneWithoutAgent_runsNestedInput
+    triggered_by?: UserUpdateOneRequiredWithoutTriggered_agent_runsNestedInput
+    proposals?: AgentActionProposalUpdateManyWithoutAgent_runNestedInput
+    issues?: UnresolvedIssueUpdateManyWithoutAgent_runNestedInput
+  }
+
+  export type AgentRunUncheckedUpdateWithoutDecisionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meetwise_id?: NullableStringFieldUpdateOperationsInput | string | null
+    triggered_by_id?: StringFieldUpdateOperationsInput | string
+    meeting_title?: StringFieldUpdateOperationsInput | string
+    source_type?: StringFieldUpdateOperationsInput | string
+    model_used?: StringFieldUpdateOperationsInput | string
+    reasoning_trace?: JsonNullValueInput | InputJsonValue
+    status?: EnumAgentRunStatusFieldUpdateOperationsInput | $Enums.AgentRunStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    proposals?: AgentActionProposalUncheckedUpdateManyWithoutAgent_runNestedInput
+    issues?: UnresolvedIssueUncheckedUpdateManyWithoutAgent_runNestedInput
+  }
+
+  export type UserUpsertWithoutReviewed_decisionsInput = {
+    update: XOR<UserUpdateWithoutReviewed_decisionsInput, UserUncheckedUpdateWithoutReviewed_decisionsInput>
+    create: XOR<UserCreateWithoutReviewed_decisionsInput, UserUncheckedCreateWithoutReviewed_decisionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutReviewed_decisionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutReviewed_decisionsInput, UserUncheckedUpdateWithoutReviewed_decisionsInput>
+  }
+
+  export type UserUpdateWithoutReviewed_decisionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password_hash?: StringFieldUpdateOperationsInput | string
+    phone_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumStatusUserNameFieldUpdateOperationsInput | $Enums.StatusUserName
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chat_reminder_details?: ChatReminderHistoryDetailUpdateManyWithoutUserNestedInput
+    chat_sub_reminder_histories?: ChatSubReminderHistoryUpdateManyWithoutUserNestedInput
+    google_meet_credential?: GoogleMeetCredentialUpdateOneWithoutUserNestedInput
+    google_meet_sessions?: GoogleMeetSessionUpdateManyWithoutUserNestedInput
+    meetwise_documents?: MeetWiseUpdateManyWithoutAuthorNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    reminders?: ReminderUpdateManyWithoutUserNestedInput
+    assigned_follow_ups?: FollowUpUpdateManyWithoutAssigneeNestedInput
+    created_follow_ups?: FollowUpUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUpdateManyWithoutResolved_byNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutReviewed_decisionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password_hash?: StringFieldUpdateOperationsInput | string
+    phone_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumStatusUserNameFieldUpdateOperationsInput | $Enums.StatusUserName
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    role_id?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chat_reminder_details?: ChatReminderHistoryDetailUncheckedUpdateManyWithoutUserNestedInput
+    chat_sub_reminder_histories?: ChatSubReminderHistoryUncheckedUpdateManyWithoutUserNestedInput
+    google_meet_credential?: GoogleMeetCredentialUncheckedUpdateOneWithoutUserNestedInput
+    google_meet_sessions?: GoogleMeetSessionUncheckedUpdateManyWithoutUserNestedInput
+    meetwise_documents?: MeetWiseUncheckedUpdateManyWithoutAuthorNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    reminders?: ReminderUncheckedUpdateManyWithoutUserNestedInput
+    assigned_follow_ups?: FollowUpUncheckedUpdateManyWithoutAssigneeNestedInput
+    created_follow_ups?: FollowUpUncheckedUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUncheckedUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUncheckedUpdateManyWithoutResolved_byNestedInput
+  }
+
+  export type AgentRunCreateWithoutIssuesInput = {
+    id?: string
+    meeting_title: string
+    source_type?: string
+    model_used: string
+    reasoning_trace: JsonNullValueInput | InputJsonValue
+    status?: $Enums.AgentRunStatus
+    created_at?: Date | string
+    updated_at?: Date | string
+    executed_at?: Date | string | null
+    meetwise?: MeetWiseCreateNestedOneWithoutAgent_runsInput
+    triggered_by: UserCreateNestedOneWithoutTriggered_agent_runsInput
+    proposals?: AgentActionProposalCreateNestedManyWithoutAgent_runInput
+    decisions?: MeetingDecisionCreateNestedManyWithoutAgent_runInput
+  }
+
+  export type AgentRunUncheckedCreateWithoutIssuesInput = {
+    id?: string
+    meetwise_id?: string | null
+    triggered_by_id: string
+    meeting_title: string
+    source_type?: string
+    model_used: string
+    reasoning_trace: JsonNullValueInput | InputJsonValue
+    status?: $Enums.AgentRunStatus
+    created_at?: Date | string
+    updated_at?: Date | string
+    executed_at?: Date | string | null
+    proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutAgent_runInput
+    decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutAgent_runInput
+  }
+
+  export type AgentRunCreateOrConnectWithoutIssuesInput = {
+    where: AgentRunWhereUniqueInput
+    create: XOR<AgentRunCreateWithoutIssuesInput, AgentRunUncheckedCreateWithoutIssuesInput>
+  }
+
+  export type UserCreateWithoutResolved_issuesInput = {
+    id?: string
+    username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
+    address?: string | null
+    email: string
+    password_hash: string
+    phone_number?: string | null
+    profile_picture?: string | null
+    status?: $Enums.StatusUserName
+    is_verified?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    deleted_at?: Date | string | null
+    chat_reminder_details?: ChatReminderHistoryDetailCreateNestedManyWithoutUserInput
+    chat_sub_reminder_histories?: ChatSubReminderHistoryCreateNestedManyWithoutUserInput
+    google_meet_credential?: GoogleMeetCredentialCreateNestedOneWithoutUserInput
+    google_meet_sessions?: GoogleMeetSessionCreateNestedManyWithoutUserInput
+    meetwise_documents?: MeetWiseCreateNestedManyWithoutAuthorInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    reminders?: ReminderCreateNestedManyWithoutUserInput
+    assigned_follow_ups?: FollowUpCreateNestedManyWithoutAssigneeInput
+    created_follow_ups?: FollowUpCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionCreateNestedManyWithoutReviewed_byInput
+    role: RoleCreateNestedOneWithoutUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutResolved_issuesInput = {
+    id?: string
+    username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
+    address?: string | null
+    email: string
+    password_hash: string
+    phone_number?: string | null
+    profile_picture?: string | null
+    status?: $Enums.StatusUserName
+    is_verified?: boolean
+    role_id: string
+    created_at?: Date | string
+    updated_at?: Date | string
+    deleted_at?: Date | string | null
+    chat_reminder_details?: ChatReminderHistoryDetailUncheckedCreateNestedManyWithoutUserInput
+    chat_sub_reminder_histories?: ChatSubReminderHistoryUncheckedCreateNestedManyWithoutUserInput
+    google_meet_credential?: GoogleMeetCredentialUncheckedCreateNestedOneWithoutUserInput
+    google_meet_sessions?: GoogleMeetSessionUncheckedCreateNestedManyWithoutUserInput
+    meetwise_documents?: MeetWiseUncheckedCreateNestedManyWithoutAuthorInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    reminders?: ReminderUncheckedCreateNestedManyWithoutUserInput
+    assigned_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutAssigneeInput
+    created_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunUncheckedCreateNestedManyWithoutTriggered_byInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedCreateNestedManyWithoutReviewed_byInput
+    reviewed_decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutReviewed_byInput
+  }
+
+  export type UserCreateOrConnectWithoutResolved_issuesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutResolved_issuesInput, UserUncheckedCreateWithoutResolved_issuesInput>
+  }
+
+  export type AgentRunUpsertWithoutIssuesInput = {
+    update: XOR<AgentRunUpdateWithoutIssuesInput, AgentRunUncheckedUpdateWithoutIssuesInput>
+    create: XOR<AgentRunCreateWithoutIssuesInput, AgentRunUncheckedCreateWithoutIssuesInput>
+    where?: AgentRunWhereInput
+  }
+
+  export type AgentRunUpdateToOneWithWhereWithoutIssuesInput = {
+    where?: AgentRunWhereInput
+    data: XOR<AgentRunUpdateWithoutIssuesInput, AgentRunUncheckedUpdateWithoutIssuesInput>
+  }
+
+  export type AgentRunUpdateWithoutIssuesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meeting_title?: StringFieldUpdateOperationsInput | string
+    source_type?: StringFieldUpdateOperationsInput | string
+    model_used?: StringFieldUpdateOperationsInput | string
+    reasoning_trace?: JsonNullValueInput | InputJsonValue
+    status?: EnumAgentRunStatusFieldUpdateOperationsInput | $Enums.AgentRunStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    meetwise?: MeetWiseUpdateOneWithoutAgent_runsNestedInput
+    triggered_by?: UserUpdateOneRequiredWithoutTriggered_agent_runsNestedInput
+    proposals?: AgentActionProposalUpdateManyWithoutAgent_runNestedInput
+    decisions?: MeetingDecisionUpdateManyWithoutAgent_runNestedInput
+  }
+
+  export type AgentRunUncheckedUpdateWithoutIssuesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meetwise_id?: NullableStringFieldUpdateOperationsInput | string | null
+    triggered_by_id?: StringFieldUpdateOperationsInput | string
+    meeting_title?: StringFieldUpdateOperationsInput | string
+    source_type?: StringFieldUpdateOperationsInput | string
+    model_used?: StringFieldUpdateOperationsInput | string
+    reasoning_trace?: JsonNullValueInput | InputJsonValue
+    status?: EnumAgentRunStatusFieldUpdateOperationsInput | $Enums.AgentRunStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    proposals?: AgentActionProposalUncheckedUpdateManyWithoutAgent_runNestedInput
+    decisions?: MeetingDecisionUncheckedUpdateManyWithoutAgent_runNestedInput
+  }
+
+  export type UserUpsertWithoutResolved_issuesInput = {
+    update: XOR<UserUpdateWithoutResolved_issuesInput, UserUncheckedUpdateWithoutResolved_issuesInput>
+    create: XOR<UserCreateWithoutResolved_issuesInput, UserUncheckedCreateWithoutResolved_issuesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutResolved_issuesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutResolved_issuesInput, UserUncheckedUpdateWithoutResolved_issuesInput>
+  }
+
+  export type UserUpdateWithoutResolved_issuesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password_hash?: StringFieldUpdateOperationsInput | string
+    phone_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumStatusUserNameFieldUpdateOperationsInput | $Enums.StatusUserName
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chat_reminder_details?: ChatReminderHistoryDetailUpdateManyWithoutUserNestedInput
+    chat_sub_reminder_histories?: ChatSubReminderHistoryUpdateManyWithoutUserNestedInput
+    google_meet_credential?: GoogleMeetCredentialUpdateOneWithoutUserNestedInput
+    google_meet_sessions?: GoogleMeetSessionUpdateManyWithoutUserNestedInput
+    meetwise_documents?: MeetWiseUpdateManyWithoutAuthorNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    reminders?: ReminderUpdateManyWithoutUserNestedInput
+    assigned_follow_ups?: FollowUpUpdateManyWithoutAssigneeNestedInput
+    created_follow_ups?: FollowUpUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUpdateManyWithoutReviewed_byNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutResolved_issuesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password_hash?: StringFieldUpdateOperationsInput | string
+    phone_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumStatusUserNameFieldUpdateOperationsInput | $Enums.StatusUserName
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    role_id?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chat_reminder_details?: ChatReminderHistoryDetailUncheckedUpdateManyWithoutUserNestedInput
+    chat_sub_reminder_histories?: ChatSubReminderHistoryUncheckedUpdateManyWithoutUserNestedInput
+    google_meet_credential?: GoogleMeetCredentialUncheckedUpdateOneWithoutUserNestedInput
+    google_meet_sessions?: GoogleMeetSessionUncheckedUpdateManyWithoutUserNestedInput
+    meetwise_documents?: MeetWiseUncheckedUpdateManyWithoutAuthorNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    reminders?: ReminderUncheckedUpdateManyWithoutUserNestedInput
+    assigned_follow_ups?: FollowUpUncheckedUpdateManyWithoutAssigneeNestedInput
+    created_follow_ups?: FollowUpUncheckedUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUncheckedUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUncheckedUpdateManyWithoutReviewed_byNestedInput
+  }
+
+  export type AgentRunCreateWithoutProposalsInput = {
+    id?: string
+    meeting_title: string
+    source_type?: string
+    model_used: string
+    reasoning_trace: JsonNullValueInput | InputJsonValue
+    status?: $Enums.AgentRunStatus
+    created_at?: Date | string
+    updated_at?: Date | string
+    executed_at?: Date | string | null
+    meetwise?: MeetWiseCreateNestedOneWithoutAgent_runsInput
+    triggered_by: UserCreateNestedOneWithoutTriggered_agent_runsInput
+    decisions?: MeetingDecisionCreateNestedManyWithoutAgent_runInput
+    issues?: UnresolvedIssueCreateNestedManyWithoutAgent_runInput
+  }
+
+  export type AgentRunUncheckedCreateWithoutProposalsInput = {
+    id?: string
+    meetwise_id?: string | null
+    triggered_by_id: string
+    meeting_title: string
+    source_type?: string
+    model_used: string
+    reasoning_trace: JsonNullValueInput | InputJsonValue
+    status?: $Enums.AgentRunStatus
+    created_at?: Date | string
+    updated_at?: Date | string
+    executed_at?: Date | string | null
+    decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutAgent_runInput
+    issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutAgent_runInput
+  }
+
+  export type AgentRunCreateOrConnectWithoutProposalsInput = {
+    where: AgentRunWhereUniqueInput
+    create: XOR<AgentRunCreateWithoutProposalsInput, AgentRunUncheckedCreateWithoutProposalsInput>
+  }
+
+  export type UserCreateWithoutReviewed_agent_proposalsInput = {
+    id?: string
+    username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
+    address?: string | null
+    email: string
+    password_hash: string
+    phone_number?: string | null
+    profile_picture?: string | null
+    status?: $Enums.StatusUserName
+    is_verified?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    deleted_at?: Date | string | null
+    chat_reminder_details?: ChatReminderHistoryDetailCreateNestedManyWithoutUserInput
+    chat_sub_reminder_histories?: ChatSubReminderHistoryCreateNestedManyWithoutUserInput
+    google_meet_credential?: GoogleMeetCredentialCreateNestedOneWithoutUserInput
+    google_meet_sessions?: GoogleMeetSessionCreateNestedManyWithoutUserInput
+    meetwise_documents?: MeetWiseCreateNestedManyWithoutAuthorInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    reminders?: ReminderCreateNestedManyWithoutUserInput
+    assigned_follow_ups?: FollowUpCreateNestedManyWithoutAssigneeInput
+    created_follow_ups?: FollowUpCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunCreateNestedManyWithoutTriggered_byInput
+    reviewed_decisions?: MeetingDecisionCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueCreateNestedManyWithoutResolved_byInput
+    role: RoleCreateNestedOneWithoutUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutReviewed_agent_proposalsInput = {
+    id?: string
+    username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
+    address?: string | null
+    email: string
+    password_hash: string
+    phone_number?: string | null
+    profile_picture?: string | null
+    status?: $Enums.StatusUserName
+    is_verified?: boolean
+    role_id: string
+    created_at?: Date | string
+    updated_at?: Date | string
+    deleted_at?: Date | string | null
+    chat_reminder_details?: ChatReminderHistoryDetailUncheckedCreateNestedManyWithoutUserInput
+    chat_sub_reminder_histories?: ChatSubReminderHistoryUncheckedCreateNestedManyWithoutUserInput
+    google_meet_credential?: GoogleMeetCredentialUncheckedCreateNestedOneWithoutUserInput
+    google_meet_sessions?: GoogleMeetSessionUncheckedCreateNestedManyWithoutUserInput
+    meetwise_documents?: MeetWiseUncheckedCreateNestedManyWithoutAuthorInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    reminders?: ReminderUncheckedCreateNestedManyWithoutUserInput
+    assigned_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutAssigneeInput
+    created_follow_ups?: FollowUpUncheckedCreateNestedManyWithoutCreated_byInput
+    triggered_agent_runs?: AgentRunUncheckedCreateNestedManyWithoutTriggered_byInput
+    reviewed_decisions?: MeetingDecisionUncheckedCreateNestedManyWithoutReviewed_byInput
+    resolved_issues?: UnresolvedIssueUncheckedCreateNestedManyWithoutResolved_byInput
+  }
+
+  export type UserCreateOrConnectWithoutReviewed_agent_proposalsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutReviewed_agent_proposalsInput, UserUncheckedCreateWithoutReviewed_agent_proposalsInput>
+  }
+
+  export type AgentRunUpsertWithoutProposalsInput = {
+    update: XOR<AgentRunUpdateWithoutProposalsInput, AgentRunUncheckedUpdateWithoutProposalsInput>
+    create: XOR<AgentRunCreateWithoutProposalsInput, AgentRunUncheckedCreateWithoutProposalsInput>
+    where?: AgentRunWhereInput
+  }
+
+  export type AgentRunUpdateToOneWithWhereWithoutProposalsInput = {
+    where?: AgentRunWhereInput
+    data: XOR<AgentRunUpdateWithoutProposalsInput, AgentRunUncheckedUpdateWithoutProposalsInput>
+  }
+
+  export type AgentRunUpdateWithoutProposalsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meeting_title?: StringFieldUpdateOperationsInput | string
+    source_type?: StringFieldUpdateOperationsInput | string
+    model_used?: StringFieldUpdateOperationsInput | string
+    reasoning_trace?: JsonNullValueInput | InputJsonValue
+    status?: EnumAgentRunStatusFieldUpdateOperationsInput | $Enums.AgentRunStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    meetwise?: MeetWiseUpdateOneWithoutAgent_runsNestedInput
+    triggered_by?: UserUpdateOneRequiredWithoutTriggered_agent_runsNestedInput
+    decisions?: MeetingDecisionUpdateManyWithoutAgent_runNestedInput
+    issues?: UnresolvedIssueUpdateManyWithoutAgent_runNestedInput
+  }
+
+  export type AgentRunUncheckedUpdateWithoutProposalsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meetwise_id?: NullableStringFieldUpdateOperationsInput | string | null
+    triggered_by_id?: StringFieldUpdateOperationsInput | string
+    meeting_title?: StringFieldUpdateOperationsInput | string
+    source_type?: StringFieldUpdateOperationsInput | string
+    model_used?: StringFieldUpdateOperationsInput | string
+    reasoning_trace?: JsonNullValueInput | InputJsonValue
+    status?: EnumAgentRunStatusFieldUpdateOperationsInput | $Enums.AgentRunStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisions?: MeetingDecisionUncheckedUpdateManyWithoutAgent_runNestedInput
+    issues?: UnresolvedIssueUncheckedUpdateManyWithoutAgent_runNestedInput
+  }
+
+  export type UserUpsertWithoutReviewed_agent_proposalsInput = {
+    update: XOR<UserUpdateWithoutReviewed_agent_proposalsInput, UserUncheckedUpdateWithoutReviewed_agent_proposalsInput>
+    create: XOR<UserCreateWithoutReviewed_agent_proposalsInput, UserUncheckedCreateWithoutReviewed_agent_proposalsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutReviewed_agent_proposalsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutReviewed_agent_proposalsInput, UserUncheckedUpdateWithoutReviewed_agent_proposalsInput>
+  }
+
+  export type UserUpdateWithoutReviewed_agent_proposalsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password_hash?: StringFieldUpdateOperationsInput | string
+    phone_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumStatusUserNameFieldUpdateOperationsInput | $Enums.StatusUserName
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chat_reminder_details?: ChatReminderHistoryDetailUpdateManyWithoutUserNestedInput
+    chat_sub_reminder_histories?: ChatSubReminderHistoryUpdateManyWithoutUserNestedInput
+    google_meet_credential?: GoogleMeetCredentialUpdateOneWithoutUserNestedInput
+    google_meet_sessions?: GoogleMeetSessionUpdateManyWithoutUserNestedInput
+    meetwise_documents?: MeetWiseUpdateManyWithoutAuthorNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    reminders?: ReminderUpdateManyWithoutUserNestedInput
+    assigned_follow_ups?: FollowUpUpdateManyWithoutAssigneeNestedInput
+    created_follow_ups?: FollowUpUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUpdateManyWithoutTriggered_byNestedInput
+    reviewed_decisions?: MeetingDecisionUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUpdateManyWithoutResolved_byNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutReviewed_agent_proposalsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password_hash?: StringFieldUpdateOperationsInput | string
+    phone_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumStatusUserNameFieldUpdateOperationsInput | $Enums.StatusUserName
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    role_id?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chat_reminder_details?: ChatReminderHistoryDetailUncheckedUpdateManyWithoutUserNestedInput
+    chat_sub_reminder_histories?: ChatSubReminderHistoryUncheckedUpdateManyWithoutUserNestedInput
+    google_meet_credential?: GoogleMeetCredentialUncheckedUpdateOneWithoutUserNestedInput
+    google_meet_sessions?: GoogleMeetSessionUncheckedUpdateManyWithoutUserNestedInput
+    meetwise_documents?: MeetWiseUncheckedUpdateManyWithoutAuthorNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    reminders?: ReminderUncheckedUpdateManyWithoutUserNestedInput
+    assigned_follow_ups?: FollowUpUncheckedUpdateManyWithoutAssigneeNestedInput
+    created_follow_ups?: FollowUpUncheckedUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUncheckedUpdateManyWithoutTriggered_byNestedInput
+    reviewed_decisions?: MeetingDecisionUncheckedUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUncheckedUpdateManyWithoutResolved_byNestedInput
+  }
+
+  export type UserCreateManyRoleInput = {
+    id?: string
+    username: string
+    full_name?: string | null
+    nickname?: string | null
+    discord_id?: string | null
+    address?: string | null
+    email: string
+    password_hash: string
+    phone_number?: string | null
+    profile_picture?: string | null
+    status?: $Enums.StatusUserName
+    is_verified?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    deleted_at?: Date | string | null
+  }
+
+  export type UserUpdateWithoutRoleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password_hash?: StringFieldUpdateOperationsInput | string
+    phone_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumStatusUserNameFieldUpdateOperationsInput | $Enums.StatusUserName
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chat_reminder_details?: ChatReminderHistoryDetailUpdateManyWithoutUserNestedInput
+    chat_sub_reminder_histories?: ChatSubReminderHistoryUpdateManyWithoutUserNestedInput
+    google_meet_credential?: GoogleMeetCredentialUpdateOneWithoutUserNestedInput
+    google_meet_sessions?: GoogleMeetSessionUpdateManyWithoutUserNestedInput
+    meetwise_documents?: MeetWiseUpdateManyWithoutAuthorNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    reminders?: ReminderUpdateManyWithoutUserNestedInput
+    assigned_follow_ups?: FollowUpUpdateManyWithoutAssigneeNestedInput
+    created_follow_ups?: FollowUpUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUpdateManyWithoutResolved_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRoleInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -23626,11 +33459,18 @@ export namespace Prisma {
     reminders?: ReminderUncheckedUpdateManyWithoutUserNestedInput
     assigned_follow_ups?: FollowUpUncheckedUpdateManyWithoutAssigneeNestedInput
     created_follow_ups?: FollowUpUncheckedUpdateManyWithoutCreated_byNestedInput
+    triggered_agent_runs?: AgentRunUncheckedUpdateManyWithoutTriggered_byNestedInput
+    reviewed_agent_proposals?: AgentActionProposalUncheckedUpdateManyWithoutReviewed_byNestedInput
+    reviewed_decisions?: MeetingDecisionUncheckedUpdateManyWithoutReviewed_byNestedInput
+    resolved_issues?: UnresolvedIssueUncheckedUpdateManyWithoutResolved_byNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutRoleInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    nickname?: NullableStringFieldUpdateOperationsInput | string | null
+    discord_id?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password_hash?: StringFieldUpdateOperationsInput | string
@@ -23712,6 +33552,7 @@ export namespace Prisma {
     status?: $Enums.FollowUpStatusName
     due_date?: Date | string | null
     created_by_id: string
+    blocked_by_id?: string | null
     is_deleted?: boolean
     deleted_at?: Date | string | null
     created_at?: Date | string
@@ -23727,8 +33568,72 @@ export namespace Prisma {
     status?: $Enums.FollowUpStatusName
     due_date?: Date | string | null
     assignee_id?: string | null
+    blocked_by_id?: string | null
     is_deleted?: boolean
     deleted_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type AgentRunCreateManyTriggered_byInput = {
+    id?: string
+    meetwise_id?: string | null
+    meeting_title: string
+    source_type?: string
+    model_used: string
+    reasoning_trace: JsonNullValueInput | InputJsonValue
+    status?: $Enums.AgentRunStatus
+    created_at?: Date | string
+    updated_at?: Date | string
+    executed_at?: Date | string | null
+  }
+
+  export type AgentActionProposalCreateManyReviewed_byInput = {
+    id?: string
+    agent_run_id: string
+    action_type: $Enums.AgentActionType
+    tool_name: string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload: JsonNullValueInput | InputJsonValue
+    transcript_quote?: string | null
+    clarification_note?: string | null
+    confidence_score?: number
+    rationale: string
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    is_executed?: boolean
+    executed_at?: Date | string | null
+    reviewed_at?: Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type MeetingDecisionCreateManyReviewed_byInput = {
+    id?: string
+    agent_run_id: string
+    title: string
+    summary: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    confidence_score?: number
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    reviewed_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type UnresolvedIssueCreateManyResolved_byInput = {
+    id?: string
+    agent_run_id: string
+    topic: string
+    question: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    is_resolved?: boolean
+    resolution_note?: string | null
+    resolved_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
   }
@@ -23823,6 +33728,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     document_histories?: DocumentHistoryUpdateManyWithoutDocumentNestedInput
+    agent_runs?: AgentRunUpdateManyWithoutMeetwiseNestedInput
   }
 
   export type MeetWiseUncheckedUpdateWithoutAuthorInput = {
@@ -23835,6 +33741,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     document_histories?: DocumentHistoryUncheckedUpdateManyWithoutDocumentNestedInput
+    agent_runs?: AgentRunUncheckedUpdateManyWithoutMeetwiseNestedInput
   }
 
   export type MeetWiseUncheckedUpdateManyWithoutAuthorInput = {
@@ -23930,6 +33837,8 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: UserUpdateOneRequiredWithoutCreated_follow_upsNestedInput
+    blocked_by?: FollowUpUpdateOneWithoutBlockingNestedInput
+    blocking?: FollowUpUpdateManyWithoutBlocked_byNestedInput
     tasks?: TaskUpdateManyWithoutFollow_upNestedInput
   }
 
@@ -23942,10 +33851,12 @@ export namespace Prisma {
     status?: EnumFollowUpStatusNameFieldUpdateOperationsInput | $Enums.FollowUpStatusName
     due_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by_id?: StringFieldUpdateOperationsInput | string
+    blocked_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     is_deleted?: BoolFieldUpdateOperationsInput | boolean
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    blocking?: FollowUpUncheckedUpdateManyWithoutBlocked_byNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutFollow_upNestedInput
   }
 
@@ -23958,6 +33869,7 @@ export namespace Prisma {
     status?: EnumFollowUpStatusNameFieldUpdateOperationsInput | $Enums.FollowUpStatusName
     due_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by_id?: StringFieldUpdateOperationsInput | string
+    blocked_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     is_deleted?: BoolFieldUpdateOperationsInput | boolean
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -23977,6 +33889,8 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     assignee?: UserUpdateOneWithoutAssigned_follow_upsNestedInput
+    blocked_by?: FollowUpUpdateOneWithoutBlockingNestedInput
+    blocking?: FollowUpUpdateManyWithoutBlocked_byNestedInput
     tasks?: TaskUpdateManyWithoutFollow_upNestedInput
   }
 
@@ -23989,10 +33903,12 @@ export namespace Prisma {
     status?: EnumFollowUpStatusNameFieldUpdateOperationsInput | $Enums.FollowUpStatusName
     due_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assignee_id?: NullableStringFieldUpdateOperationsInput | string | null
+    blocked_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     is_deleted?: BoolFieldUpdateOperationsInput | boolean
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    blocking?: FollowUpUncheckedUpdateManyWithoutBlocked_byNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutFollow_upNestedInput
   }
 
@@ -24005,8 +33921,204 @@ export namespace Prisma {
     status?: EnumFollowUpStatusNameFieldUpdateOperationsInput | $Enums.FollowUpStatusName
     due_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assignee_id?: NullableStringFieldUpdateOperationsInput | string | null
+    blocked_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     is_deleted?: BoolFieldUpdateOperationsInput | boolean
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgentRunUpdateWithoutTriggered_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meeting_title?: StringFieldUpdateOperationsInput | string
+    source_type?: StringFieldUpdateOperationsInput | string
+    model_used?: StringFieldUpdateOperationsInput | string
+    reasoning_trace?: JsonNullValueInput | InputJsonValue
+    status?: EnumAgentRunStatusFieldUpdateOperationsInput | $Enums.AgentRunStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    meetwise?: MeetWiseUpdateOneWithoutAgent_runsNestedInput
+    proposals?: AgentActionProposalUpdateManyWithoutAgent_runNestedInput
+    decisions?: MeetingDecisionUpdateManyWithoutAgent_runNestedInput
+    issues?: UnresolvedIssueUpdateManyWithoutAgent_runNestedInput
+  }
+
+  export type AgentRunUncheckedUpdateWithoutTriggered_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meetwise_id?: NullableStringFieldUpdateOperationsInput | string | null
+    meeting_title?: StringFieldUpdateOperationsInput | string
+    source_type?: StringFieldUpdateOperationsInput | string
+    model_used?: StringFieldUpdateOperationsInput | string
+    reasoning_trace?: JsonNullValueInput | InputJsonValue
+    status?: EnumAgentRunStatusFieldUpdateOperationsInput | $Enums.AgentRunStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    proposals?: AgentActionProposalUncheckedUpdateManyWithoutAgent_runNestedInput
+    decisions?: MeetingDecisionUncheckedUpdateManyWithoutAgent_runNestedInput
+    issues?: UnresolvedIssueUncheckedUpdateManyWithoutAgent_runNestedInput
+  }
+
+  export type AgentRunUncheckedUpdateManyWithoutTriggered_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meetwise_id?: NullableStringFieldUpdateOperationsInput | string | null
+    meeting_title?: StringFieldUpdateOperationsInput | string
+    source_type?: StringFieldUpdateOperationsInput | string
+    model_used?: StringFieldUpdateOperationsInput | string
+    reasoning_trace?: JsonNullValueInput | InputJsonValue
+    status?: EnumAgentRunStatusFieldUpdateOperationsInput | $Enums.AgentRunStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AgentActionProposalUpdateWithoutReviewed_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action_type?: EnumAgentActionTypeFieldUpdateOperationsInput | $Enums.AgentActionType
+    tool_name?: StringFieldUpdateOperationsInput | string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload?: JsonNullValueInput | InputJsonValue
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    clarification_note?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    rationale?: StringFieldUpdateOperationsInput | string
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    is_executed?: BoolFieldUpdateOperationsInput | boolean
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    agent_run?: AgentRunUpdateOneRequiredWithoutProposalsNestedInput
+  }
+
+  export type AgentActionProposalUncheckedUpdateWithoutReviewed_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    agent_run_id?: StringFieldUpdateOperationsInput | string
+    action_type?: EnumAgentActionTypeFieldUpdateOperationsInput | $Enums.AgentActionType
+    tool_name?: StringFieldUpdateOperationsInput | string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload?: JsonNullValueInput | InputJsonValue
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    clarification_note?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    rationale?: StringFieldUpdateOperationsInput | string
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    is_executed?: BoolFieldUpdateOperationsInput | boolean
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgentActionProposalUncheckedUpdateManyWithoutReviewed_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    agent_run_id?: StringFieldUpdateOperationsInput | string
+    action_type?: EnumAgentActionTypeFieldUpdateOperationsInput | $Enums.AgentActionType
+    tool_name?: StringFieldUpdateOperationsInput | string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload?: JsonNullValueInput | InputJsonValue
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    clarification_note?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    rationale?: StringFieldUpdateOperationsInput | string
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    is_executed?: BoolFieldUpdateOperationsInput | boolean
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MeetingDecisionUpdateWithoutReviewed_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    agent_run?: AgentRunUpdateOneRequiredWithoutDecisionsNestedInput
+  }
+
+  export type MeetingDecisionUncheckedUpdateWithoutReviewed_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    agent_run_id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MeetingDecisionUncheckedUpdateManyWithoutReviewed_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    agent_run_id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UnresolvedIssueUpdateWithoutResolved_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    topic?: StringFieldUpdateOperationsInput | string
+    question?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    is_resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolution_note?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    agent_run?: AgentRunUpdateOneRequiredWithoutIssuesNestedInput
+  }
+
+  export type UnresolvedIssueUncheckedUpdateWithoutResolved_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    agent_run_id?: StringFieldUpdateOperationsInput | string
+    topic?: StringFieldUpdateOperationsInput | string
+    question?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    is_resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolution_note?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UnresolvedIssueUncheckedUpdateManyWithoutResolved_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    agent_run_id?: StringFieldUpdateOperationsInput | string
+    topic?: StringFieldUpdateOperationsInput | string
+    question?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    is_resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolution_note?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -24018,6 +34130,19 @@ export namespace Prisma {
     created_at?: Date | string
     updated_at?: Date | string
     deleted_at?: Date | string | null
+  }
+
+  export type AgentRunCreateManyMeetwiseInput = {
+    id?: string
+    triggered_by_id: string
+    meeting_title: string
+    source_type?: string
+    model_used: string
+    reasoning_trace: JsonNullValueInput | InputJsonValue
+    status?: $Enums.AgentRunStatus
+    created_at?: Date | string
+    updated_at?: Date | string
+    executed_at?: Date | string | null
   }
 
   export type DocumentHistoryUpdateWithoutDocumentInput = {
@@ -24047,6 +34172,67 @@ export namespace Prisma {
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type AgentRunUpdateWithoutMeetwiseInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meeting_title?: StringFieldUpdateOperationsInput | string
+    source_type?: StringFieldUpdateOperationsInput | string
+    model_used?: StringFieldUpdateOperationsInput | string
+    reasoning_trace?: JsonNullValueInput | InputJsonValue
+    status?: EnumAgentRunStatusFieldUpdateOperationsInput | $Enums.AgentRunStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    triggered_by?: UserUpdateOneRequiredWithoutTriggered_agent_runsNestedInput
+    proposals?: AgentActionProposalUpdateManyWithoutAgent_runNestedInput
+    decisions?: MeetingDecisionUpdateManyWithoutAgent_runNestedInput
+    issues?: UnresolvedIssueUpdateManyWithoutAgent_runNestedInput
+  }
+
+  export type AgentRunUncheckedUpdateWithoutMeetwiseInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    triggered_by_id?: StringFieldUpdateOperationsInput | string
+    meeting_title?: StringFieldUpdateOperationsInput | string
+    source_type?: StringFieldUpdateOperationsInput | string
+    model_used?: StringFieldUpdateOperationsInput | string
+    reasoning_trace?: JsonNullValueInput | InputJsonValue
+    status?: EnumAgentRunStatusFieldUpdateOperationsInput | $Enums.AgentRunStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    proposals?: AgentActionProposalUncheckedUpdateManyWithoutAgent_runNestedInput
+    decisions?: MeetingDecisionUncheckedUpdateManyWithoutAgent_runNestedInput
+    issues?: UnresolvedIssueUncheckedUpdateManyWithoutAgent_runNestedInput
+  }
+
+  export type AgentRunUncheckedUpdateManyWithoutMeetwiseInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    triggered_by_id?: StringFieldUpdateOperationsInput | string
+    meeting_title?: StringFieldUpdateOperationsInput | string
+    source_type?: StringFieldUpdateOperationsInput | string
+    model_used?: StringFieldUpdateOperationsInput | string
+    reasoning_trace?: JsonNullValueInput | InputJsonValue
+    status?: EnumAgentRunStatusFieldUpdateOperationsInput | $Enums.AgentRunStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type FollowUpCreateManyBlocked_byInput = {
+    id?: string
+    title: string
+    meeting_title?: string | null
+    description?: string | null
+    priority?: $Enums.FollowUpPriorityName
+    status?: $Enums.FollowUpStatusName
+    due_date?: Date | string | null
+    assignee_id?: string | null
+    created_by_id: string
+    is_deleted?: boolean
+    deleted_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
   export type TaskCreateManyFollow_upInput = {
     id?: string
     title: string
@@ -24056,6 +34242,58 @@ export namespace Prisma {
     deleted_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
+  }
+
+  export type FollowUpUpdateWithoutBlocked_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    meeting_title?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: EnumFollowUpPriorityNameFieldUpdateOperationsInput | $Enums.FollowUpPriorityName
+    status?: EnumFollowUpStatusNameFieldUpdateOperationsInput | $Enums.FollowUpStatusName
+    due_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    is_deleted?: BoolFieldUpdateOperationsInput | boolean
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    assignee?: UserUpdateOneWithoutAssigned_follow_upsNestedInput
+    created_by?: UserUpdateOneRequiredWithoutCreated_follow_upsNestedInput
+    blocking?: FollowUpUpdateManyWithoutBlocked_byNestedInput
+    tasks?: TaskUpdateManyWithoutFollow_upNestedInput
+  }
+
+  export type FollowUpUncheckedUpdateWithoutBlocked_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    meeting_title?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: EnumFollowUpPriorityNameFieldUpdateOperationsInput | $Enums.FollowUpPriorityName
+    status?: EnumFollowUpStatusNameFieldUpdateOperationsInput | $Enums.FollowUpStatusName
+    due_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignee_id?: NullableStringFieldUpdateOperationsInput | string | null
+    created_by_id?: StringFieldUpdateOperationsInput | string
+    is_deleted?: BoolFieldUpdateOperationsInput | boolean
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    blocking?: FollowUpUncheckedUpdateManyWithoutBlocked_byNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutFollow_upNestedInput
+  }
+
+  export type FollowUpUncheckedUpdateManyWithoutBlocked_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    meeting_title?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: EnumFollowUpPriorityNameFieldUpdateOperationsInput | $Enums.FollowUpPriorityName
+    status?: EnumFollowUpStatusNameFieldUpdateOperationsInput | $Enums.FollowUpStatusName
+    due_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignee_id?: NullableStringFieldUpdateOperationsInput | string | null
+    created_by_id?: StringFieldUpdateOperationsInput | string
+    is_deleted?: BoolFieldUpdateOperationsInput | boolean
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TaskUpdateWithoutFollow_upInput = {
@@ -24121,6 +34359,206 @@ export namespace Prisma {
     message_length?: IntFieldUpdateOperationsInput | number
     user_id?: StringFieldUpdateOperationsInput | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgentActionProposalCreateManyAgent_runInput = {
+    id?: string
+    action_type: $Enums.AgentActionType
+    tool_name: string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload: JsonNullValueInput | InputJsonValue
+    transcript_quote?: string | null
+    clarification_note?: string | null
+    confidence_score?: number
+    rationale: string
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    is_executed?: boolean
+    executed_at?: Date | string | null
+    reviewed_by_id?: string | null
+    reviewed_at?: Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type MeetingDecisionCreateManyAgent_runInput = {
+    id?: string
+    title: string
+    summary: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    confidence_score?: number
+    decision?: $Enums.ProposalDecision
+    review_comment?: string | null
+    reviewed_by_id?: string | null
+    reviewed_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type UnresolvedIssueCreateManyAgent_runInput = {
+    id?: string
+    topic: string
+    question: string
+    transcript_quote?: string | null
+    speaker_name?: string | null
+    is_resolved?: boolean
+    resolution_note?: string | null
+    resolved_by_id?: string | null
+    resolved_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type AgentActionProposalUpdateWithoutAgent_runInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action_type?: EnumAgentActionTypeFieldUpdateOperationsInput | $Enums.AgentActionType
+    tool_name?: StringFieldUpdateOperationsInput | string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload?: JsonNullValueInput | InputJsonValue
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    clarification_note?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    rationale?: StringFieldUpdateOperationsInput | string
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    is_executed?: BoolFieldUpdateOperationsInput | boolean
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewed_by?: UserUpdateOneWithoutReviewed_agent_proposalsNestedInput
+  }
+
+  export type AgentActionProposalUncheckedUpdateWithoutAgent_runInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action_type?: EnumAgentActionTypeFieldUpdateOperationsInput | $Enums.AgentActionType
+    tool_name?: StringFieldUpdateOperationsInput | string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload?: JsonNullValueInput | InputJsonValue
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    clarification_note?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    rationale?: StringFieldUpdateOperationsInput | string
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    is_executed?: BoolFieldUpdateOperationsInput | boolean
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgentActionProposalUncheckedUpdateManyWithoutAgent_runInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action_type?: EnumAgentActionTypeFieldUpdateOperationsInput | $Enums.AgentActionType
+    tool_name?: StringFieldUpdateOperationsInput | string
+    original_payload?: NullableJsonNullValueInput | InputJsonValue
+    payload?: JsonNullValueInput | InputJsonValue
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    clarification_note?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    rationale?: StringFieldUpdateOperationsInput | string
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    is_executed?: BoolFieldUpdateOperationsInput | boolean
+    executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    execution_result?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MeetingDecisionUpdateWithoutAgent_runInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewed_by?: UserUpdateOneWithoutReviewed_decisionsNestedInput
+  }
+
+  export type MeetingDecisionUncheckedUpdateWithoutAgent_runInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MeetingDecisionUncheckedUpdateManyWithoutAgent_runInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    confidence_score?: FloatFieldUpdateOperationsInput | number
+    decision?: EnumProposalDecisionFieldUpdateOperationsInput | $Enums.ProposalDecision
+    review_comment?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UnresolvedIssueUpdateWithoutAgent_runInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    topic?: StringFieldUpdateOperationsInput | string
+    question?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    is_resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolution_note?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolved_by?: UserUpdateOneWithoutResolved_issuesNestedInput
+  }
+
+  export type UnresolvedIssueUncheckedUpdateWithoutAgent_runInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    topic?: StringFieldUpdateOperationsInput | string
+    question?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    is_resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolution_note?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UnresolvedIssueUncheckedUpdateManyWithoutAgent_runInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    topic?: StringFieldUpdateOperationsInput | string
+    question?: StringFieldUpdateOperationsInput | string
+    transcript_quote?: NullableStringFieldUpdateOperationsInput | string | null
+    speaker_name?: NullableStringFieldUpdateOperationsInput | string | null
+    is_resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolution_note?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

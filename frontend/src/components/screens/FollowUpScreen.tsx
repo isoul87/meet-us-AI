@@ -29,12 +29,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { mockChatMessages } from "@/data/mockData";
 import type { ChatReminderMessage } from "@/types";
 import {
+  agentApi,
+  chatsApi,
   followUpsApi,
   tasksApi,
   usersApi,
+  type AgentRunDto,
   type CreateFollowUpDto,
   type FollowUpDto,
   type FollowUpPriorityDto,
@@ -129,8 +131,21 @@ export const FollowUpScreen: React.FC<FollowUpScreenProps> = ({
   const [editingTaskId, setEditingTaskId] = React.useState<string | null>(null);
   const [editingTaskTitle, setEditingTaskTitle] = React.useState("");
   const [isTaskSaving, setIsTaskSaving] = React.useState(false);
-  const [chatMessages, setChatMessages] =
-    React.useState<ChatReminderMessage[]>(mockChatMessages);
+  const [chatMessages, setChatMessages] = React.useState<
+    (ChatReminderMessage & { pendingRun?: AgentRunDto | null })[]
+  >([
+    {
+      id: "welcome-agent",
+      sender: "JunAI Bot",
+      text: "Halo, saya Asisten Reminder & Tugas JunAI. Tanyakan status follow-up aktif atau ketik instruksi seperti: Ingatkan review katalog produk besok jam 10 pagi.",
+      timestamp: new Date().toLocaleTimeString("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+    },
+  ]);
+  const [chatSessionId, setChatSessionId] = React.useState<string | null>(null);
+  const [isChatSending, setIsChatSending] = React.useState(false);
   const [inputMessage, setInputMessage] = React.useState("");
 
   const selectedFollowUp =
@@ -371,32 +386,85 @@ export const FollowUpScreen: React.FC<FollowUpScreenProps> = ({
     }
   };
 
-  const handleSendMessage = () => {
-    if (!inputMessage.trim()) return;
-    const userMessage: ChatReminderMessage = {
+  const handleSendMessage = async () => {
+    if (!inputMessage.trim() || isChatSending) return;
+    const promptText = inputMessage.trim();
+    const userMessage: ChatReminderMessage & { pendingRun?: AgentRunDto | null } = {
       id: `msg-${Date.now()}`,
       sender: "User",
-      text: inputMessage,
+      text: promptText,
       timestamp: new Date().toLocaleTimeString("id-ID", {
         hour: "2-digit",
         minute: "2-digit",
       }),
     };
     setChatMessages((current) => [...current, userMessage]);
-    const promptText = inputMessage;
     setInputMessage("");
-    window.setTimeout(() => {
-      const botMessage: ChatReminderMessage = {
-        id: `msg-bot-${Date.now()}`,
+    setIsChatSending(true);
+
+    try {
+      const res = await chatsApi.askAgent({
+        prompt: promptText,
+        sessionId: chatSessionId,
+      });
+      if (res.success && res.data) {
+        if (res.data.sessionId) setChatSessionId(res.data.sessionId);
+        const botMessage: ChatReminderMessage & { pendingRun?: AgentRunDto | null } = {
+          id: `msg-bot-${Date.now()}`,
+          sender: "JunAI Bot",
+          text: res.data.reply,
+          timestamp: new Date().toLocaleTimeString("id-ID", {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+          pendingRun: res.data.pendingProposal,
+        };
+        setChatMessages((current) => [...current, botMessage]);
+      }
+    } catch (error) {
+      const errMessage: ChatReminderMessage = {
+        id: `msg-err-${Date.now()}`,
         sender: "JunAI Bot",
-        text: `Instruksi "${promptText}" diterima. Buat follow-up dari tab Daftar Follow-up agar tugas tersimpan di workspace.`,
+        text: getErrorMessage(error),
         timestamp: new Date().toLocaleTimeString("id-ID", {
           hour: "2-digit",
           minute: "2-digit",
         }),
       };
-      setChatMessages((current) => [...current, botMessage]);
-    }, 500);
+      setChatMessages((current) => [...current, errMessage]);
+    } finally {
+      setIsChatSending(false);
+    }
+  };
+
+  const handleConfirmChatProposal = async (
+    messageId: string,
+    run: AgentRunDto,
+    approve: boolean,
+  ) => {
+    try {
+      const decisions = run.proposals.map((p) => ({
+        proposalId: p.id,
+        decision: (approve ? "APPROVED" : "REJECTED") as "APPROVED" | "REJECTED",
+        payload: approve ? p.payload : undefined,
+      }));
+      const res = await agentApi.executeRun(run.id, decisions);
+      if (res.success) {
+        setChatMessages((current) =>
+          current.map((m) =>
+            m.id === messageId ? { ...m, pendingRun: null } : m,
+          ),
+        );
+        setNotice(
+          approve
+            ? "Usulan dari chat berhasil disetujui dan disimpan ke workspace."
+            : "Usulan dari chat dibatalkan.",
+        );
+        if (approve) refreshFollowUps();
+      }
+    } catch (error) {
+      setActionError(getErrorMessage(error));
+    }
   };
 
   return (
@@ -670,9 +738,47 @@ export const FollowUpScreen: React.FC<FollowUpScreenProps> = ({
                           </span>
                           <span>{message.timestamp}</span>
                         </div>
-                        <p className="break-words text-[11px] leading-relaxed text-zinc-300">
+                        <p className="whitespace-pre-wrap break-words text-[11px] leading-relaxed text-zinc-300">
                           {message.text}
                         </p>
+                        {message.pendingRun && (
+                          <div className="mt-2 rounded border border-zinc-700 bg-zinc-950 p-2 space-y-2">
+                            <div className="text-[10px] font-mono text-amber-300">
+                              Konfirmasi HITL: {message.pendingRun.proposals[0]?.payload?.title}
+                            </div>
+                            <div className="flex gap-1.5">
+                              <Button
+                                type="button"
+                                size="sm"
+                                onClick={() =>
+                                  void handleConfirmChatProposal(
+                                    message.id,
+                                    message.pendingRun!,
+                                    true,
+                                  )
+                                }
+                                className="h-6 bg-zinc-50 px-2 text-[10px] text-zinc-950 hover:bg-zinc-200"
+                              >
+                                Setujui &amp; Jalankan
+                              </Button>
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                onClick={() =>
+                                  void handleConfirmChatProposal(
+                                    message.id,
+                                    message.pendingRun!,
+                                    false,
+                                  )
+                                }
+                                className="h-6 border-zinc-700 px-2 text-[10px] text-zinc-300"
+                              >
+                                Tolak
+                              </Button>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </div>
                   );
@@ -693,7 +799,7 @@ export const FollowUpScreen: React.FC<FollowUpScreenProps> = ({
               <Button
                 type="submit"
                 aria-label="Kirim instruksi"
-                disabled={!inputMessage.trim()}
+                disabled={!inputMessage.trim() || isChatSending}
                 className="h-8 shrink-0 bg-zinc-50 px-3 text-zinc-950 hover:bg-zinc-200"
               >
                 <Send className="h-3.5 w-3.5" />

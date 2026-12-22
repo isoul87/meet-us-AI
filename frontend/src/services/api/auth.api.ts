@@ -54,6 +54,13 @@ export const authAPI = (client: FetchApiClient = apiClient) => ({
     );
   },
 
+  demoLogin: (role: "ADMIN" | "LEAD" = "LEAD") => {
+    return client.post<APIResponse<LoginResponse>>(
+      "/api/v1/auth/demo-login",
+      { role },
+    );
+  },
+
   register: (userValue: RegisterValueType) => {
     return client.post<APIResponse<UserAuthResponse>>(
       "/api/v1/auth/register",

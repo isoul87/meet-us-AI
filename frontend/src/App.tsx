@@ -3,6 +3,7 @@ import { io } from "socket.io-client";
 import { Sidebar, NavTab } from "@/components/layout/Sidebar";
 import { Topbar } from "@/components/layout/Topbar";
 import { DashboardScreen } from "@/components/screens/DashboardScreen";
+import { AgentHubScreen } from "@/components/screens/AgentHubScreen";
 import { MeetingRecorderScreen } from "@/components/screens/MeetingRecorderScreen";
 import { DocumentsScreen } from "@/components/screens/DocumentsScreen";
 import { HistoryScreen } from "@/components/screens/HistoryScreen";
@@ -16,6 +17,7 @@ import { CommandPalette } from "@/components/screens/SystemModals";
 import { UserRole } from "@/types";
 import { useAuth } from "@/context/AuthContext";
 import {
+  agentApi,
   followUpsApi,
   notificationsApi,
   rolesApi,
@@ -144,6 +146,28 @@ export function App() {
   const [notificationToast, setNotificationToast] =
     useState<NotificationDto | null>(null);
   const [pendingTasksCount, setPendingTasksCount] = useState(0);
+  const [pendingAgentCount, setPendingAgentCount] = useState(0);
+
+  const refreshPendingAgentCount = React.useCallback(async () => {
+    if (!isAuthenticated) return;
+    try {
+      const response = await agentApi.getRuns({
+        status: "PENDING_APPROVAL",
+        page: 1,
+        limit: 1,
+      });
+      if (response.success) {
+        setPendingAgentCount(response.meta.total);
+      }
+    } catch (error) {
+      console.error("Failed to load pending agent runs:", error);
+    }
+  }, [isAuthenticated]);
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    void refreshPendingAgentCount();
+  }, [refreshPendingAgentCount, isAuthenticated]);
 
   const fetchPendingTasksCount = React.useCallback(async () => {
     const [toDoResponse, inProgressResponse] = await Promise.all([
@@ -205,7 +229,10 @@ export function App() {
 
     const socketUrl =
       import.meta.env.VITE_API_BASE_URL || window.location.origin;
-    const socket = io(socketUrl);
+    const socket = io(socketUrl, {
+      auth: { token: accessToken },
+      withCredentials: true,
+    });
     const joinUserRoom = () => socket.emit("join", userId);
     const handleNotification = (notification: NotificationDto) => {
       if (String(notification.user_id) !== userId) return;
@@ -244,6 +271,11 @@ export function App() {
         return {
           title: "Dashboard Ringkasan",
           breadcrumb: "Workspace / Dashboard",
+        };
+      case "agent":
+        return {
+          title: "Agen AI & Persetujuan HITL",
+          breadcrumb: "Workspace / Agent Hub",
         };
       case "meetings":
         return {
@@ -328,9 +360,11 @@ export function App() {
         currentRole={currentRole}
         unreadNotifsCount={unreadNotifsCount}
         pendingTasksCount={pendingTasksCount}
+        pendingAgentCount={pendingAgentCount}
         onLogout={async () => {
           await logout();
           setPendingTasksCount(0);
+          setPendingAgentCount(0);
           setAuthMode("login");
         }}
         isRecording={isRecording}
@@ -405,6 +439,21 @@ export function App() {
               }}
               onViewSchedule={() => {
                 setActiveTab("schedule");
+              }}
+              onOpenAgentHub={() => {
+                setActiveTab("agent");
+              }}
+            />
+          )}
+
+          {activeTab === "agent" && (
+            <AgentHubScreen
+              currentRole={currentRole}
+              searchQuery={searchQuery}
+              onSearchQueryChange={updateSearchQuery}
+              onAgentStateChange={() => {
+                void refreshPendingAgentCount();
+                void refreshPendingTasksCount();
               }}
             />
           )}

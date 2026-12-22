@@ -395,19 +395,13 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({
                   >
                     <div className="flex items-center justify-between">
                       <Badge
-                        variant={
-                          sch.platform === "Discord"
-                            ? "discord"
-                            : sch.platform === "Zoom"
-                              ? "zoom"
-                              : "gmeet"
-                        }
+                        variant="discord"
                         className="text-[9px]"
                       >
-                        {sch.platform}
+                        Discord
                       </Badge>
                       <span className="text-[9px] font-mono text-zinc-400">
-                        {sch.reminderType}
+                        {sch.type}
                       </span>
                     </div>
 
@@ -428,15 +422,14 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({
                         WIB
                       </span>
                       <span className="flex items-center gap-1">
-                        <Users className="h-3 w-3" /> {1}
-                        {/* TODO PARTICIPANS FIX */}
+                        <Users className="h-3 w-3" /> {sch.user?.username || "PIC"}
                       </span>
                     </div>
 
                     <div className="pt-2 border-t border-zinc-850 flex items-center justify-between">
                       <span className="text-[10px] text-zinc-500 flex items-center gap-1">
                         <Bell className="h-3 w-3 text-zinc-400" />{" "}
-                        {sch.reminderOffset}
+                        Terjadwal
                       </span>
                       <Button
                         onClick={onStartRecorder}

@@ -53,8 +53,28 @@ function mapBackendDocToItem(doc: MeetWiseDocumentDto): DocumentItem {
   const textContent = doc.text || doc.document_histories?.[0]?.text;
 
   if (textContent) {
+    const jsonSegment = textContent.includes("\n\nTranskrip lengkap:\n")
+      ? textContent.split("\n\nTranskrip lengkap:\n")[0]
+      : textContent;
+    const rawTranscript = textContent.includes("\n\nTranskrip lengkap:\n")
+      ? textContent.split("\n\nTranskrip lengkap:\n")[1]
+      : "";
+    if (rawTranscript) {
+      transcription = rawTranscript
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((line, index) => {
+          const idx = line.indexOf(":");
+          return {
+            speaker: idx > 0 ? line.slice(0, idx).trim() : "Partisipan",
+            timestamp: `00:${String(index).padStart(2, "0")}:00`,
+            text: idx > 0 ? line.slice(idx + 1).trim() : line,
+          };
+        });
+    }
     try {
-      const parsed = JSON.parse(textContent);
+      const parsed = JSON.parse(jsonSegment);
       if (parsed.summary) summary = parsed.summary;
       if (Array.isArray(parsed.keyPoints)) {
         keyDecisions = parsed.keyPoints.map(
@@ -205,15 +225,11 @@ export const DocumentsScreen: React.FC<DocumentsScreenProps> = ({
   searchQuery,
   onSearchQueryChange,
 }) => {
-  const [documents, setDocuments] = useState<DocumentItem[]>(mockDocuments);
+  const [documents, setDocuments] = useState<DocumentItem[]>([]);
   const [formatFilter, setFormatFilter] = useState<"ALL" | "PDF" | "TXT">(
     "ALL",
   );
-  const [selectedDoc, setSelectedDoc] = useState<DocumentItem | null>(
-    initialDocId
-      ? mockDocuments.find((d) => d.id === initialDocId) || mockDocuments[0]
-      : null,
-  );
+  const [selectedDoc, setSelectedDoc] = useState<DocumentItem | null>(null);
   const [isLoadingDocs, setIsLoadingDocs] = useState(false);
   const [isLoadingDetail, setIsLoadingDetail] = useState(false);
 
@@ -224,18 +240,16 @@ export const DocumentsScreen: React.FC<DocumentsScreenProps> = ({
       const res = await documentsApi.getDocuments({ limit: 50 });
       if (res?.data && Array.isArray(res.data)) {
         const backendItems = res.data.map(mapBackendDocToItem);
-        const backendIds = new Set(backendItems.map((b) => b.id));
-        const restMocks = mockDocuments.filter((m) => !backendIds.has(m.id));
-        const combined = [...backendItems, ...restMocks];
-        setDocuments(combined);
+        setDocuments(backendItems);
 
         if (initialDocId) {
-          const match = combined.find((d) => d.id === initialDocId);
+          const match = backendItems.find((d) => d.id === initialDocId);
           if (match) setSelectedDoc(match);
         }
       }
     } catch (err) {
       console.warn("Notice loading documents from backend:", err);
+      setDocuments([]);
     } finally {
       setIsLoadingDocs(false);
     }

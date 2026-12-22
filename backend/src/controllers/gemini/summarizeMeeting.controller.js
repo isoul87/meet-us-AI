@@ -12,6 +12,9 @@ const {
 const {
   dispatchNotification,
 } = require("../../services/notification/notificationDispatcher.service");
+const {
+  runPostMeetingAgent,
+} = require("../../services/agent/meetingAgent.service");
 
 const escapeHtml = (value) =>
   String(value ?? "").replace(
@@ -448,6 +451,20 @@ const summarizeMeetingController = async (req, res) => {
       });
     }
 
+    let agentRun = null;
+    try {
+      agentRun = await runPostMeetingAgent({
+        meetwiseId: createdDocument.id,
+        meetingTitle: docTitle,
+        transcriptText: summary.transcriptionText || formattedSummary,
+        summaryData: data,
+        triggeredById: req.user.id,
+        sourceType: "MEETING",
+      });
+    } catch (agentErr) {
+      console.warn("[SummarizeMeeting] Post-meeting agent warning:", agentErr.message);
+    }
+
     // Return direct download if explicitly requested or Accept header is application/pdf
     if (
       (req.query.download === "true" ||
@@ -467,6 +484,7 @@ const summarizeMeetingController = async (req, res) => {
       success: true,
       message: "Rangkuman meeting berhasil dibuat dan disimpan ke dokumen",
       document: createdDocument,
+      agentRun,
       data: data,
       output_text: rawText,
       transcriptionText: summary.transcriptionText,

@@ -1,59 +1,97 @@
 /** @format */
 
 const { Server } = require("socket.io");
+const cookieParser = require("cookie-parser");
+const { verifyAccessToken } = require("../utils/JWTToken.util");
 
 let io = null;
 
-/**
- * Initialize Socket.IO with HTTP server.
- * Allows client connections and per-user rooms for targeted notifications.
- *
- * @param {import('http').Server} server - Node HTTP server instance
- * @returns {Server} Socket.IO instance
- */
+const parseCookies = (cookieHeader) => {
+  if (!cookieHeader || typeof cookieHeader !== "string") return {};
+  return cookieHeader.split(";").reduce((acc, pair) => {
+    const idx = pair.indexOf("=");
+    if (idx === -1) return acc;
+    const key = pair.slice(0, idx).trim();
+    const val = decodeURIComponent(pair.slice(idx + 1).trim());
+    acc[key] = val;
+    return acc;
+  }, {});
+};
+
+const extractSocketToken = (socket) => {
+  const authToken = socket.handshake.auth?.token;
+  if (typeof authToken === "string" && authToken.trim()) {
+    return authToken.replace(/^Bearer\s+/i, "").trim();
+  }
+
+  const headerAuth = socket.handshake.headers?.authorization;
+  if (typeof headerAuth === "string" && headerAuth.startsWith("Bearer ")) {
+    return headerAuth.slice(7).trim();
+  }
+
+  const cookies = parseCookies(socket.handshake.headers?.cookie);
+  if (cookies.accessToken && process.env.SECRET_COOKIE) {
+    const unsigned = cookieParser.signedCookie(
+      cookies.accessToken,
+      process.env.SECRET_COOKIE,
+    );
+    if (typeof unsigned === "string" && unsigned) return unsigned;
+  }
+
+  return null;
+};
+
 const initSocket = (server) => {
   io = new Server(server, {
     cors: {
       origin: process.env.CORS_ORIGIN || "*",
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+      credentials: true,
     },
   });
 
+  io.use((socket, next) => {
+    const token = extractSocketToken(socket);
+    if (!token) {
+      return next(new Error("Unauthorized socket connection"));
+    }
+
+    try {
+      const { payload } = verifyAccessToken(token);
+      if (!payload?.id) {
+        return next(new Error("Invalid socket token"));
+      }
+      socket.data.userId = String(payload.id);
+      return next();
+    } catch {
+      return next(new Error("Invalid or expired socket token"));
+    }
+  });
+
   io.on("connection", (socket) => {
-    console.log(`🔌 [Socket.IO] Client connected: ${socket.id}`);
+    const authenticatedUserId = socket.data.userId;
+    if (authenticatedUserId) {
+      socket.join(`user_${authenticatedUserId}`);
+    }
 
-    // Join user-specific room for targeted notifications
     socket.on("join", (userId) => {
-      if (userId) {
-        const room = `user_${userId}`;
-        socket.join(room);
-        console.log(`👤 [Socket.IO] Client ${socket.id} joined room: ${room}`);
+      if (!userId || String(userId) !== authenticatedUserId) {
+        return;
       }
+      socket.join(`user_${authenticatedUserId}`);
     });
 
-    // Leave user room
     socket.on("leave", (userId) => {
-      if (userId) {
-        const room = `user_${userId}`;
-        socket.leave(room);
-        console.log(`🚪 [Socket.IO] Client ${socket.id} left room: ${room}`);
+      if (!userId || String(userId) !== authenticatedUserId) {
+        return;
       }
-    });
-
-    socket.on("disconnect", () => {
-      console.log(`❌ [Socket.IO] Client disconnected: ${socket.id}`);
+      socket.leave(`user_${authenticatedUserId}`);
     });
   });
 
   return io;
 };
 
-/**
- * Get the current Socket.IO instance.
- * @returns {Server|null}
- */
-const getIO = () => {
-  return io;
-};
+const getIO = () => io;
 
 module.exports = { initSocket, getIO };

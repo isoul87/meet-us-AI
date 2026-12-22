@@ -15,11 +15,7 @@ const BASE_COOKIE_OPTIONS = {
   secure: process.env.NODE_ENV === "production",
 };
 
-const login = asyncHandler(async (req, res) => {
-  const { username, password } = req.body;
-
-  const user = await authService.handleLogin({ username, password });
-
+const issueSessionResponse = (res, user, message = "Successfully logged in!") => {
   const tokenPayload = {
     username: user.username,
     id: user.id,
@@ -31,19 +27,31 @@ const login = asyncHandler(async (req, res) => {
 
   res.cookie("refreshToken", refreshToken, {
     ...BASE_COOKIE_OPTIONS,
-    maxAge: 30 * 24 * 60 * 60 * 1000, // 30 hari
+    maxAge: 30 * 24 * 60 * 60 * 1000,
   });
 
   res.cookie("accessToken", accessToken, {
     ...BASE_COOKIE_OPTIONS,
-    maxAge: 60 * 60 * 1000, // 1 jam
+    maxAge: 60 * 60 * 1000,
   });
 
   return sendSuccess(res, {
     data: { user, accessToken, refreshToken },
     statusCode: 200,
-    message: "Successfully logged in!",
+    message,
   });
+};
+
+const login = asyncHandler(async (req, res) => {
+  const { username, password } = req.body;
+  const user = await authService.handleLogin({ username, password });
+  return issueSessionResponse(res, user, "Successfully logged in!");
+});
+
+const demoLogin = asyncHandler(async (req, res) => {
+  const { role } = req.body || {};
+  const user = await authService.handleDemoLogin(role);
+  return issueSessionResponse(res, user, "Demo session active!");
 });
 
 const register = asyncHandler(async (req, res) => {
@@ -126,4 +134,4 @@ const logout = asyncHandler(async (req, res) => {
   });
 });
 
-module.exports = { login, register, refreshAccessToken, logout };
+module.exports = { login, demoLogin, register, refreshAccessToken, logout };

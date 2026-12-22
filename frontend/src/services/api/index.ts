@@ -33,6 +33,20 @@ export type {
   GoogleMeetSummaryResponseDto,
 } from "./googleMeet.api";
 export { healthApi, createHealthApi } from "./health.api";
+export { agentApi, createAgentApi } from "./agent.api";
+export type {
+  DemoScenarioDto,
+  AgentTraceStepDto,
+  AgentRunStatusDto,
+  AgentActionTypeDto,
+  ProposalDecisionDto,
+  MeetingDecisionDto,
+  UnresolvedIssueDto,
+  AgentActionProposalDto,
+  AgentRunDto,
+  EconomicImpactMetricsDto,
+  ProposalDecisionInput,
+} from "./agent.api";
 
 // Export Reusable Hooks
 export { useApiQuery, useApiMutation } from "./hooks";
@@ -55,6 +69,7 @@ import { chatsApi } from "./chats.api";
 import { discordApi } from "./discord.api";
 import { googleMeetApi } from "./googleMeet.api";
 import { healthApi } from "./health.api";
+import { agentApi } from "./agent.api";
 
 export const api = {
   users: usersApi,
@@ -68,6 +83,7 @@ export const api = {
   discord: discordApi,
   googleMeet: googleMeetApi,
   health: healthApi,
+  agent: agentApi,
 };
 
 export default api;

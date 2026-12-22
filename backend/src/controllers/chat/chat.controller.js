@@ -1,6 +1,7 @@
 /** @format */
 
 const chatService = require("../../services/chat/chat.service");
+const { processChatPrompt } = require("../../services/agent/chatAgent.service");
 const { sendSuccess, sendPaginated } = require("../../utils/response.util");
 const { asyncHandler } = require("../../middleware/asyncHandler.middleware");
 
@@ -89,10 +90,25 @@ const deleteChatHistory = asyncHandler(async (req, res) => {
   });
 });
 
+const askChatAgent = asyncHandler(async (req, res) => {
+  const { prompt, sessionId } = req.body || {};
+  const result = await processChatPrompt({
+    userId: req.user.id,
+    prompt,
+    sessionId,
+  });
+
+  return sendSuccess(res, {
+    data: result,
+    message: "Instruksi asisten reminder berhasil diproses",
+  });
+});
+
 module.exports = {
   getChatHistories,
   getChatHistoryById,
   createChatHistory,
   addChatMessage,
   deleteChatHistory,
+  askChatAgent,
 };

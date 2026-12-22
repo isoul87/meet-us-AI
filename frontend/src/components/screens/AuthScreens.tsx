@@ -51,6 +51,25 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
     setMode(nextMode)
   }
 
+  const handleDemoLogin = async (role: 'LEAD' | 'ADMIN') => {
+    setErrorMsg(null)
+    setNotice(null)
+    setIsSubmitting(true)
+    try {
+      const res = await authAPI().demoLogin(role)
+      if (res.success && res.data?.accessToken) {
+        setAccessToken(res.data.accessToken)
+        onLoginSuccess()
+      } else {
+        setErrorMsg(res.message || 'Gagal masuk ke mode demo.')
+      }
+    } catch (err: any) {
+      setErrorMsg(err?.userMessage || err?.message || 'Mode demo belum siap.')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setErrorMsg(null)
@@ -201,6 +220,32 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
               >
                 {isSubmitting ? 'Memproses...' : 'Masuk ke Workspace'} <ArrowRight className="h-3.5 w-3.5" />
               </Button>
+
+              <div className="pt-2 border-t border-zinc-850 space-y-2">
+                <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 text-center">
+                  Akses Demo Evaluasi Juri
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={isSubmitting}
+                    onClick={() => handleDemoLogin('LEAD')}
+                    className="h-8 border-zinc-800 text-[11px] text-zinc-200 hover:bg-zinc-800"
+                  >
+                    Demo PM
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={isSubmitting}
+                    onClick={() => handleDemoLogin('ADMIN')}
+                    className="h-8 border-zinc-800 text-[11px] text-zinc-200 hover:bg-zinc-800"
+                  >
+                    Demo Admin
+                  </Button>
+                </div>
+              </div>
             </CardContent>
             <CardFooter className="flex justify-center border-t border-zinc-850 py-3 text-xs text-zinc-500">
               Belum punya akun?{' '}

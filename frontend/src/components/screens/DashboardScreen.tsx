@@ -9,6 +9,9 @@ import {
   Radio,
   FileCheck,
   Activity,
+  Bot,
+  ShieldCheck,
+  TrendingUp,
 } from "lucide-react";
 import {
   Card,
@@ -29,9 +32,11 @@ import {
 } from "@/components/ui/table";
 import type { UserRole } from "@/types";
 import {
+  agentApi,
   documentsApi,
   remindersApi,
   usersApi,
+  type EconomicImpactMetricsDto,
   type MeetWiseDocumentDto,
   type ReminderDto,
 } from "@/services/api";
@@ -42,6 +47,7 @@ interface DashboardData {
   contributorCount: number;
   recentDocuments: MeetWiseDocumentDto[];
   upcomingReminders: ReminderDto[];
+  economicMetrics: EconomicImpactMetricsDto | null;
 }
 
 const formatDateTime = (value: string) => {
@@ -64,6 +70,7 @@ interface DashboardScreenProps {
   onViewHistory: () => void;
   onViewDocument: (docId: string) => void;
   onViewSchedule: () => void;
+  onOpenAgentHub?: () => void;
   currentRole: UserRole;
 }
 
@@ -72,6 +79,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   onViewHistory,
   onViewDocument,
   onViewSchedule,
+  onOpenAgentHub,
   currentRole,
 }) => {
   const [activeTab, setActiveTab] = React.useState<"overview" | "activity">(
@@ -94,6 +102,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         upcomingOnly: true,
       }),
       usersApi.getUsers({ page: 1, limit: 1 }),
+      agentApi.getMetrics().catch(() => null),
     ])
       .then(
         ([
@@ -101,6 +110,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
           reminderCountResponse,
           upcomingReminderResponse,
           usersResponse,
+          metricsResponse,
         ]) => {
           const responses = [
             documentsResponse,
@@ -122,6 +132,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             contributorCount: usersResponse.meta.total,
             recentDocuments: documentsResponse.data,
             upcomingReminders: upcomingReminderResponse.data,
+            economicMetrics: metricsResponse?.success ? metricsResponse.data : null,
           });
           setLoadError(null);
         },
@@ -343,6 +354,80 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               </CardContent>
             </Card>
           </div>
+
+          {dashboardData?.economicMetrics && (
+            <div className="grid min-w-0 grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-3">
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
+                    Efisiensi Waktu Kerja
+                  </CardTitle>
+                  <div className="p-1.5 rounded-md bg-zinc-900 text-emerald-400 border border-zinc-800">
+                    <TrendingUp className="h-3.5 w-3.5" />
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-semibold tracking-tight text-zinc-100">
+                    {dashboardData.economicMetrics.estimatedHoursSaved} jam
+                  </div>
+                  <p className="text-xs text-zinc-500 mt-1">
+                    {dashboardData.economicMetrics.estimatedMinutesSaved} menit admin rapat dihemat otomatis
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
+                    Estimasi Nilai Penghematan
+                  </CardTitle>
+                  <div className="p-1.5 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">
+                    <Bot className="h-3.5 w-3.5" />
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-semibold tracking-tight text-zinc-100">
+                    Rp {dashboardData.economicMetrics.estimatedCostSavingsIdr.toLocaleString("id-ID")}
+                  </div>
+                  <p className="text-xs text-zinc-500 mt-1">
+                    {dashboardData.economicMetrics.tasksCompleted}/{dashboardData.economicMetrics.tasksTotal} sub-task selesai • {dashboardData.economicMetrics.followUpsTotal} follow-up
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
+                    Kendali Agen &amp; HITL
+                  </CardTitle>
+                  <div className="p-1.5 rounded-md bg-zinc-900 text-amber-400 border border-zinc-800">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                  </div>
+                </CardHeader>
+                <CardContent className="flex items-end justify-between gap-2">
+                  <div>
+                    <div className="text-2xl font-semibold tracking-tight text-zinc-100">
+                      {dashboardData.economicMetrics.approvalRatePercent}%
+                    </div>
+                    <p className="text-xs text-zinc-500 mt-1">
+                      {dashboardData.economicMetrics.pendingApprovalCount} menunggu tinjauan manusia
+                    </p>
+                  </div>
+                  {onOpenAgentHub && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={onOpenAgentHub}
+                      className="h-8 border-zinc-700 text-xs text-zinc-200 hover:bg-zinc-900"
+                    >
+                      Tinjau Agen
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+          )}
 
           {/* 2 Main Panels matching Wireframe S-06 */}
           <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">

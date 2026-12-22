@@ -87,4 +87,32 @@ const handleRegister = async (data) => {
   return userWithoutPassword;
 };
 
-module.exports = { handleLogin, handleRegister };
+const handleDemoLogin = async (requestedRole = "LEAD") => {
+  if (process.env.ENABLE_DEMO_LOGIN === "false") {
+    throw new UnauthorizedError("Mode demo dinonaktifkan oleh server.");
+  }
+
+  const normalized = String(requestedRole || "LEAD").toUpperCase();
+  const allowedCodes = new Set(["ADMIN", "LEAD"]);
+  const targetCode = allowedCodes.has(normalized) ? normalized : "LEAD";
+
+  const user = await prisma.user.findFirst({
+    where: {
+      role: { code: targetCode },
+      status: "ACTIVE",
+      deleted_at: null,
+    },
+    orderBy: { created_at: "asc" },
+  });
+
+  if (!user) {
+    throw new UnauthorizedError(
+      `Akun demo untuk role ${targetCode} belum tersedia. Jalankan seeder terlebih dahulu.`,
+    );
+  }
+
+  const { password_hash, ...userWithoutPassword } = user;
+  return userWithoutPassword;
+};
+
+module.exports = { handleLogin, handleRegister, handleDemoLogin };

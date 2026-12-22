@@ -34,9 +34,9 @@ import {
   DialogDescription,
   DialogFooter,
 } from "@/components/ui/dialog";
-import { mockMeetings } from "@/data/mockData";
 import type { MeetingItem, UserRole } from "@/types";
 import { canManageWorkspace } from "@/lib/permissions";
+import { documentsApi, type MeetWiseDocumentDto } from "@/services/api";
 
 interface HistoryScreenProps {
   currentRole: UserRole;
@@ -45,17 +45,64 @@ interface HistoryScreenProps {
   onSearchQueryChange: (query: string) => void;
 }
 
+const mapDocumentToMeeting = (doc: MeetWiseDocumentDto): MeetingItem => {
+  const created = new Date(doc.created_at);
+  return {
+    id: doc.id,
+    title: doc.name_document,
+    platform: /meet/i.test(doc.name_document) ? "Google Meet" : "Discord",
+    date: created.toLocaleDateString("id-ID", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    }),
+    time: created.toLocaleTimeString("id-ID", {
+      hour: "2-digit",
+      minute: "2-digit",
+    }),
+    durationMinutes: 30,
+    participantsCount: 3,
+    organizer: doc.author?.username || "JunAI System",
+    status: "Completed",
+    summaryDocId: doc.id,
+    contributors: [
+      {
+        name: doc.author?.username || "Moderator",
+        role: "Organizer",
+        talkPercentage: 100,
+      },
+    ],
+  };
+};
+
 export const HistoryScreen: React.FC<HistoryScreenProps> = ({
   currentRole,
   onViewSummaryDoc,
   searchQuery,
   onSearchQueryChange,
 }) => {
-  const [meetings] = useState<MeetingItem[]>(mockMeetings);
+  const [meetings, setMeetings] = useState<MeetingItem[]>([]);
   const [platformFilter, setPlatformFilter] = useState<string>("ALL");
   const [selectedMeeting, setSelectedMeeting] = useState<MeetingItem | null>(
     null,
   );
+
+  React.useEffect(() => {
+    let active = true;
+    documentsApi
+      .getDocuments({ limit: 50 })
+      .then((res) => {
+        if (active && res.success && Array.isArray(res.data)) {
+          setMeetings(res.data.map(mapDocumentToMeeting));
+        }
+      })
+      .catch((err) => {
+        console.warn("Gagal memuat riwayat sesi dari dokumen:", err);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // S-28: Export Excel Modal & RBAC check
   const [showExportExcel, setShowExportExcel] = useState(false);

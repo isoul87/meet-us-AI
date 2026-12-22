@@ -12,6 +12,7 @@ const taskRoutes = require("./task/task.routes");
 const notificationRoutes = require("./notification/notification.routes");
 const chatRoutes = require("./chat/chat.routes");
 const audio2textRoutes = require("./audio2text/audio2text.routes");
+const agentRoutes = require("./agent/agent.routes");
 
 const googleMeetRoutes = require("./google-meet/google-meet.routes");
 
@@ -28,6 +29,7 @@ router.use("/tasks", authMiddleware, taskRoutes);
 router.use("/notifications", authMiddleware, notificationRoutes);
 router.use("/chats", authMiddleware, chatRoutes);
 router.use("/audio2textjs", authMiddleware, audio2textRoutes);
+router.use("/agent", authMiddleware, agentRoutes);
 
 router.use("/google-meet", googleMeetRoutes);
 

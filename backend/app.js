@@ -7,6 +7,7 @@ const dotenv = require("dotenv");
 
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
+const helmet = require("helmet");
 
 dotenv.config();
 
@@ -56,6 +57,12 @@ BigInt.prototype.toJSON = function () {
 initSocket(server);
 
 const port = process.env.PORT || 4000;
+
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+  }),
+);
 
 app.use(
   cors({
