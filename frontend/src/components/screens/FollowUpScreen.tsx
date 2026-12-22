@@ -7,7 +7,6 @@ import {
   Edit2,
   Plus,
   Search,
-  Send,
   Trash2,
   User as UserIcon,
 } from "lucide-react";
@@ -29,14 +28,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import type { ChatReminderMessage } from "@/types";
 import {
-  agentApi,
-  chatsApi,
   followUpsApi,
   tasksApi,
   usersApi,
-  type AgentRunDto,
   type CreateFollowUpDto,
   type FollowUpDto,
   type FollowUpPriorityDto,
@@ -48,6 +43,7 @@ interface FollowUpScreenProps {
   searchQuery: string;
   onSearchQueryChange: (query: string) => void;
   onPendingTasksCountChange: () => void;
+  onOpenAgentHub?: () => void;
 }
 
 interface FollowUpForm {
@@ -101,6 +97,7 @@ export const FollowUpScreen: React.FC<FollowUpScreenProps> = ({
   searchQuery,
   onSearchQueryChange,
   onPendingTasksCountChange,
+  onOpenAgentHub,
 }) => {
   const [followUps, setFollowUps] = React.useState<FollowUpDto[]>([]);
   const [users, setUsers] = React.useState<UserDto[]>([]);
@@ -114,7 +111,6 @@ export const FollowUpScreen: React.FC<FollowUpScreenProps> = ({
   const [loadError, setLoadError] = React.useState<string | null>(null);
   const [actionError, setActionError] = React.useState<string | null>(null);
   const [notice, setNotice] = React.useState<string | null>(null);
-  const [activeTab, setActiveTab] = React.useState<"tasks" | "chat">("tasks");
   const [selectedFollowUpId, setSelectedFollowUpId] = React.useState<string | null>(
     null,
   );
@@ -131,22 +127,6 @@ export const FollowUpScreen: React.FC<FollowUpScreenProps> = ({
   const [editingTaskId, setEditingTaskId] = React.useState<string | null>(null);
   const [editingTaskTitle, setEditingTaskTitle] = React.useState("");
   const [isTaskSaving, setIsTaskSaving] = React.useState(false);
-  const [chatMessages, setChatMessages] = React.useState<
-    (ChatReminderMessage & { pendingRun?: AgentRunDto | null })[]
-  >([
-    {
-      id: "welcome-agent",
-      sender: "JunAI Bot",
-      text: "Halo, saya Asisten Reminder & Tugas JunAI. Tanyakan status follow-up aktif atau ketik instruksi seperti: Ingatkan review katalog produk besok jam 10 pagi.",
-      timestamp: new Date().toLocaleTimeString("id-ID", {
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-    },
-  ]);
-  const [chatSessionId, setChatSessionId] = React.useState<string | null>(null);
-  const [isChatSending, setIsChatSending] = React.useState(false);
-  const [inputMessage, setInputMessage] = React.useState("");
 
   const selectedFollowUp =
     followUps.find((item) => item.id === selectedFollowUpId) ??
@@ -180,7 +160,6 @@ export const FollowUpScreen: React.FC<FollowUpScreenProps> = ({
   }, []);
 
   React.useEffect(() => {
-    if (activeTab !== "tasks") return;
     let active = true;
     const timer = window.setTimeout(async () => {
       const currentPage = page;
@@ -219,7 +198,7 @@ export const FollowUpScreen: React.FC<FollowUpScreenProps> = ({
       active = false;
       window.clearTimeout(timer);
     };
-  }, [activeTab, page, reloadKey, searchQuery]);
+  }, [page, reloadKey, searchQuery]);
 
   const refreshFollowUps = () => {
     setPage(1);
@@ -386,126 +365,35 @@ export const FollowUpScreen: React.FC<FollowUpScreenProps> = ({
     }
   };
 
-  const handleSendMessage = async () => {
-    if (!inputMessage.trim() || isChatSending) return;
-    const promptText = inputMessage.trim();
-    const userMessage: ChatReminderMessage & { pendingRun?: AgentRunDto | null } = {
-      id: `msg-${Date.now()}`,
-      sender: "User",
-      text: promptText,
-      timestamp: new Date().toLocaleTimeString("id-ID", {
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-    };
-    setChatMessages((current) => [...current, userMessage]);
-    setInputMessage("");
-    setIsChatSending(true);
-
-    try {
-      const res = await chatsApi.askAgent({
-        prompt: promptText,
-        sessionId: chatSessionId,
-      });
-      if (res.success && res.data) {
-        if (res.data.sessionId) setChatSessionId(res.data.sessionId);
-        const botMessage: ChatReminderMessage & { pendingRun?: AgentRunDto | null } = {
-          id: `msg-bot-${Date.now()}`,
-          sender: "JunAI Bot",
-          text: res.data.reply,
-          timestamp: new Date().toLocaleTimeString("id-ID", {
-            hour: "2-digit",
-            minute: "2-digit",
-          }),
-          pendingRun: res.data.pendingProposal,
-        };
-        setChatMessages((current) => [...current, botMessage]);
-      }
-    } catch (error) {
-      const errMessage: ChatReminderMessage = {
-        id: `msg-err-${Date.now()}`,
-        sender: "JunAI Bot",
-        text: getErrorMessage(error),
-        timestamp: new Date().toLocaleTimeString("id-ID", {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-      };
-      setChatMessages((current) => [...current, errMessage]);
-    } finally {
-      setIsChatSending(false);
-    }
-  };
-
-  const handleConfirmChatProposal = async (
-    messageId: string,
-    run: AgentRunDto,
-    approve: boolean,
-  ) => {
-    try {
-      const decisions = run.proposals.map((p) => ({
-        proposalId: p.id,
-        decision: (approve ? "APPROVED" : "REJECTED") as "APPROVED" | "REJECTED",
-        payload: approve ? p.payload : undefined,
-      }));
-      const res = await agentApi.executeRun(run.id, decisions);
-      if (res.success) {
-        setChatMessages((current) =>
-          current.map((m) =>
-            m.id === messageId ? { ...m, pendingRun: null } : m,
-          ),
-        );
-        setNotice(
-          approve
-            ? "Usulan dari chat berhasil disetujui dan disimpan ke workspace."
-            : "Usulan dari chat dibatalkan.",
-        );
-        if (approve) refreshFollowUps();
-      }
-    } catch (error) {
-      setActionError(getErrorMessage(error));
-    }
-  };
-
   return (
     <div className="mx-auto w-full min-w-0 max-w-7xl space-y-5 pb-16">
       <div className="flex flex-col gap-3 border-b border-zinc-800 pb-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex min-w-0 gap-1 overflow-x-auto">
-          <button
-            type="button"
-            onClick={() => setActiveTab("tasks")}
-            className={`flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-              activeTab === "tasks"
-                ? "border border-zinc-800 bg-zinc-900 text-zinc-100"
-                : "text-zinc-500 hover:bg-zinc-900/50 hover:text-zinc-300"
-            }`}
-          >
+        <div className="flex min-w-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-100">
             <CheckSquare className="h-3.5 w-3.5" />
             Follow-up &amp; Task
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("chat")}
-            className={`flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-              activeTab === "chat"
-                ? "border border-zinc-800 bg-zinc-900 text-zinc-100"
-                : "text-zinc-500 hover:bg-zinc-900/50 hover:text-zinc-300"
-            }`}
-          >
-            <Bot className="h-3.5 w-3.5" />
-            Chat Reminder
-          </button>
+          </div>
+          {onOpenAgentHub && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={onOpenAgentHub}
+              className="h-8 gap-1.5 border-zinc-800 text-xs text-zinc-300 hover:text-zinc-100"
+            >
+              <Bot className="h-3.5 w-3.5" />
+              Tanya Agen AI
+            </Button>
+          )}
         </div>
-        {activeTab === "tasks" && (
-          <Button
-            type="button"
-            onClick={openCreateFollowUp}
-            className="h-9 w-full shrink-0 bg-zinc-50 text-xs font-medium text-zinc-950 hover:bg-zinc-200 sm:w-auto"
-          >
-            <Plus className="h-4 w-4" />
-            Tambah Follow-up
-          </Button>
-        )}
+        <Button
+          type="button"
+          onClick={openCreateFollowUp}
+          className="h-9 w-full shrink-0 bg-zinc-50 text-xs font-medium text-zinc-950 hover:bg-zinc-200 sm:w-auto"
+        >
+          <Plus className="h-4 w-4" />
+          Tambah Follow-up
+        </Button>
       </div>
 
       <Input
@@ -515,12 +403,8 @@ export const FollowUpScreen: React.FC<FollowUpScreenProps> = ({
           setPage(1);
           onSearchQueryChange(event.target.value);
         }}
-        placeholder={
-          activeTab === "tasks"
-            ? "Cari follow-up berdasarkan judul, PIC, atau meeting..."
-            : "Cari pesan reminder..."
-        }
-        aria-label={activeTab === "tasks" ? "Cari follow-up" : "Cari pesan reminder"}
+        placeholder="Cari follow-up berdasarkan judul, PIC, atau meeting..."
+        aria-label="Cari follow-up"
       />
 
       {(actionError || loadError || notice) && (
@@ -536,8 +420,7 @@ export const FollowUpScreen: React.FC<FollowUpScreenProps> = ({
         </div>
       )}
 
-      {activeTab === "tasks" ? (
-        <div className="space-y-4">
+      <div className="space-y-4">
           {isLoading && followUps.length === 0 ? (
             <p role="status" className="py-12 text-center text-xs text-zinc-500">
               Memuat follow-up...
@@ -680,134 +563,6 @@ export const FollowUpScreen: React.FC<FollowUpScreenProps> = ({
             </div>
           )}
         </div>
-      ) : (
-        <Card className="mx-auto w-full max-w-2xl shadow-md">
-          <CardHeader className="border-b border-zinc-800 pb-3">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-7 w-7 items-center justify-center rounded-md border border-zinc-700 bg-zinc-800 text-zinc-200">
-                  <Bot className="h-4 w-4" />
-                </div>
-                <div>
-                  <CardTitle className="text-xs">JunAI Reminder Assistant</CardTitle>
-                  <CardDescription>
-                    Catat instruksi, lalu simpan follow-up dari daftar task.
-                  </CardDescription>
-                </div>
-              </div>
-              <span className="flex items-center gap-1 text-[10px] font-mono text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                Siap
-              </span>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-3 pt-3">
-            <div className="h-80 space-y-2.5 overflow-y-auto rounded-lg border border-zinc-800 bg-zinc-900/50 p-3">
-              {chatMessages
-                .filter((message) =>
-                  `${message.sender} ${message.text} ${message.timestamp}`
-                    .toLowerCase()
-                    .includes(searchQuery.trim().toLowerCase()),
-                )
-                .map((message) => {
-                  const isBot = message.sender === "JunAI Bot";
-                  return (
-                    <div
-                      key={message.id}
-                      className={`flex items-start gap-2 ${isBot ? "" : "flex-row-reverse"}`}
-                    >
-                      <div
-                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
-                          isBot
-                            ? "border border-zinc-700 bg-zinc-800 text-zinc-200"
-                            : "bg-zinc-200 text-zinc-950"
-                        }`}
-                      >
-                        {isBot ? "J" : "U"}
-                      </div>
-                      <div
-                        className={`max-w-[85%] space-y-1 rounded-lg border p-2.5 text-xs sm:max-w-md ${
-                          isBot
-                            ? "border-zinc-800 bg-zinc-900 text-zinc-200"
-                            : "border-zinc-700 bg-zinc-800 text-zinc-100"
-                        }`}
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-zinc-500">
-                          <span className="font-semibold text-zinc-400">
-                            {message.sender}
-                          </span>
-                          <span>{message.timestamp}</span>
-                        </div>
-                        <p className="whitespace-pre-wrap break-words text-[11px] leading-relaxed text-zinc-300">
-                          {message.text}
-                        </p>
-                        {message.pendingRun && (
-                          <div className="mt-2 rounded border border-zinc-700 bg-zinc-950 p-2 space-y-2">
-                            <div className="text-[10px] font-mono text-amber-300">
-                              Konfirmasi HITL: {message.pendingRun.proposals[0]?.payload?.title}
-                            </div>
-                            <div className="flex gap-1.5">
-                              <Button
-                                type="button"
-                                size="sm"
-                                onClick={() =>
-                                  void handleConfirmChatProposal(
-                                    message.id,
-                                    message.pendingRun!,
-                                    true,
-                                  )
-                                }
-                                className="h-6 bg-zinc-50 px-2 text-[10px] text-zinc-950 hover:bg-zinc-200"
-                              >
-                                Setujui &amp; Jalankan
-                              </Button>
-                              <Button
-                                type="button"
-                                size="sm"
-                                variant="outline"
-                                onClick={() =>
-                                  void handleConfirmChatProposal(
-                                    message.id,
-                                    message.pendingRun!,
-                                    false,
-                                  )
-                                }
-                                className="h-6 border-zinc-700 px-2 text-[10px] text-zinc-300"
-                              >
-                                Tolak
-                              </Button>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-            </div>
-            <form
-              className="flex items-center gap-2"
-              onSubmit={(event) => {
-                event.preventDefault();
-                handleSendMessage();
-              }}
-            >
-              <Input
-                placeholder="Tulis instruksi reminder..."
-                value={inputMessage}
-                onChange={(event) => setInputMessage(event.target.value)}
-              />
-              <Button
-                type="submit"
-                aria-label="Kirim instruksi"
-                disabled={!inputMessage.trim() || isChatSending}
-                className="h-8 shrink-0 bg-zinc-50 px-3 text-zinc-950 hover:bg-zinc-200"
-              >
-                <Send className="h-3.5 w-3.5" />
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-      )}
 
       <Dialog
         open={isFollowUpDialogOpen}

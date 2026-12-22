@@ -62,7 +62,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     },
     {
       id: "agent" as NavTab,
-      label: "Agen & HITL",
+      label: "Agen AI",
       icon: Bot,
       badge: pendingAgentCount > 0 ? `${pendingAgentCount}` : null,
       badgeColor:

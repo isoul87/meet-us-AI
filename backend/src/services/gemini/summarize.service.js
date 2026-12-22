@@ -1,3 +1,4 @@
+const path = require("path");
 const { GoogleGenAI } = require("@google/genai");
 const fs = require("fs");
 const {
@@ -6,8 +7,7 @@ const {
 
 const GEMINI_MODEL_FALLBACKS = [
   "gemini-3.1-flash-lite",
-  "gemini-3.8-flash",
-  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
   "gemini-3.5-flash",
 ];
 
@@ -262,6 +262,96 @@ const summarizeMeetingTranscript = async ({ transcriptionText, titleHint }) => {
   };
 };
 
+const getAudioMimeType = (audioPath) => {
+  const ext = path.extname(String(audioPath || "")).toLowerCase();
+  const mimeByExt = {
+    ".wav": "audio/wav",
+    ".mp3": "audio/mp3",
+    ".webm": "audio/webm",
+    ".ogg": "audio/ogg",
+    ".m4a": "audio/mp4",
+    ".mp4": "audio/mp4",
+    ".aac": "audio/aac",
+    ".flac": "audio/flac",
+  };
+  return mimeByExt[ext] || "audio/webm";
+};
+
+const summarizeAudioDirectlyWithGemini = async ({ audioPath, titleHint }) => {
+  const ai = getAiClient();
+  const models = getModelCandidates();
+  const meetingDate = formatMeetingDate();
+  const audioBuffer = await fs.promises.readFile(audioPath);
+  const base64Audio = audioBuffer.toString("base64");
+  const mimeType = getAudioMimeType(audioPath);
+
+  const audioGuideline = `Anda adalah notulen rapat profesional. Dengarkan audio rapat berikut lalu kembalikan JSON murni sesuai skema dengan field: title, date, summary, keyPoints, actionItems.
+Tanggal hari ini: ${meetingDate}.
+${titleHint ? `Petunjuk judul: "${titleHint}".` : ""}
+Aturan wajib:
+- Gunakan Bahasa Indonesia yang jelas dan jangan mengarang informasi yang tidak terdengar.
+- "title" maksimal 10 kata yang mencerminkan isi pembahasan.
+- "summary" berisi 2-3 paragraf inti pembahasan.
+- "keyPoints" berisi 3-7 topik pembahasan.
+- "actionItems" berisi tugas nyata dari rekaman atau array kosong jika tidak ada.
+- Kembalikan HANYA JSON sesuai skema tanpa markdown.`;
+
+  const failures = [];
+  let lastStatus = null;
+
+  for (const model of models) {
+    try {
+      const response = await ai.models.generateContent({
+        model,
+        contents: [
+          {
+            role: "user",
+            parts: [
+              { text: audioGuideline },
+              {
+                inlineData: {
+                  mimeType,
+                  data: base64Audio,
+                },
+              },
+            ],
+          },
+        ],
+        config: {
+          responseMimeType: "application/json",
+          responseSchema: summaryJsonSchema,
+        },
+      });
+
+      const parsed = parseSummaryJson(String(response.text || "").trim());
+      const data = normalizeSummary(parsed, { meetingDate, titleHint });
+
+      return {
+        data,
+        rawText: JSON.stringify(data, null, 2),
+        model,
+        transcriptionText: data.summary,
+      };
+    } catch (error) {
+      lastStatus = Number(error.status) || lastStatus;
+      failures.push(`${model}: ${error.message}`);
+      console.warn(`[Gemini Audio Fallback] ${model} failed:`, error.message);
+    }
+  }
+
+  const error = new Error(
+    `Transkripsi Whisper dan fallback audio Gemini gagal. ${failures.join(" | ")}`,
+  );
+  error.code =
+    lastStatus === 429 ? "GEMINI_QUOTA_EXHAUSTED" : "GEMINI_AUDIO_SUMMARY_FAILED";
+  error.statusCode = lastStatus === 429 ? 429 : 502;
+  error.userMessage =
+    lastStatus === 429
+      ? "Kuota Gemini API habis untuk semua model. Coba lagi nanti atau ganti API key."
+      : "Audio meeting tidak dapat ditranskripsi maupun dirangkum oleh AI. Periksa rekaman suara dan coba lagi.";
+  throw error;
+};
+
 const summarizeMeetingAudio = async ({ audioPath, titleHint }) => {
   if (!audioPath || !fs.existsSync(audioPath)) {
     const error = new Error(
@@ -283,8 +373,17 @@ const summarizeMeetingAudio = async ({ audioPath, titleHint }) => {
     throw error;
   }
 
-  const transcriptionText = await transcribeAudioToText(audioPath);
-  return summarizeMeetingTranscript({ transcriptionText, titleHint });
+  try {
+    const transcriptionText = await transcribeAudioToText(audioPath);
+    if (transcriptionText && transcriptionText.trim()) {
+      return summarizeMeetingTranscript({ transcriptionText, titleHint });
+    }
+    console.warn("[Whisper] Hasil transkripsi kosong, beralih ke audio Gemini.");
+  } catch (whisperError) {
+    console.warn("[Whisper] Gagal mentranskripsi audio, beralih ke audio Gemini:", whisperError.message);
+  }
+
+  return summarizeAudioDirectlyWithGemini({ audioPath, titleHint });
 };
 
 module.exports = { summarizeMeetingAudio, summarizeMeetingTranscript };

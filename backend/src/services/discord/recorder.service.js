@@ -1,3 +1,5 @@
+/** @format */
+
 const prism = require("prism-media");
 const fs = require("fs");
 const { EndBehaviorType } = require("@discordjs/voice");
@@ -17,15 +19,30 @@ const activePcmStreams = new Set();
 const waitForActivePcmStreams = () => {
   return Promise.all(
     [...activePcmStreams].map((stream) => {
-      return new Promise((resolve, reject) => {
-        if (stream.destroyed) {
+      return new Promise((resolve) => {
+        if (stream.destroyed || stream.writableEnded) {
+          activePcmStreams.delete(stream);
           resolve();
           return;
         }
 
-        stream.once("finish", resolve);
+        const timer = setTimeout(() => {
+          try {
+            stream.end();
+          } catch {}
+          activePcmStreams.delete(stream);
+          resolve();
+        }, 3000);
 
-        stream.once("error", reject);
+        const done = () => {
+          clearTimeout(timer);
+          activePcmStreams.delete(stream);
+          resolve();
+        };
+
+        stream.once("finish", done);
+        stream.once("close", done);
+        stream.once("error", done);
       });
     }),
   );
@@ -33,82 +50,94 @@ const waitForActivePcmStreams = () => {
 
 const startRecording = () => {
   if (currentSession) {
-    console.log("Recording is already active:", currentSession.sessionId);
-
     return currentSession;
   }
 
   currentSession = createMeetingSession();
-
   console.log("Recording started for session:", currentSession.sessionId);
-
   return currentSession;
 };
 
 const stopRecording = async () => {
   const session = currentSession;
-
   currentSession = null;
+
   await waitForActivePcmStreams();
 
   if (!session) {
-    throw new Error("No active recording!");
+    const err = new Error("Belum ada sesi rekaman aktif.");
+    err.statusCode = 422;
+    err.code = "NO_ACTIVE_RECORDING";
+    throw err;
   }
 
   const audio = await finalizeMeetingAudio(session);
-
   return {
     ...audio,
     sessionId: session.sessionId,
   };
 };
 
-const getCurrentSession = () => {
-  return currentSession;
-};
+const getCurrentSession = () => currentSession;
 
 const handleUserSpeaking = (receiver, userId) => {
-  const session = startRecording();
-
-  if (!session.segmentsPath) {
-    console.log("No session started");
+  if (!currentSession || !currentSession.segmentsPath) {
     return;
   }
 
+  const session = currentSession;
   console.log(`User ${userId} is speaking`);
 
-  const opusStream = receiver.subscribe(userId, {
-    end: {
-      behavior: EndBehaviorType.AfterSilence,
-      duration: 100,
-    },
-  });
+  let opusStream;
+  let pcmStream;
+  let pcmFileStream;
 
-  const pcmStream = new prism.opus.Decoder({
-    rate: 48000,
-    channels: 2,
-    frameSize: 960,
-  });
+  try {
+    opusStream = receiver.subscribe(userId, {
+      end: {
+        behavior: EndBehaviorType.AfterSilence,
+        duration: 1000,
+      },
+    });
 
-  const { pcmPath } = generateFilePaths(session.segmentsPath, userId);
+    pcmStream = new prism.opus.Decoder({
+      rate: 48000,
+      channels: 2,
+      frameSize: 960,
+    });
 
-  const pcmFileStream = fs.createWriteStream(pcmPath);
-  activePcmStreams.add(pcmFileStream);
+    const { pcmPath } = generateFilePaths(session.segmentsPath, userId);
+    pcmFileStream = fs.createWriteStream(pcmPath);
+    activePcmStreams.add(pcmFileStream);
 
-  opusStream.pipe(pcmStream).pipe(pcmFileStream);
+    const cleanupStream = () => {
+      activePcmStreams.delete(pcmFileStream);
+    };
 
-  pcmFileStream.on("finish", () => {
-    console.log(`Finished recording PCM for user ${userId}`);
+    opusStream.on("error", (err) => {
+      console.warn("[Discord Recorder] Opus stream warning:", err.message);
+      pcmFileStream.end();
+      cleanupStream();
+    });
 
-    console.log(`PCM path: ${pcmPath}`);
+    pcmStream.on("error", (err) => {
+      console.warn("[Discord Recorder] Opus decoder warning:", err.message);
+      pcmFileStream.end();
+      cleanupStream();
+    });
 
-    // Hapus dari daftar stream aktif
-    activePcmStreams.delete(pcmFileStream);
-  });
+    pcmFileStream.on("finish", cleanupStream);
+    pcmFileStream.on("close", cleanupStream);
+    pcmFileStream.on("error", (err) => {
+      console.error("[Discord Recorder] PCM write error:", err.message);
+      cleanupStream();
+    });
 
-  pcmFileStream.on("error", (error) => {
-    console.error("Error writing PCM:", error);
-  });
+    opusStream.pipe(pcmStream).pipe(pcmFileStream);
+  } catch (err) {
+    console.error("[Discord Recorder] Failed to capture user audio:", err.message);
+    if (pcmFileStream) activePcmStreams.delete(pcmFileStream);
+  }
 };
 
 module.exports = {

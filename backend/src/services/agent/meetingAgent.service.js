@@ -39,9 +39,9 @@ Raka Pratama: Saya siapkan 10 skenario UAT transaksi bersama tim QA dan catat ri
 ];
 
 const AGENT_MODELS = [
-  "gemini-2.5-flash",
-  "gemini-2.0-flash",
   "gemini-3.1-flash-lite",
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
 ];
 
 let aiClient = null;

@@ -743,14 +743,10 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
       let browserAudio: Blob | null = null;
 
       if (selectedPlatform === "Discord") {
-        try {
-          const stopRes = await discordApi.stopRecording();
-          if (stopRes?.sessionId) {
-            activeSession = stopRes.sessionId;
-            setSessionId(stopRes.sessionId);
-          }
-        } catch (err) {
-          console.warn("Stop recording backend notice:", err);
+        const stopRes = await discordApi.stopRecording();
+        if (stopRes?.sessionId) {
+          activeSession = stopRes.sessionId;
+          setSessionId(stopRes.sessionId);
         }
       } else {
         browserAudio = await stopBrowserCapture();
@@ -989,6 +985,16 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
                         >
                           {isCheckingBot ? "Memeriksa..." : "Periksa ulang daftar server"}
                         </button>
+                        {botStatus?.inviteUrl && (
+                          <a
+                            href={botStatus.inviteUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-1 ml-3 inline-block text-[10px] text-indigo-300 hover:text-indigo-200 underline"
+                          >
+                            Undang Bot ke Server
+                          </a>
+                        )}
                       </>
                     ) : (
                       <div className="space-y-1">
@@ -1001,14 +1007,26 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
                           }
                           className="text-xs text-zinc-500 bg-zinc-950"
                         />
-                        <button
-                          type="button"
-                          onClick={() => void checkBotStatus()}
-                          disabled={isCheckingBot}
-                          className="text-[10px] text-zinc-400 hover:text-zinc-200 disabled:opacity-50"
-                        >
-                          Cek ulang setelah bot diundang
-                        </button>
+                        <div className="flex flex-wrap items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() => void checkBotStatus()}
+                            disabled={isCheckingBot}
+                            className="text-[10px] text-zinc-400 hover:text-zinc-200 disabled:opacity-50"
+                          >
+                            Cek ulang setelah bot diundang
+                          </button>
+                          {botStatus?.inviteUrl && (
+                            <a
+                              href={botStatus.inviteUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[10px] text-indigo-300 hover:text-indigo-200 underline"
+                            >
+                              Undang Bot ke Server
+                            </a>
+                          )}
+                        </div>
                       </div>
                     )}
                   </div>

@@ -1,6 +1,57 @@
 /** @format */
 
 const fs = require("fs");
+const path = require("path");
+
+const WHISPER_MODEL_FILES = {
+  tiny: "ggml-tiny.bin",
+  "tiny.en": "ggml-tiny.en.bin",
+  base: "ggml-base.bin",
+  "base.en": "ggml-base.en.bin",
+  small: "ggml-small.bin",
+  "small.en": "ggml-small.en.bin",
+  medium: "ggml-medium.bin",
+  "medium.en": "ggml-medium.en.bin",
+  "large-v1": "ggml-large-v1.bin",
+  large: "ggml-large.bin",
+};
+
+const isLocalWhisperReady = (model) => {
+  try {
+    const pkgDir = path.dirname(require.resolve("audio2textjs/package.json"));
+    const binDir = path.join(
+      pkgDir,
+      "src",
+      "bin",
+      process.platform === "win32" ? "win32" : "linux",
+    );
+    const whisperBin = path.join(
+      binDir,
+      process.platform === "win32" ? "whisper.exe" : "whisper",
+    );
+    const ffmpegBin = path.join(
+      binDir,
+      process.platform === "win32" ? "ffmpeg.exe" : "ffmpeg",
+    );
+    const ffprobeBin = path.join(
+      binDir,
+      process.platform === "win32" ? "ffprobe.exe" : "ffprobe",
+    );
+    const modelFile = path.join(
+      pkgDir,
+      "src",
+      "models",
+      WHISPER_MODEL_FILES[model] || `ggml-${model}.bin`,
+    );
+
+    const requiredFiles = [whisperBin, ffmpegBin, ffprobeBin, modelFile];
+    return requiredFiles.every(
+      (file) => fs.existsSync(file) && fs.statSync(file).size > 1024,
+    );
+  } catch {
+    return false;
+  }
+};
 
 /**
  * Transcribe an audio file into a single plain-text string using Audio2TextJS (Whisper).
@@ -24,6 +75,12 @@ const transcribeAudioToText = async (inputFilePath, options = {}) => {
     threads = 8,
     processors = 2,
   } = options;
+
+  if (!isLocalWhisperReady(model)) {
+    throw new Error(
+      `Biner atau model Whisper lokal '${model}' belum tersedia untuk transkripsi cepat`,
+    );
+  }
 
   const { default: Audio2TextJS } = await import("audio2textjs");
 

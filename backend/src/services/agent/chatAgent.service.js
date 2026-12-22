@@ -116,30 +116,46 @@ const processChatPrompt = async ({ userId, prompt, sessionId = null }) => {
         `Antrean HITL menunggu persetujuan: ${pendingAgentRuns}`,
       ].join("\n");
 
-      const model = (process.env.GEMINI_MODEL || "gemini-2.5-flash").trim();
-      const response = await ai.models.generateContent({
-        model,
-        contents: `Anda asisten tugas & pengingat JunAI. Jawab singkat, ramah, langsung ke inti dalam Bahasa Indonesia memakai data workspace nyata berikut:\n${contextText}\n\nPertanyaan pengguna: "${cleanPrompt}"`,
-        config: {
-          tools: wantsAction
-            ? [{ functionDeclarations: chatToolDeclarations }]
-            : undefined,
-          temperature: 0.3,
-        },
-      });
+      const modelCandidates = [
+        ...new Set(
+          [
+            (process.env.GEMINI_MODEL || "").trim(),
+            "gemini-3.1-flash-lite",
+            "gemini-3.5-flash-lite",
+          ].filter(Boolean),
+        ),
+      ];
 
-      modelUsed = model;
-      const calls = response.functionCalls || [];
-      if (calls.length > 0 && calls[0].name === "propose_chat_action") {
-        const args = calls[0].args || {};
-        pendingProposal = await createProposalFromChat({
-          args,
-          userId,
-          meetingTitle: "Instruksi Chat Reminder",
-        });
-        replyText = `Saya menyiapkan usulan ${args.action_type === "CREATE_FOLLOW_UP" ? "Follow-up" : "Reminder"}: "${args.title}". Silakan konfirmasi untuk mengeksekusinya ke jadwal.`;
-      } else {
-        replyText = String(response.text || "").trim();
+      for (const model of modelCandidates) {
+        try {
+          const response = await ai.models.generateContent({
+            model,
+            contents: `Anda asisten tugas & pengingat JunAI. Jawab singkat, ramah, langsung ke inti dalam Bahasa Indonesia memakai data workspace nyata berikut:\n${contextText}\n\nPertanyaan pengguna: "${cleanPrompt}"`,
+            config: {
+              tools: wantsAction
+                ? [{ functionDeclarations: chatToolDeclarations }]
+                : undefined,
+              temperature: 0.3,
+            },
+          });
+
+          modelUsed = model;
+          const calls = response.functionCalls || [];
+          if (calls.length > 0 && calls[0].name === "propose_chat_action") {
+            const args = calls[0].args || {};
+            pendingProposal = await createProposalFromChat({
+              args,
+              userId,
+              meetingTitle: "Instruksi Chat Reminder",
+            });
+            replyText = `Saya menyiapkan usulan ${args.action_type === "CREATE_FOLLOW_UP" ? "Follow-up" : "Reminder"}: "${args.title}". Silakan konfirmasi untuk mengeksekusinya ke jadwal.`;
+          } else {
+            replyText = String(response.text || "").trim();
+          }
+          if (replyText) break;
+        } catch (modelErr) {
+          console.warn(`[ChatAgent] ${model} fallback:`, modelErr.message);
+        }
       }
     } catch (err) {
       console.warn("[ChatAgent] Gemini fallback:", err.message);

@@ -274,8 +274,8 @@ export function App() {
         };
       case "agent":
         return {
-          title: "Agen AI & Persetujuan HITL",
-          breadcrumb: "Workspace / Agent Hub",
+          title: "Agen AI & Kontrol HITL",
+          breadcrumb: "Workspace / Agen AI",
         };
       case "meetings":
         return {
@@ -299,7 +299,7 @@ export function App() {
         };
       case "followup":
         return {
-          title: "Tindak Lanjut & Reminder Bot",
+          title: "Follow-up & Task",
           breadcrumb: "Workspace / Follow-up",
         };
       case "notifications":
@@ -421,7 +421,9 @@ export function App() {
           className={`min-w-0 flex-1 ${
             activeTab === "dashboard"
               ? "p-3 sm:p-5 lg:p-8"
-              : "p-3 sm:p-6 lg:p-8"
+              : activeTab === "agent"
+                ? "p-3 sm:p-4 lg:p-5"
+                : "p-3 sm:p-6 lg:p-8"
           }`}
         >
           {activeTab === "dashboard" && (
@@ -509,6 +511,9 @@ export function App() {
               onSearchQueryChange={updateSearchQuery}
               onPendingTasksCountChange={() => {
                 void refreshPendingTasksCount();
+              }}
+              onOpenAgentHub={() => {
+                setActiveTab("agent");
               }}
             />
           )}
