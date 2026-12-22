@@ -22,6 +22,9 @@ model Role {
 model User {
   id                          String                      @id @default(uuid())
   username                    String                      @unique @db.VarChar(255)
+  full_name                   String?                     @db.VarChar(128)
+  nickname                    String?                     @db.VarChar(64)
+  discord_id                  String?                     @db.VarChar(64)
   address                     String?                     @db.VarChar(255)
   email                       String                      @unique @db.VarChar(64)
   password_hash               String                      @db.VarChar(255)
@@ -42,6 +45,10 @@ model User {
   reminders                   Reminder[]
   assigned_follow_ups         FollowUp[]                  @relation("FollowUpAssignee")
   created_follow_ups          FollowUp[]                  @relation("FollowUpCreator")
+  triggered_agent_runs        AgentRun[]                  @relation("AgentRunTrigger")
+  reviewed_agent_proposals    AgentActionProposal[]       @relation("AgentProposalReviewer")
+  reviewed_decisions          MeetingDecision[]           @relation("DecisionReviewer")
+  resolved_issues             UnresolvedIssue[]           @relation("IssueResolver")
   role                        Role                        @relation(fields: [role_id], references: [id])
 
   @@map("users")
@@ -86,6 +93,7 @@ model MeetWise {
   updated_at         DateTime          @updatedAt
   deleted_at         DateTime?
   document_histories DocumentHistory[]
+  agent_runs         AgentRun[]
   author             User              @relation(fields: [author_id], references: [id])
 
   @@map("meetwise_documents")
@@ -145,12 +153,15 @@ model FollowUp {
   due_date      DateTime?
   assignee_id   String?
   created_by_id String
+  blocked_by_id String?
   is_deleted    Boolean               @default(false)
   deleted_at    DateTime?
   created_at    DateTime              @default(now())
   updated_at    DateTime              @updatedAt
   assignee      User?                 @relation("FollowUpAssignee", fields: [assignee_id], references: [id])
   created_by    User                  @relation("FollowUpCreator", fields: [created_by_id], references: [id])
+  blocked_by    FollowUp?             @relation("FollowUpDependency", fields: [blocked_by_id], references: [id], onDelete: SetNull)
+  blocking      FollowUp[]            @relation("FollowUpDependency")
   tasks         Task[]
 
   @@index([status, is_deleted])
@@ -245,4 +256,118 @@ enum StatusUserName {
   ACTIVE    @map("Active")
   INACTIVE  @map("Inactive")
   SUSPENDED @map("Suspended")
+}
+
+model AgentRun {
+  id              String                @id @default(uuid())
+  meetwise_id     String?
+  triggered_by_id String
+  meeting_title   String                @db.VarChar(255)
+  source_type     String                @default("MEETING") @db.VarChar(32)
+  model_used      String                @db.VarChar(64)
+  reasoning_trace Json
+  status          AgentRunStatus        @default(PENDING_APPROVAL)
+  created_at      DateTime              @default(now())
+  updated_at      DateTime              @updatedAt
+  executed_at     DateTime?
+  meetwise        MeetWise?             @relation(fields: [meetwise_id], references: [id], onDelete: SetNull)
+  triggered_by    User                  @relation("AgentRunTrigger", fields: [triggered_by_id], references: [id])
+  proposals       AgentActionProposal[]
+  decisions       MeetingDecision[]
+  issues          UnresolvedIssue[]
+
+  @@index([status, created_at])
+  @@map("agent_runs")
+}
+
+model MeetingDecision {
+  id               String           @id @default(uuid())
+  agent_run_id     String
+  title            String           @db.VarChar(255)
+  summary          String           @db.Text
+  transcript_quote String?          @db.Text
+  speaker_name     String?          @db.VarChar(128)
+  confidence_score Float            @default(0.85)
+  decision         ProposalDecision @default(PENDING)
+  review_comment   String?          @db.Text
+  reviewed_by_id   String?
+  reviewed_at      DateTime?
+  created_at       DateTime         @default(now())
+  updated_at       DateTime         @updatedAt
+  agent_run        AgentRun         @relation(fields: [agent_run_id], references: [id], onDelete: Cascade)
+  reviewed_by      User?            @relation("DecisionReviewer", fields: [reviewed_by_id], references: [id])
+
+  @@index([agent_run_id, decision])
+  @@map("meeting_decisions")
+}
+
+model UnresolvedIssue {
+  id               String    @id @default(uuid())
+  agent_run_id     String
+  topic            String    @db.VarChar(255)
+  question         String    @db.Text
+  transcript_quote String?   @db.Text
+  speaker_name     String?   @db.VarChar(128)
+  is_resolved      Boolean   @default(false)
+  resolution_note  String?   @db.Text
+  resolved_by_id   String?
+  resolved_at      DateTime?
+  created_at       DateTime  @default(now())
+  updated_at       DateTime  @updatedAt
+  agent_run        AgentRun  @relation(fields: [agent_run_id], references: [id], onDelete: Cascade)
+  resolved_by      User?     @relation("IssueResolver", fields: [resolved_by_id], references: [id])
+
+  @@index([agent_run_id, is_resolved])
+  @@map("unresolved_issues")
+}
+
+model AgentActionProposal {
+  id                 String           @id @default(uuid())
+  agent_run_id       String
+  action_type        AgentActionType
+  tool_name          String           @db.VarChar(64)
+  original_payload   Json?
+  payload            Json
+  transcript_quote   String?          @db.Text
+  clarification_note String?          @db.Text
+  confidence_score   Float            @default(0.8)
+  rationale          String           @db.Text
+  decision           ProposalDecision @default(PENDING)
+  review_comment     String?          @db.Text
+  is_executed        Boolean          @default(false)
+  executed_at        DateTime?
+  reviewed_by_id     String?
+  reviewed_at        DateTime?
+  execution_result   Json?
+  created_at         DateTime         @default(now())
+  updated_at         DateTime         @updatedAt
+  agent_run          AgentRun         @relation(fields: [agent_run_id], references: [id], onDelete: Cascade)
+  reviewed_by        User?            @relation("AgentProposalReviewer", fields: [reviewed_by_id], references: [id])
+
+  @@index([agent_run_id, decision])
+  @@map("agent_action_proposals")
+}
+
+enum AgentRunStatus {
+  ANALYZING
+  PENDING_APPROVAL
+  PARTIALLY_APPROVED
+  EXECUTED
+  REJECTED
+  FAILED
+}
+
+enum AgentActionType {
+  CREATE_FOLLOW_UP
+  CREATE_TASK
+  SCHEDULE_REMINDER
+  SEND_DISCORD_MESSAGE
+}
+
+enum ProposalDecision {
+  PENDING
+  APPROVED
+  EDITED
+  NEEDS_CLARIFICATION
+  REJECTED
 }
