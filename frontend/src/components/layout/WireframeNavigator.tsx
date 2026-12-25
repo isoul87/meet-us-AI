@@ -121,7 +121,7 @@ export const WireframeNavigator: React.FC<WireframeNavigatorProps> = ({
           {/* Footer stats */}
           <div className="pt-2 text-[10px] text-zinc-500 border-t border-zinc-850 flex items-center justify-between">
             <span>50 wireframes loaded</span>
-            <span className="font-mono">PRD V1.0.0</span>
+            <span className="font-mono"></span>
           </div>
         </div>
       )}

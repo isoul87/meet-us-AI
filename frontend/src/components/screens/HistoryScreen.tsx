@@ -62,7 +62,7 @@ const mapDocumentToMeeting = (doc: MeetWiseDocumentDto): MeetingItem => {
     }),
     durationMinutes: 30,
     participantsCount: 3,
-    organizer: doc.author?.username || "JunAI System",
+    organizer: doc.author?.username || "MeetUs System",
     status: "Completed",
     summaryDocId: doc.id,
     contributors: [
@@ -104,7 +104,7 @@ export const HistoryScreen: React.FC<HistoryScreenProps> = ({
     };
   }, []);
 
-  // S-28: Export Excel Modal & RBAC check
+  // Export Excel Modal & RBAC check
   const [showExportExcel, setShowExportExcel] = useState(false);
   const [exportNotice, setExportNotice] = useState<string | null>(null);
 
@@ -139,7 +139,7 @@ ${meetings
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `JunAI_Meeting_History_Report_${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = `MeetUs_Meeting_History_Report_${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
     URL.revokeObjectURL(url);
 
@@ -175,20 +175,20 @@ ${meetings
         </div>
       )}
 
-      {/* S-24: RIWAYAT MEETING LIST */}
+      {/* RIWAYAT MEETING LIST */}
       {!selectedMeeting ? (
         <Card>
           <CardHeader>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
-                <CardTitle>S-24: Riwayat Meeting</CardTitle>
+                <CardTitle>Riwayat Meeting</CardTitle>
                 <CardDescription>
                   Arsip seluruh sesi meeting yang telah direkam dan diproses
                   audio transkripsinya.
                 </CardDescription>
               </div>
 
-              {/* S-28: Ekspor Excel Button */}
+              {/* Ekspor Excel Button */}
               <Button
                 onClick={() => setShowExportExcel(true)}
                 variant="outline"
@@ -196,11 +196,11 @@ ${meetings
                 className="text-xs font-medium gap-1.5 border-zinc-800 text-zinc-300 hover:bg-zinc-900 shadow-xs"
               >
                 <FileSpreadsheet className="h-3.5 w-3.5 text-zinc-400" />
-                S-28 Ekspor ke Excel (.xlsx)
+                Ekspor ke Excel (.xlsx)
               </Button>
             </div>
 
-            {/* S-25: Filters Bar */}
+            {/* Filters Bar */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-zinc-850">
               <div className="sm:col-span-2">
                 <Input
@@ -278,7 +278,7 @@ ${meetings
                         variant="secondary"
                         className="text-[11px] h-7 px-2.5 font-medium"
                       >
-                        S-26 Detail
+                        Detail
                       </Button>
                     </TableCell>
                   </TableRow>
@@ -288,7 +288,7 @@ ${meetings
           </CardContent>
         </Card>
       ) : (
-        /* S-26 & S-27: DETAIL MEETING & KONTRIBUTOR VIEW */
+        /* & DETAIL MEETING & KONTRIBUTOR VIEW */
         <div className="space-y-5 animate-in fade-in duration-150">
           <Button
             onClick={() => setSelectedMeeting(null)}
@@ -300,7 +300,7 @@ ${meetings
           </Button>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            {/* S-26: Detail Meeting Main Card */}
+            {/* Detail Meeting Main Card */}
             <div className="lg:col-span-2 space-y-5">
               <Card>
                 <CardHeader className="border-b border-zinc-850 pb-4">
@@ -368,12 +368,12 @@ ${meetings
               </Card>
             </div>
 
-            {/* S-27: Kontributor Meeting Side Panel */}
+            {/* Kontributor Meeting Side Panel */}
             <div className="space-y-5">
               <Card>
                 <CardHeader>
                   <CardTitle className="text-xs uppercase tracking-wider text-zinc-400">
-                    S-27: Kontributor &amp; Talk-Time
+                    Kontributor &amp; Talk-Time
                   </CardTitle>
                   <CardDescription>
                     Porsi durasi berbicara per partisipan hasil isolasi audio
@@ -409,12 +409,12 @@ ${meetings
         </div>
       )}
 
-      {/* S-28: EKSPOR RIWAYAT EXCEL MODAL */}
+      {/* EKSPOR RIWAYAT EXCEL MODAL */}
       <Dialog open={showExportExcel} onOpenChange={setShowExportExcel}>
         <DialogContent onClose={() => setShowExportExcel(false)}>
           <DialogHeader>
             <DialogTitle>
-              S-28: Ekspor Riwayat Meeting ke Excel (.xlsx)
+              Ekspor Riwayat Meeting ke Excel (.xlsx)
             </DialogTitle>
             <DialogDescription>
               Generate rekapitulasi sesi meeting, durasi, platform, dan
@@ -442,7 +442,7 @@ ${meetings
                   Pembatasan Hak Akses (PRD RBAC)
                 </span>
                 <p className="mt-1 text-red-300 text-[11px]">
-                  Sesuai ketentuan PRD JunAI V1.0, fitur ekspor Excel hanya
+                  Fitur ekspor Excel hanya
                   diperbolehkan untuk <strong>Admin / Project Manager</strong>{" "}
                   dan <strong>Super Admin</strong>. Role Anda saat ini adalah{" "}
                   <strong>{currentRole}</strong>.
@@ -469,7 +469,7 @@ ${meetings
 
       {/* Wireframe Reference */}
       <div className="pt-2 text-[10px] text-zinc-500 flex items-center justify-between border-t border-zinc-850">
-        <span>JunAI • PRD V1.0.0 • Riwayat S-24 sampai S-28</span>
+        <span>MeetUs • Riwayat</span>
         <span className="font-mono">RBAC Excel Protected</span>
       </div>
     </div>

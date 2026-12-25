@@ -186,7 +186,7 @@ export const mockDocuments: DocumentItem[] = [
     ],
     actionItems: [
       {
-        task: 'Implementasikan frontend Shadcn UI dengan design token resmi JunAI',
+        task: 'Implementasikan frontend Shadcn UI dengan design token resmi MeetUs',
         assignee: 'Budi Santoso',
         deadline: '19 Okt 2026',
         priority: 'High',
@@ -218,7 +218,7 @@ export const mockDocuments: DocumentItem[] = [
       {
         speaker: 'Dimas Wicaksono (PM)',
         timestamp: '00:01:15',
-        text: 'Selamat siang rekan-rekan. Agenda utama kita adalah menyepakati spesifikasi arsitektur JunAI V1.0 dan alur perekaman audio Discord.',
+        text: 'Selamat siang rekan-rekan. Agenda utama kita adalah menyepakati spesifikasi arsitektur MeetUs V1.0 dan alur perekaman audio Discord.',
       },
       {
         speaker: 'Siti Nurhaliza (Lead Eng)',
@@ -277,9 +277,9 @@ export const mockDocuments: DocumentItem[] = [
     format: 'PDF',
     fileSize: '890 KB (PDF)',
     summary:
-      'Pertemuan pendahuluan bersama client stakeholder menyepakati integrasi bot JunAI pada Zoom channel enterprise mereka dengan kriteria enkripsi end-to-end.',
+      'Pertemuan pendahuluan bersama client stakeholder menyepakati integrasi bot MeetUs pada Zoom channel enterprise mereka dengan kriteria enkripsi end-to-end.',
     keyDecisions: [
-      'Penyimpanan transkrip meeting dienkripsi dengan standar AES-256.',
+      'Penyimpanan transkrip meeting dienkripsi dengan standar AE6.',
       'Fitur ekspor rangkuman otomatis dikirimkan via email dan chat reminder.',
     ],
     actionItems: [
@@ -295,7 +295,7 @@ export const mockDocuments: DocumentItem[] = [
       {
         speaker: 'Reza Rahardian',
         timestamp: '00:02:10',
-        text: 'Kami sangat terkesan dengan demo rangkuman otomatis JunAI. Berapa lama rata-rata waktu pemrosesan setelah meeting selesai?',
+        text: 'Kami sangat terkesan dengan demo rangkuman otomatis MeetUs. Berapa lama rata-rata waktu pemrosesan setelah meeting selesai?',
       },
       {
         speaker: 'Dimas Wicaksono',
@@ -353,7 +353,7 @@ export const mockNotifications: NotificationItem[] = [
   {
     id: 'notif-01',
     title: 'Meeting Started: Daily Standup',
-    message: 'Bot JunAI telah bergabung dan aktif merekam suara di Discord voice channel #engineering.',
+    message: 'Bot MeetUs telah bergabung dan aktif merekam suara di Discord voice channel #engineering.',
     type: 'Meeting Started',
     timestamp: '10 menit yang lalu',
     read: false,
@@ -434,7 +434,7 @@ export const mockFollowUps: FollowUpTask[] = [
 export const mockChatMessages: ChatReminderMessage[] = [
   {
     id: 'msg-1',
-    sender: 'JunAI Bot',
+    sender: 'MeetUs Bot',
     text: 'Halo Dimas! Pengingat otomatis untuk meeting "Milestone 2 Review" dijadwalkan pada 14:00 di Discord.',
     timestamp: '13:45',
     isActionable: true,
@@ -443,13 +443,13 @@ export const mockChatMessages: ChatReminderMessage[] = [
   {
     id: 'msg-2',
     sender: 'User',
-    text: 'Siap JunAI, apakah bot perekam sudah siap masuk ke room?',
+    text: 'Siap MeetUs, apakah bot perekam sudah siap masuk ke room?',
     timestamp: '13:46',
   },
   {
     id: 'msg-3',
-    sender: 'JunAI Bot',
-    text: 'Bot JunAI sudah siaga di standby queue. Begitu Anda atau moderator mengklik "Mulai Recorder", audio processing siap merekam hingga 16 peserta simultan.',
+    sender: 'MeetUs Bot',
+    text: 'Bot MeetUs sudah siaga di standby queue. Begitu Anda atau moderator mengklik "Mulai Recorder", audio processing siap merekam hingga 16 peserta simultan.',
     timestamp: '13:47',
   },
 ]

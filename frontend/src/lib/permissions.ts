@@ -8,7 +8,9 @@ export const getUserRoleFromName = (name?: string | null): UserRole => {
     return "Admin / Project Manager";
   }
   if (normalizedName === "project manager") return "Project Manager";
-  if (normalizedName === "admin") return "Admin";
+  if (normalizedName === "admin" || normalizedName === "administrator") {
+    return "Admin";
+  }
   if (normalizedName.includes("employee")) return "Employee";
   if (normalizedName.includes("super guest")) return "Super Guest";
   return "Guest";

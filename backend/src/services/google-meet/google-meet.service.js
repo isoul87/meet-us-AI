@@ -198,7 +198,7 @@ const storeAuthorizationCode = async (userId, code) => {
 
   if (!mergedTokens.refresh_token) {
     throw new Error(
-      "Google did not provide a refresh token. Revoke JunAI's Google access and connect again.",
+      "Google did not provide a refresh token. Revoke MeetUs's Google access and connect again.",
     );
   }
 
@@ -259,7 +259,7 @@ const createMeeting = async (userId, title) => {
   if (!authorizedClient) return null;
   if (!hasOAuthScope(authorizedClient.storedTokens, MEETINGS_SPACE_CREATED_SCOPE)) {
     throw new UnauthorizedError(
-      "Hubungkan ulang akun Google untuk mengizinkan JunAI membuat ruang Google Meet.",
+      "Hubungkan ulang akun Google untuk mengizinkan MeetUs membuat ruang Google Meet.",
     );
   }
 

@@ -14,7 +14,7 @@ const {
 
 const { authMiddleware } = require("../../middleware/auth.middleware");
 
-// Memulai OAuth Google — harus login ke JunAI
+// Memulai OAuth Google — harus login ke MeetUs
 router.get("/auth", authMiddleware, authenticateGoogle);
 router.post("/auth/url", authMiddleware, getAuthorizationUrl);
 
@@ -24,7 +24,7 @@ router.get("/auth/callback", googleCallback);
 router.get("/status", authMiddleware, getStatus);
 router.get("/sessions", authMiddleware, getSessions);
 
-// Membuat Google Meet — harus login ke JunAI
+// Membuat Google Meet — harus login ke MeetUs
 router.post("/create", authMiddleware, createMeeting);
 router.post("/sessions/:sessionId/summarize", authMiddleware, summarizeSession);
 

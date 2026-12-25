@@ -159,11 +159,11 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({
 
   return (
     <div className="max-w-5xl mx-auto space-y-5 pb-20">
-      {/* S-29: Header & Quick Actions */}
+      {/* Header & Quick Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 className="text-base font-semibold text-zinc-100">
-            S-29: Kalender Jadwal &amp; Smart Reminder
+            Kalender Jadwal &amp; Smart Reminder
           </h2>
           <p className="text-xs text-zinc-400">
             Jadwal kegiatan rapat dan konfigurasi pengingat bot otomatis di
@@ -187,7 +187,7 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({
             size="sm"
             className="text-xs gap-1.5"
           >
-            <History className="h-3.5 w-3.5 text-zinc-400" /> S-34 Riwayat
+            <History className="h-3.5 w-3.5 text-zinc-400" /> Riwayat
           </Button>
           <Button
             onClick={() => setShowReminderSettings(true)}
@@ -195,7 +195,7 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({
             size="sm"
             className="text-xs gap-1.5"
           >
-            <Sliders className="h-3.5 w-3.5 text-zinc-400" /> S-33 Pengaturan
+            <Sliders className="h-3.5 w-3.5 text-zinc-400" /> Pengaturan
           </Button>
           {canCreateSchedule && (
             <Button
@@ -203,7 +203,7 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({
               size="sm"
               className="bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-xs font-medium gap-1.5 shadow-xs"
             >
-              <Plus className="h-3.5 w-3.5" /> S-30 Buat Jadwal
+              <Plus className="h-3.5 w-3.5" /> Buat Jadwal
             </Button>
           )}
         </div>
@@ -368,7 +368,7 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({
           </Card>
         </div>
 
-        {/* Right 1 Col: S-31 Detail Jadwal Hari Ini */}
+        {/* Right 1 Col: Detail Jadwal Hari Ini */}
         <div className="space-y-4">
           <Card>
             <CardHeader className="pb-3 border-b border-zinc-850">
@@ -448,7 +448,7 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({
         </div>
       </div>
 
-      {/* S-30: BUAT JADWAL MODAL */}
+      {/* BUAT JADWAL MODAL */}
       <Dialog
         open={canCreateSchedule && showCreateModal}
         onOpenChange={(open) => {
@@ -458,7 +458,7 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({
       >
         <DialogContent onClose={() => setShowCreateModal(false)}>
           <DialogHeader>
-            <DialogTitle>S-30: Buat Jadwal Meeting Baru</DialogTitle>
+            <DialogTitle>Buat Jadwal Meeting Baru</DialogTitle>
             <DialogDescription>
               Atur judul rapat, platform, waktu, dan jenis reminder otomatis
               bot.
@@ -609,14 +609,14 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({
         </DialogContent>
       </Dialog>
 
-      {/* S-33: PENGATURAN REMINDER MODAL */}
+      {/* PENGATURAN REMINDER MODAL */}
       <Dialog
         open={showReminderSettings}
         onOpenChange={setShowReminderSettings}
       >
         <DialogContent onClose={() => setShowReminderSettings(false)}>
           <DialogHeader>
-            <DialogTitle>S-33: Pengaturan Reminder Bot</DialogTitle>
+            <DialogTitle>Pengaturan Reminder Bot</DialogTitle>
             <DialogDescription>
               Konfigurasi saluran pengiriman reminder untuk kegiatan kickoff dan
               deadline.
@@ -665,11 +665,11 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({
         </DialogContent>
       </Dialog>
 
-      {/* S-34: RIWAYAT REMINDER MODAL */}
+      {/* RIWAYAT REMINDER MODAL */}
       <Dialog open={showReminderHistory} onOpenChange={setShowReminderHistory}>
         <DialogContent onClose={() => setShowReminderHistory(false)}>
           <DialogHeader>
-            <DialogTitle>S-34: Riwayat Pengiriman Reminder</DialogTitle>
+            <DialogTitle>Riwayat Pengiriman Reminder</DialogTitle>
             <DialogDescription>
               Catatan pesan pengingat yang berhasil didistribusikan ke peserta.
             </DialogDescription>
@@ -714,7 +714,7 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({
 
       {/* Wireframe Reference */}
       <div className="pt-2 text-[10px] text-zinc-500 flex items-center justify-between border-t border-zinc-850">
-        <span>JunAI • PRD V1.0.0 • Kalender S-29 sampai S-34</span>
+        <span>MeetUs • Kalender</span>
         <span className="font-mono">Smart Reminder Sync</span>
       </div>
     </div>

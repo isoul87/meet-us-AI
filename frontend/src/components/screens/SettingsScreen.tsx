@@ -54,7 +54,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         <div className="p-3 rounded-md bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-200 flex items-center justify-between shadow-xs animate-in fade-in">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-            <span>Pengaturan JunAI Workspace berhasil diperbarui.</span>
+            <span>Pengaturan MeetUs Workspace berhasil diperbarui.</span>
           </div>
           <button onClick={() => setSavedSuccess(false)} className="text-zinc-500 hover:text-zinc-300">
             Tutup
@@ -62,12 +62,12 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         </div>
       )}
 
-      {/* S-10: PENGATURAN UMUM & AUDIO */}
+      {/* PENGATURAN UMUM & AUDIO */}
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
             <Sliders className="h-4 w-4 text-zinc-400" />
-            <CardTitle>S-10: Pengaturan Sistem &amp; AI</CardTitle>
+            <CardTitle>Pengaturan Sistem &amp; AI</CardTitle>
           </div>
           <CardDescription>
             Konfigurasi platform rapat default, webhook bot, dan parameter model Gemini.

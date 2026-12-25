@@ -20,12 +20,12 @@ export function useSchedulePresenter(
   );
   const [selectedDate, setSelectedDate] = useState<number>(() => now.getDate());
 
-  // Modals (S-30, S-33, S-34)
+  // Modals (, , )
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showReminderSettings, setShowReminderSettings] = useState(false);
   const [showReminderHistory, setShowReminderHistory] = useState(false);
 
-  // Form State for S-30
+  // Form state
   const [newTitle, setNewTitle] = useState("");
   const [newPlatform, setNewPlatform] = useState<MeetingPlatform>("Discord");
   const [newActivityType] = useState<ScheduleItem["type"]>("KICK_OFF");

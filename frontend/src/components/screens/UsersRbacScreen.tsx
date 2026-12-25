@@ -64,7 +64,7 @@ export const UsersRbacScreen: React.FC<UsersRbacScreenProps> = ({
   const [apiErrorMessage, setApiErrorMessage] = useState<string | null>(null);
   const [backendRoles, setBackendRoles] = useState<RoleDto[]>([]);
 
-  // Modals (S-37, S-39, S-41)
+  // Modals (, , )
   const [showAddUserModal, setShowAddUserModal] = useState(false);
   const [showChangeRoleModal, setShowChangeRoleModal] = useState(false);
   const [targetUserForRole, setTargetUserForRole] = useState<User | null>(null);
@@ -351,13 +351,13 @@ export const UsersRbacScreen: React.FC<UsersRbacScreenProps> = ({
         </div>
       </div>
 
-      {/* S-35: DAFTAR PENGGUNA */}
+      {/* DAFTAR PENGGUNA */}
       <Card>
         <CardHeader>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <CardTitle>S-35: Manajemen Pengguna &amp; RBAC</CardTitle>
+                <CardTitle>Manajemen Pengguna &amp; RBAC</CardTitle>
                 {isBackendConnected === true && (
                   <Badge
                     variant="outline"
@@ -402,7 +402,7 @@ export const UsersRbacScreen: React.FC<UsersRbacScreenProps> = ({
                 size="sm"
                 className="bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-xs font-medium gap-1.5 shadow-xs h-8"
               >
-                <UserPlus className="h-3.5 w-3.5" /> S-37 Tambah Pengguna
+                <UserPlus className="h-3.5 w-3.5" /> Tambah Pengguna
               </Button>
             </div>
           </div>
@@ -430,8 +430,8 @@ export const UsersRbacScreen: React.FC<UsersRbacScreenProps> = ({
               <TableRow>
                 <TableHead>Nama Pengguna</TableHead>
                 <TableHead>Role Hak Akses</TableHead>
-                <TableHead>Status (S-40)</TableHead>
-                <TableHead>Verifikasi (S-05)</TableHead>
+                <TableHead>Status ()</TableHead>
+                <TableHead>Verifikasi ()</TableHead>
                 <TableHead className="text-right">Aksi RBAC</TableHead>
               </TableRow>
             </TableHeader>
@@ -498,7 +498,7 @@ export const UsersRbacScreen: React.FC<UsersRbacScreenProps> = ({
                         size="sm"
                         variant="secondary"
                         className="text-[10px] h-6 px-2 font-medium"
-                        title="S-39 Ubah Role"
+                        title="Ubah Role"
                       >
                         <KeyRound className="h-3 w-3 mr-1" /> Ubah Role
                       </Button>
@@ -520,13 +520,13 @@ export const UsersRbacScreen: React.FC<UsersRbacScreenProps> = ({
         </CardContent>
       </Card>
 
-      {/* S-37: TAMBAH PENGGUNA MODAL */}
+      {/* TAMBAH PENGGUNA MODAL */}
       <Dialog open={showAddUserModal} onOpenChange={setShowAddUserModal}>
         <DialogContent onClose={() => setShowAddUserModal(false)}>
           <DialogHeader>
-            <DialogTitle>S-37: Tambah Pengguna Baru</DialogTitle>
+            <DialogTitle>Tambah Pengguna Baru</DialogTitle>
             <DialogDescription>
-              Undang anggota atau partner ke JunAI Workspace sesuai batasan
+              Undang anggota atau partner ke MeetUs Workspace sesuai batasan
               kewenangan.
             </DialogDescription>
           </DialogHeader>
@@ -603,14 +603,14 @@ export const UsersRbacScreen: React.FC<UsersRbacScreenProps> = ({
         </DialogContent>
       </Dialog>
 
-      {/* S-39: UBAH ROLE MODAL */}
+      {/* UBAH ROLE MODAL */}
       <Dialog open={showChangeRoleModal} onOpenChange={setShowChangeRoleModal}>
         <DialogContent onClose={() => setShowChangeRoleModal(false)}>
           <DialogHeader>
-            <DialogTitle>S-39: Ubah Role &amp; Otorisasi Pengguna</DialogTitle>
+            <DialogTitle>Ubah Role &amp; Otorisasi Pengguna</DialogTitle>
             <DialogDescription>
               Ubah hak akses {targetUserForRole?.name} sesuai matriks RBAC
-              JunAI.
+              MeetUs.
             </DialogDescription>
           </DialogHeader>
 
@@ -661,7 +661,7 @@ export const UsersRbacScreen: React.FC<UsersRbacScreenProps> = ({
         </DialogContent>
       </Dialog>
 
-      {/* S-41: AKSES DITOLAK / RBAC MODAL (403 Simulation) */}
+      {/* AKSES DITOLAK / RBAC MODAL (403 Simulation) */}
       <Dialog
         open={showAccessDeniedModal}
         onOpenChange={setShowAccessDeniedModal}
@@ -672,7 +672,7 @@ export const UsersRbacScreen: React.FC<UsersRbacScreenProps> = ({
               <ShieldAlert className="h-5 w-5" />
             </div>
             <h3 className="text-sm font-semibold text-zinc-100">
-              S-41: Akses Ditolak / RBAC
+              Akses Ditolak / RBAC
             </h3>
             <p className="text-xs text-zinc-400 leading-relaxed max-w-sm mx-auto">
               {accessDeniedReason ||
@@ -692,7 +692,7 @@ export const UsersRbacScreen: React.FC<UsersRbacScreenProps> = ({
 
       {/* Wireframe Reference */}
       <div className="pt-2 text-[10px] text-zinc-500 flex items-center justify-between border-t border-zinc-850">
-        <span>JunAI • PRD V1.0.0 • Pengguna &amp; RBAC S-35 sampai S-41</span>
+        <span>MeetUs • Pengguna &amp; RBAC</span>
         <span className="font-mono">Role Isolation Protected</span>
       </div>
     </div>

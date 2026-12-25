@@ -1,3 +1,5 @@
+/** @format */
+
 import React, { useEffect, useState } from "react";
 import { io } from "socket.io-client";
 import { Sidebar, NavTab } from "@/components/layout/Sidebar";
@@ -10,7 +12,6 @@ import { HistoryScreen } from "@/components/screens/HistoryScreen";
 import { ScheduleScreen } from "@/components/screens/ScheduleScreen";
 import { UsersRbacScreen } from "@/components/screens/UsersRbacScreen";
 import { FollowUpScreen } from "@/components/screens/FollowUpScreen";
-import { SettingsScreen } from "@/components/screens/SettingsScreen";
 import { NotificationsScreen } from "@/components/screens/NotificationsScreen";
 import { AuthScreens } from "@/components/screens/AuthScreens";
 import { CommandPalette } from "@/components/screens/SystemModals";
@@ -62,8 +63,25 @@ export function App() {
       ? "meetings"
       : "dashboard",
   );
+  const [hasVisitedRecorder, setHasVisitedRecorder] = useState(() =>
+    new URLSearchParams(window.location.search).has("googleMeet"),
+  );
+  const [agentRunToSelect, setAgentRunToSelect] = useState<string | null>(null);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [selectedDocId, setSelectedDocId] = useState<string | null>(null);
+
+  const navigateToTab = (tab: NavTab) => {
+    if (tab === "meetings") setHasVisitedRecorder(true);
+    if (activeTab === "agent" && tab !== "agent") {
+      setAgentRunToSelect(null);
+    }
+    setActiveTab(tab);
+  };
+
+  const handleAgentRunReady = (runId: string) => {
+    setAgentRunToSelect(runId);
+    navigateToTab("agent");
+  };
 
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -312,13 +330,8 @@ export function App() {
           title: "Manajemen Pengguna & RBAC",
           breadcrumb: "Workspace / Users & RBAC",
         };
-      case "settings":
-        return {
-          title: "Pengaturan Sistem",
-          breadcrumb: "Workspace / Settings",
-        };
       default:
-        return { title: "JunAI Workspace", breadcrumb: "Workspace" };
+        return { title: "MeetUs Workspace", breadcrumb: "Workspace" };
     }
   };
 
@@ -337,10 +350,9 @@ export function App() {
         <AuthScreens
           initialMode={authMode}
           onLoginSuccess={() => {
-            setActiveTab("dashboard");
+            navigateToTab("dashboard");
           }}
         />
-
       </div>
     );
   }
@@ -354,7 +366,7 @@ export function App() {
         activeTab={activeTab}
         onSelectTab={(tab) => {
           if (tab === "users" && !canManageWorkspace(currentRole)) return;
-          setActiveTab(tab);
+          navigateToTab(tab);
           setIsMobileNavOpen(false);
         }}
         currentRole={currentRole}
@@ -407,10 +419,10 @@ export function App() {
           onOpenSearch={() => setSearchOpen(true)}
           showSearch={activeTab !== "dashboard"}
           onOpenNotifications={() => {
-            setActiveTab("notifications");
+            navigateToTab("notifications");
           }}
           onStartRecorder={() => {
-            setActiveTab("meetings");
+            navigateToTab("meetings");
           }}
           onToggleMenu={() => setIsMobileNavOpen((open) => !open)}
           unreadCount={unreadNotifsCount}
@@ -430,20 +442,20 @@ export function App() {
             <DashboardScreen
               currentRole={currentRole}
               onStartRecorder={() => {
-                setActiveTab("meetings");
+                navigateToTab("meetings");
               }}
               onViewHistory={() => {
-                setActiveTab("history");
+                navigateToTab("history");
               }}
               onViewDocument={(docId) => {
                 setSelectedDocId(docId);
-                setActiveTab("documents");
+                navigateToTab("documents");
               }}
               onViewSchedule={() => {
-                setActiveTab("schedule");
+                navigateToTab("schedule");
               }}
               onOpenAgentHub={() => {
-                setActiveTab("agent");
+                navigateToTab("agent");
               }}
             />
           )}
@@ -451,6 +463,7 @@ export function App() {
           {activeTab === "agent" && (
             <AgentHubScreen
               currentRole={currentRole}
+              initialRunId={agentRunToSelect}
               searchQuery={searchQuery}
               onSearchQueryChange={updateSearchQuery}
               onAgentStateChange={() => {
@@ -460,16 +473,23 @@ export function App() {
             />
           )}
 
-          {activeTab === "meetings" && (
-            <MeetingRecorderScreen
-              searchQuery={searchQuery}
-              onSearchQueryChange={updateSearchQuery}
-              onRecordingStateChange={(rec) => setIsRecording(rec)}
-              onFinishAndOpenDoc={(docId) => {
-                setSelectedDocId(docId);
-                setActiveTab("documents");
-              }}
-            />
+          {(activeTab === "meetings" || hasVisitedRecorder) && (
+            <div hidden={activeTab !== "meetings"}>
+              <MeetingRecorderScreen
+                searchQuery={searchQuery}
+                onSearchQueryChange={updateSearchQuery}
+                onRecordingStateChange={(rec) => setIsRecording(rec)}
+                onAgentRunReady={
+                  canManageWorkspace(currentRole)
+                    ? handleAgentRunReady
+                    : undefined
+                }
+                onFinishAndOpenDoc={(docId) => {
+                  setSelectedDocId(docId);
+                  navigateToTab("documents");
+                }}
+              />
+            </div>
           )}
 
           {activeTab === "documents" && (
@@ -477,7 +497,7 @@ export function App() {
               initialDocId={selectedDocId}
               searchQuery={searchQuery}
               onSearchQueryChange={updateSearchQuery}
-              onBackToDashboard={() => setActiveTab("dashboard")}
+              onBackToDashboard={() => navigateToTab("dashboard")}
             />
           )}
 
@@ -488,7 +508,7 @@ export function App() {
               onSearchQueryChange={updateSearchQuery}
               onViewSummaryDoc={(docId) => {
                 setSelectedDocId(docId);
-                setActiveTab("documents");
+                navigateToTab("documents");
               }}
             />
           )}
@@ -500,7 +520,7 @@ export function App() {
               searchQuery={searchQuery}
               onSearchQueryChange={updateSearchQuery}
               onStartRecorder={() => {
-                setActiveTab("meetings");
+                navigateToTab("meetings");
               }}
             />
           )}
@@ -513,7 +533,7 @@ export function App() {
                 void refreshPendingTasksCount();
               }}
               onOpenAgentHub={() => {
-                setActiveTab("agent");
+                navigateToTab("agent");
               }}
             />
           )}
@@ -528,7 +548,7 @@ export function App() {
               onSearchQueryChange={updateSearchQuery}
               onViewDoc={(docId) => {
                 setSelectedDocId(docId);
-                setActiveTab("documents");
+                navigateToTab("documents");
               }}
             />
           )}
@@ -545,17 +565,10 @@ export function App() {
                 Role Anda tidak memiliki akses ke Pengguna &amp; RBAC.
               </p>
             ))}
-
-          {activeTab === "settings" && (
-            <SettingsScreen
-              searchQuery={searchQuery}
-              onSearchQueryChange={updateSearchQuery}
-            />
-          )}
         </main>
       </div>
 
-      {/* Global Search / Command Palette (Cmd+K / S-50) */}
+      {/* Global Search / Command Palette (Cmd+K / ) */}
       <CommandPalette
         open={searchOpen}
         onOpenChange={setSearchOpen}
@@ -564,7 +577,6 @@ export function App() {
         query={searchQuery}
         onQueryChange={updateSearchQuery}
       />
-
     </div>
   );
 }

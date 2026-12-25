@@ -44,6 +44,7 @@ import {
 
 interface AgentHubScreenProps {
   currentRole: UserRole;
+  initialRunId?: string | null;
   searchQuery: string;
   onSearchQueryChange: (query: string) => void;
   onAgentStateChange: () => void;
@@ -62,6 +63,7 @@ type ComposerMode = "chat" | "transcript";
 
 export const AgentHubScreen: React.FC<AgentHubScreenProps> = ({
   currentRole,
+  initialRunId,
   searchQuery,
   onAgentStateChange,
 }) => {
@@ -69,7 +71,9 @@ export const AgentHubScreen: React.FC<AgentHubScreenProps> = ({
 
   const [scenarios, setScenarios] = React.useState<DemoScenarioDto[]>([]);
   const [runs, setRuns] = React.useState<AgentRunDto[]>([]);
-  const [selectedRunId, setSelectedRunId] = React.useState<string | null>(null);
+  const [selectedRunId, setSelectedRunId] = React.useState<string | null>(
+    initialRunId || null,
+  );
   const [isNewChat, setIsNewChat] = React.useState(false);
   const [users, setUsers] = React.useState<UserDto[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
@@ -108,6 +112,7 @@ export const AgentHubScreen: React.FC<AgentHubScreenProps> = ({
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
 
   const messagesEndRef = React.useRef<HTMLDivElement | null>(null);
+  const initialRunIdRef = React.useRef(initialRunId);
 
   const loadData = React.useCallback(
     async (preferRunId?: string | null) => {
@@ -149,7 +154,7 @@ export const AgentHubScreen: React.FC<AgentHubScreenProps> = ({
   );
 
   React.useEffect(() => {
-    void loadData(null);
+    void loadData(initialRunIdRef.current || null);
   }, []);
 
   const filteredRuns = runs.filter((run) => {
@@ -659,7 +664,7 @@ export const AgentHubScreen: React.FC<AgentHubScreenProps> = ({
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h2 className="truncate text-xs font-semibold text-zinc-100">
-                  {selectedRun ? selectedRun.meeting_title : "JunAI Agent"}
+                  {selectedRun ? selectedRun.meeting_title : "MeetUs Agent"}
                 </h2>
                 <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-400">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />

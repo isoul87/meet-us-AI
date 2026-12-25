@@ -108,7 +108,7 @@ function mapBackendDocToItem(doc: MeetWiseDocumentDto): DocumentItem {
     id: doc.id,
     title: doc.name_document,
     meetingId: `MTG-${doc.id.slice(0, 6).toUpperCase()}`,
-    author: doc.author?.username || "JunAI System",
+    author: doc.author?.username || "MeetUs System",
     createdAt: new Date(doc.created_at).toLocaleDateString("id-ID", {
       day: "numeric",
       month: "short",
@@ -187,7 +187,7 @@ function mapBackendDocToItem(doc: MeetWiseDocumentDto): DocumentItem {
 //         speaker: doc.author?.username || "Partisipan",
 //         timestamp: "00:00:01",
 //         text:
-//           textContent || "Transkrip audio meeting tersimpan di database JunAI.",
+//           textContent || "Transkrip audio meeting tersimpan di database MeetUs.",
 //       },
 //     ];
 //   }
@@ -196,7 +196,7 @@ function mapBackendDocToItem(doc: MeetWiseDocumentDto): DocumentItem {
 //     id: doc.id,
 //     title: doc.name_document,
 //     meetingId: `MTG-${doc.id.slice(0, 6).toUpperCase()}`,
-//     author: doc.author?.username || "JunAI System",
+//     author: doc.author?.username || "MeetUs System",
 //     createdAt: new Date(doc.created_at).toLocaleDateString("id-ID", {
 //       day: "numeric",
 //       month: "short",
@@ -306,7 +306,7 @@ export const DocumentsScreen: React.FC<DocumentsScreenProps> = ({
     }
   };
 
-  // Export Modals (S-20, S-21, S-22, S-23)
+  // Export Modals (, , , )
   const [showExportPdf, setShowExportPdf] = useState(false);
   const [showExportTxt, setShowExportTxt] = useState(false);
   const [showDownloadAlert, setShowDownloadAlert] = useState<string | null>(
@@ -418,12 +418,12 @@ ${selectedDoc.transcription
 
   return (
     <div className="max-w-5xl mx-auto space-y-5 pb-20">
-      {/* Download Alert (S-22) */}
+      {/* Download Alert () */}
       {showDownloadAlert && (
         <div className="p-3 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 flex items-center justify-between shadow-xs animate-in fade-in">
           <div className="flex items-center gap-2">
             <FileCheck className="h-4 w-4 text-emerald-400" />
-            <span>S-22 Unduh Dokumen: {showDownloadAlert}</span>
+            <span>Unduh Dokumen: {showDownloadAlert}</span>
           </div>
           <button
             onClick={() => setShowDownloadAlert(null)}
@@ -434,13 +434,13 @@ ${selectedDoc.transcription
         </div>
       )}
 
-      {/* S-18: DAFTAR DOKUMEN VIEW */}
+      {/* DAFTAR DOKUMEN VIEW */}
       {!selectedDoc ? (
         <Card>
           <CardHeader>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
-                <CardTitle>S-18: Daftar Dokumen AI</CardTitle>
+                <CardTitle>Daftar Dokumen AI</CardTitle>
                 <CardDescription>
                   Koleksi rangkuman cerdas, keputusan, dan transkrip hasil
                   meeting tersimpan di database.
@@ -572,7 +572,7 @@ ${selectedDoc.transcription
           </CardContent>
         </Card>
       ) : (
-        /* S-19: DETAIL RANGKUMAN VIEW */
+        /* DETAIL RANGKUMAN VIEW */
         <div className="space-y-5 animate-in fade-in duration-150">
           {/* Top Action Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
@@ -600,7 +600,7 @@ ${selectedDoc.transcription
                 size="sm"
                 className="text-xs gap-1.5"
               >
-                <History className="h-3.5 w-3.5 text-zinc-400" /> S-23 Riwayat
+                <History className="h-3.5 w-3.5 text-zinc-400" /> Riwayat
               </Button>
               <Button
                 onClick={() => setShowExportTxt(true)}
@@ -608,7 +608,7 @@ ${selectedDoc.transcription
                 size="sm"
                 className="text-xs gap-1.5"
               >
-                <FileText className="h-3.5 w-3.5 text-zinc-400" /> S-21 Ekspor
+                <FileText className="h-3.5 w-3.5 text-zinc-400" /> Ekspor
                 TXT
               </Button>
               <Button
@@ -831,7 +831,7 @@ ${selectedDoc.transcription
         </div>
       )}
 
-      {/* S-20: EKSPOR PDF MODAL */}
+      {/* EKSPOR PDF MODAL */}
       <Dialog open={showExportPdf} onOpenChange={setShowExportPdf}>
         <DialogContent onClose={() => setShowExportPdf(false)}>
           <DialogHeader>
@@ -867,11 +867,11 @@ ${selectedDoc.transcription
         </DialogContent>
       </Dialog>
 
-      {/* S-21: EKSPOR TXT MODAL */}
+      {/* EKSPOR TXT MODAL */}
       <Dialog open={showExportTxt} onOpenChange={setShowExportTxt}>
         <DialogContent onClose={() => setShowExportTxt(false)}>
           <DialogHeader>
-            <DialogTitle>S-21: Ekspor Rangkuman ke TXT</DialogTitle>
+            <DialogTitle>Ekspor Rangkuman ke TXT</DialogTitle>
             <DialogDescription>
               Format teks murni berukuran ringan, cocok untuk catatan pribadi
               atau dokumentasi Git.
@@ -896,11 +896,11 @@ ${selectedDoc.transcription
         </DialogContent>
       </Dialog>
 
-      {/* S-23: RIWAYAT DOKUMEN MODAL */}
+      {/* RIWAYAT DOKUMEN MODAL */}
       <Dialog open={showDocHistory} onOpenChange={setShowDocHistory}>
         <DialogContent onClose={() => setShowDocHistory(false)}>
           <DialogHeader>
-            <DialogTitle>S-23: Riwayat &amp; Audit Trail Dokumen</DialogTitle>
+            <DialogTitle>Riwayat &amp; Audit Trail Dokumen</DialogTitle>
             <DialogDescription>
               Log aktivitas generate, perubahan status checklist, dan
               pengunduhan berkas.
@@ -943,7 +943,7 @@ ${selectedDoc.transcription
 
       {/* Wireframe Reference */}
       <div className="pt-2 text-[10px] text-zinc-500 flex items-center justify-between border-t border-zinc-850">
-        <span>JunAI • PRD V1.0.0 • Dokumen S-18 sampai S-23</span>
+        <span>MeetUs • Dokumen</span>
         <span className="font-mono">Ekspor PDF &amp; TXT</span>
       </div>
     </div>

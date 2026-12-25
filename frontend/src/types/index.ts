@@ -110,7 +110,7 @@ export interface FollowUpTask {
 
 export interface ChatReminderMessage {
   id: string;
-  sender: "JunAI Bot" | "User";
+  sender: "MeetUs Bot" | "User";
   text: string;
   timestamp: string;
   isActionable?: boolean;

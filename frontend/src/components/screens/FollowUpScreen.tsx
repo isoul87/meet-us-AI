@@ -933,7 +933,7 @@ export const FollowUpScreen: React.FC<FollowUpScreenProps> = ({
       </Dialog>
 
       <div className="flex flex-col justify-between gap-2 border-t border-zinc-800 pt-3 text-[10px] text-zinc-500 sm:flex-row sm:items-center">
-        <span>JunAI • Follow-up &amp; Task</span>
+        <span>MeetUs • Follow-up &amp; Task</span>
         <span className="font-mono">Workspace task management</span>
       </div>
     </div>

@@ -79,7 +79,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   )
 }
 
-// S-47: Empty State View
+// Empty State View
 export const EmptyStateCard: React.FC<{
   title?: string
   description?: string
@@ -114,7 +114,7 @@ export const EmptyStateCard: React.FC<{
   )
 }
 
-// S-49: Error Pemrosesan Modal
+// Error Pemrosesan Modal
 export const ErrorProcessingDialog: React.FC<{
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -129,7 +129,7 @@ export const ErrorProcessingDialog: React.FC<{
             <AlertOctagon className="h-5 w-5" />
           </div>
           <h3 className="text-sm font-semibold text-zinc-100">
-            S-49: Gagal Memproses Audio Rekaman
+            Gagal Memproses Audio Rekaman
           </h3>
           <p className="text-xs text-zinc-400 leading-relaxed max-w-sm mx-auto">
             {errorMessage ||
@@ -163,7 +163,7 @@ export const SvgWireframeModal: React.FC<{
   if (!screenObj) return null
 
   const filename = `${screenObj.id}_${screenObj.name.replace(/\s+/g, '_').replace(/\//g, '_')}.svg`
-  const svgUrl = `/JunAI_Figma_Wireframes/${filename}`
+  const svgUrl = `/MeetUs_Figma_Wireframes/${filename}`
 
   return (
     <Dialog open={!!screenId} onOpenChange={(open) => !open && onClose()}>

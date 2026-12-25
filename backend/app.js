@@ -103,7 +103,7 @@ if (process.env.DISCORD_TOKEN) {
 
 // Root & Health
 app.get("/", (req, res) => {
-  res.send("Hello JunAI! Backend API is up and running.");
+  res.send("Hello MeetUs! Backend API is up and running.");
 });
 
 // Structured REST API v1

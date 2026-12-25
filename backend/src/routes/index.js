@@ -20,8 +20,8 @@ const authRoutes = require("./auth/auth.routes");
 const { authMiddleware } = require("../middleware/auth.middleware");
 
 // Register resource routes
-router.use("/users", authMiddleware, userRoutes);
-router.use("/roles", authMiddleware, roleRoutes);
+router.use("/users", userRoutes);
+router.use("/roles", roleRoutes);
 router.use("/documents", authMiddleware, meetwiseRoutes);
 router.use("/reminders", authMiddleware, reminderRoutes);
 router.use("/follow-ups", authMiddleware, followUpRoutes);

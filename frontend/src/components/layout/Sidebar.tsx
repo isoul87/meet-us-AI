@@ -7,10 +7,8 @@ import {
   Calendar,
   Bell,
   Users,
-  Settings,
   CheckSquare,
   LogOut,
-  Command,
   Bot,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -25,8 +23,7 @@ export type NavTab =
   | "schedule"
   | "followup"
   | "notifications"
-  | "users"
-  | "settings";
+  | "users";
 
 interface SidebarProps {
   activeTab: NavTab;
@@ -120,12 +117,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
         currentRole === "Guest" ||
         currentRole === "Super Guest",
     },
-    {
-      id: "settings" as NavTab,
-      label: "Pengaturan",
-      icon: Settings,
-      badge: null,
-    },
   ];
 
   return (
@@ -149,13 +140,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="flex items-center gap-2.5">
             <div className="size-12 rounded-md text-zinc-950 flex items-center justify-center font-bold text-xs shadow-xs">
               <img
-                src="/JunAI_Logo.jpeg"
+                src="/MeetUs_Logo.jpeg"
                 className="block size-full object-cover"
               />
             </div>
             <div>
               <h1 className="text-sm font-semibold tracking-tight text-zinc-100 leading-none">
-                JunAI
+                MeetUs
               </h1>
               <p className="text-[10px] font-medium text-zinc-500 tracking-wider mt-0.5 uppercase">
                 Meeting Assistant

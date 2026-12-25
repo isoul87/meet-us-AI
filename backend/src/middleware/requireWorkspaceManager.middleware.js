@@ -7,18 +7,13 @@ const requireWorkspaceManager = async (req, res, next) => {
     const role = roleId
       ? await prisma.role.findUnique({
           where: { id: String(roleId) },
-          select: { name: true },
+          select: { code: true },
         })
       : null;
-    const roleName = role?.name?.trim().toLowerCase().replace(/\s+/g, " ");
-    const allowedRoles = [
-      "super admin",
-      "admin",
-      "project manager",
-      "admin / project manager",
-    ];
+    const roleCode = role?.code?.trim().toUpperCase();
+    const allowedRoles = new Set(["SUPER_ADMIN", "ADMIN", "LEAD"]);
 
-    if (!roleName || !allowedRoles.includes(roleName)) {
+    if (!roleCode || !allowedRoles.has(roleCode)) {
       return sendError(res, {
         message: "Role Anda tidak diizinkan melakukan aksi ini.",
         statusCode: 403,

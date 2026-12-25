@@ -187,14 +187,14 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         <div className="min-w-0 space-y-1">
           <div className="flex items-center gap-2">
             <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400">
-              PRD V1.0.0
+              
             </span>
             <span className="truncate text-xs text-zinc-500">
               • Hak Akses: {currentRole}
             </span>
           </div>
           <h2 className="break-words text-base font-semibold tracking-tight text-zinc-100">
-            JunAI Workspace
+            MeetUs Workspace
           </h2>
           <p className="text-xs text-zinc-400 max-w-2xl leading-relaxed">
             Ringkasan meeting, dokumen kecerdasan buatan, jadwal kegiatan, dan
@@ -221,7 +221,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         </div>
       </div>
 
-      {/* Tabs: S-06 (Overview) & S-07 (Aktivitas) */}
+      {/* Tabs: (Overview) & (Aktivitas) */}
       <div className="flex min-w-0 items-center gap-1 overflow-x-auto border-b border-zinc-800 pb-2">
         <button
           onClick={() => setActiveTab("overview")}
@@ -231,7 +231,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               : "text-zinc-500 hover:text-zinc-300 hover:bg-zinc-900/50"
           }`}
         >
-          S-06 Dashboard Overview
+          Dashboard Overview
         </button>
         <button
           onClick={() => setActiveTab("activity")}
@@ -242,7 +242,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
           }`}
         >
           <Activity className="h-3.5 w-3.5" />
-          S-07 Aktivitas Dashboard
+          Aktivitas Dashboard
         </button>
       </div>
 
@@ -269,7 +269,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
       {activeTab === "overview" ? (
         <>
-          {/* 4 Metric Cards matching wireframe S-06 in Shadcn style */}
+          {/* 4 Metric Cards matching wireframe in Shadcn style */}
           <div className="grid min-w-0 grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between pb-2">
@@ -429,7 +429,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             </div>
           )}
 
-          {/* 2 Main Panels matching Wireframe S-06 */}
+          {/* 2 Main Panels matching Wireframe */}
           <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
             {/* Left: Jadwal Mendatang */}
             <Card className="min-w-0">
@@ -638,11 +638,6 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         </Card>
       )}
 
-      {/* Wireframe Reference Tag */}
-      <div className="flex flex-col justify-between gap-1 border-t border-zinc-850 pt-2 text-[10px] text-zinc-500 sm:flex-row sm:items-center">
-        <span>JunAI • PRD V1.0.0 • Wireframe S-06 &amp; S-07</span>
-        <span className="font-mono">Shadcn Dark Theme (bg-zinc-950)</span>
-      </div>
     </div>
   );
 };

@@ -36,6 +36,7 @@ import {
 } from "@/components/ui/dialog";
 import type { MeetingPlatform } from "@/types";
 import {
+  agentApi,
   discordApi,
   googleMeetApi,
   ApiError,
@@ -48,6 +49,7 @@ import {
 
 interface MeetingRecorderScreenProps {
   onFinishAndOpenDoc: (docId: string) => void;
+  onAgentRunReady?: (runId: string) => void;
   onRecordingStateChange?: (isRecording: boolean) => void;
   searchQuery: string;
   onSearchQueryChange: (query: string) => void;
@@ -61,6 +63,7 @@ type RecorderStep =
 
 export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
   onFinishAndOpenDoc,
+  onAgentRunReady,
   onRecordingStateChange,
   searchQuery,
   onSearchQueryChange,
@@ -134,8 +137,7 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
   // Recording timer
   const [secondsElapsed, setSecondsElapsed] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [showStopConfirm, setShowStopConfirm] = useState(false); // S-14
-
+  const [showStopConfirm, setShowStopConfirm] = useState(false);
   const [aiGenProgress, setAiGenProgress] = useState(0);
 
   // Summarize meeting and Document creation state
@@ -149,6 +151,10 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
   } | null>(null);
   const [isSummarizing, setIsSummarizing] = useState(false);
   const [summarizeError, setSummarizeError] = useState<string | null>(null);
+  const [isAgentAnalyzing, setIsAgentAnalyzing] = useState(false);
+  const [agentAnalysisError, setAgentAnalysisError] = useState<string | null>(
+    null,
+  );
 
   // Waveform bars simulation
   const [waveHeights, setWaveHeights] = useState<number[]>([
@@ -408,7 +414,7 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
     };
   }, [currentStep, selectedPlatform]);
 
-  // Polling anggota yang hadir real-time saat rekaman aktif (S-13)
+  // Polling anggota yang hadir real-time saat rekaman aktif ()
   useEffect(() => {
     if (
       currentStep !== "recording_active" ||
@@ -686,6 +692,7 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
     audioFile?: Blob | null,
   ) => {
     setSummarizeError(null);
+    setAgentAnalysisError(null);
     setGeneratedPdfUrl(null);
     setIsSummarizing(true);
     setAiGenProgress(0);
@@ -715,6 +722,30 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
       setSummaryData(res.data);
       setAiGenProgress(100);
       pendingBrowserAudioRef.current = null;
+
+      if (onAgentRunReady) {
+        setIsAgentAnalyzing(true);
+        try {
+          const agentResponse = await agentApi.analyzeDocument(res.document.id);
+          if (!agentResponse.success || !agentResponse.data?.id) {
+            throw new Error(
+              agentResponse.message ||
+                "Agent AI tidak mengembalikan sesi persetujuan.",
+            );
+          }
+          onAgentRunReady(agentResponse.data.id);
+        } catch (error) {
+          setAgentAnalysisError(
+            error instanceof ApiError
+              ? error.userMessage
+              : error instanceof Error
+                ? error.message
+                : "Gagal mengirim dokumen ke Agent AI.",
+          );
+        } finally {
+          setIsAgentAnalyzing(false);
+        }
+      }
     } catch (err: unknown) {
       console.warn("Summarize meeting notice:", err);
       setSummarizeError(
@@ -790,8 +821,8 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
       {/* Stepper Progress Header */}
       <div className="bg-zinc-950 border border-zinc-800 rounded-lg p-3">
         <div className="flex items-center justify-between text-[11px] font-medium text-zinc-400 px-1 mb-2">
-          <span>Platform (S-11)</span>
-          <span>Setup (S-12)</span>
+          <span>Platform</span>
+          <span>Setup</span>
           <span>Capture Audio</span>
           <span>Whisper → Gemini</span>
           <span>MeetWise / PDF</span>
@@ -813,16 +844,16 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
         />
       </div>
 
-      {/* S-11: PILIH PLATFORM MEETING */}
+      {/* PILIH PLATFORM MEETING */}
       {currentStep === "choose_platform" && (
         <Card className="animate-in fade-in duration-150">
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle>S-11: Pilih Platform Meeting</CardTitle>
+                <CardTitle>Pilih Platform Meeting</CardTitle>
                 <CardDescription>
                   Pilih platform meeting yang audio-nya akan ditangkap dan
-                  diringkas oleh JunAI.
+                  diringkas oleh MeetUs.
                 </CardDescription>
               </div>
               <Badge
@@ -926,13 +957,13 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
         </Card>
       )}
 
-      {/* S-12: MULAI RECORDER SETUP */}
+      {/* MULAI RECORDER SETUP */}
       {currentStep === "setup_recorder" && (
         <Card className="animate-in fade-in duration-150">
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle>S-12: Konfigurasi &amp; Mulai Recorder</CardTitle>
+                <CardTitle>Konfigurasi &amp; Mulai Recorder</CardTitle>
                 <CardDescription>
                   {selectedPlatform === "Discord"
                     ? "Siapkan detail meeting dan periksa konektivitas audio bot Discord."
@@ -1111,9 +1142,9 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
                         {googleMeetConnected === null
                           ? "Memeriksa status koneksi..."
                           : googleMeetConnected && googleMeetScopeGranted
-                            ? "Akun terhubung. JunAI hanya membuat ruang; audio dirangkum dari capture browser."
+                            ? "Akun terhubung. MeetUs hanya membuat ruang; audio dirangkum dari capture browser."
                               : googleMeetConnected
-                                ? "Otorisasi ulang diperlukan hanya jika ingin membuat link lewat JunAI."
+                                ? "Otorisasi ulang diperlukan hanya jika ingin membuat link lewat MeetUs."
                                 : "Google OAuth tidak diperlukan untuk capture link yang sudah Anda miliki."}
                       </p>
                     </div>
@@ -1210,7 +1241,7 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
 
                   <p className="text-[11px] leading-relaxed text-zinc-400">
                     Saat merekam, pilih tab Google Meet dan aktifkan berbagi
-                    audio tab. JunAI juga dapat mencampur mikrofon lokal agar
+                    audio tab. MeetUs juga dapat mencampur mikrofon lokal agar
                     ucapan Anda ikut ditranskripsikan. Audio menjadi satu
                     transkrip campuran tanpa label speaker otomatis. Beri tahu
                     peserta dan dapatkan persetujuan sebelum merekam.
@@ -1395,7 +1426,7 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
 
               {selectedPlatform === "Discord" ? (
                 <p className="text-[11px] text-zinc-400 leading-relaxed">
-                  Bot JunAI akan mendengarkan setiap kanal audio peserta secara
+                  Bot MeetUs akan mendengarkan setiap kanal audio peserta secara
                   paralel. Sesuai PRD, file audio PCM mentah akan disimpan
                   sementara sebelum digabung menjadi format WAV stereo. Hanya
                   satu sesi voice dapat aktif; memulai rekaman di server lain
@@ -1404,8 +1435,8 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
               ) : (
                 <p className="text-[11px] text-zinc-400 leading-relaxed">
                   {selectedPlatform === "Google Meet"
-                    ? "JunAI menangkap audio tab dan, jika diizinkan, mikrofon lokal. Transkrip dibuat oleh Whisper sebelum teks dikirim ke Gemini."
-                    : "JunAI menangkap audio tab Zoom Web dan mikrofon lokal, lalu menjalankan Whisper sebelum Gemini."}
+                    ? "MeetUs menangkap audio tab dan, jika diizinkan, mikrofon lokal. Transkrip dibuat oleh Whisper sebelum teks dikirim ke Gemini."
+                    : "MeetUs menangkap audio tab Zoom Web dan mikrofon lokal, lalu menjalankan Whisper sebelum Gemini."}
                 </p>
               )}
             </div>
@@ -1454,7 +1485,7 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
         </Card>
       )}
 
-      {/* S-13: RECORDER AKTIF */}
+      {/* RECORDER AKTIF */}
       {currentStep === "recording_active" && (
         <Card className="border-zinc-800 bg-zinc-950 shadow-md animate-in fade-in duration-150">
           <CardHeader className="border-b border-zinc-850">
@@ -1463,7 +1494,7 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
                   <CardTitle className="text-sm">
-                    S-13: Recorder Aktif — {selectedPlatform}
+                    Recorder Aktif — {selectedPlatform}
                   </CardTitle>
                 </div>
                 <CardDescription className="mt-0.5 font-mono">
@@ -1653,7 +1684,7 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
                     <span className="font-mono text-zinc-300">
                       #{voiceChannel || "terpilih"}
                     </span>
-                    . Bot JunAI akan otomatis mendeteksi kehadiran peserta dan
+                    . Bot MeetUs akan otomatis mendeteksi kehadiran peserta dan
                     merekam suaranya secara real-time.
                   </p>
                 </div>
@@ -1687,7 +1718,7 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
                 )}
               </Button>
 
-              {/* S-14 Trigger */}
+              {/* Trigger */}
               <Button
                 onClick={() => setShowStopConfirm(true)}
                 className="bg-red-950/80 hover:bg-red-900/90 text-red-200 border border-red-800/60 gap-1.5 font-medium text-xs h-8"
@@ -1700,15 +1731,15 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
         </Card>
       )}
 
-      {/* S-14: KONFIRMASI AKHIRI REKAMAN MODAL */}
+      {/* KONFIRMASI AKHIRI REKAMAN MODAL */}
       <Dialog open={showStopConfirm} onOpenChange={setShowStopConfirm}>
         <DialogContent onClose={() => setShowStopConfirm(false)}>
           <DialogHeader>
-            <DialogTitle>S-14: Konfirmasi Akhiri Rekaman?</DialogTitle>
+            <DialogTitle>Konfirmasi Akhiri Rekaman?</DialogTitle>
             <DialogDescription>
               {selectedPlatform === "Discord"
-                ? "Bot akan menghentikan capture peserta. JunAI kemudian menjalankan transkripsi Whisper dan mengirim teksnya ke Gemini untuk dirangkum."
-                : `Capture audio tab${includeMicrophone ? " dan mikrofon lokal" : ""} akan dihentikan. JunAI menjalankan Whisper terlebih dahulu, lalu mengirim teks transkrip ke Gemini.`}
+                ? "Bot akan menghentikan capture peserta. MeetUs kemudian menjalankan transkripsi Whisper dan mengirim teksnya ke Gemini untuk dirangkum."
+                : `Capture audio tab${includeMicrophone ? " dan mikrofon lokal" : ""} akan dihentikan. MeetUs menjalankan Whisper terlebih dahulu, lalu mengirim teks transkrip ke Gemini.`}
             </DialogDescription>
           </DialogHeader>
 
@@ -1737,7 +1768,7 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
         </DialogContent>
       </Dialog>
 
-      {/* S-17: GENERATE RANGKUMAN AI */}
+      {/* GENERATE RANGKUMAN AI */}
       {currentStep === "generate_ai" && (
         <Card className="animate-in fade-in duration-150">
           <CardHeader>
@@ -1745,7 +1776,7 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
               <div>
                 <CardTitle className="flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-zinc-400" />
-                  S-17: Generate Rangkuman AI (Gemini Flash)
+                  Generate Rangkuman AI (Gemini Flash)
                 </CardTitle>
                 <CardDescription>
                   Whisper mentranskripsikan audio terlebih dahulu. Gemini
@@ -1801,6 +1832,19 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
                 <p className="text-xs text-zinc-400 leading-relaxed">
                   {summaryData?.summary}
                 </p>
+                {isAgentAnalyzing && (
+                  <p role="status" className="text-xs text-amber-300">
+                    Rangkuman selesai. Agent AI sedang menyiapkan keputusan,
+                    follow-up, dan task untuk ditinjau.
+                  </p>
+                )}
+                {agentAnalysisError && (
+                  <p role="alert" className="text-xs text-red-300">
+                    Rangkuman tersimpan, tetapi Agent AI gagal menganalisisnya:
+                    {" "}
+                    {agentAnalysisError}
+                  </p>
+                )}
                 <div className="pt-2">
                   <div className="flex flex-wrap gap-2">
                     <Button
@@ -1810,7 +1854,7 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
                       className="bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-xs font-medium gap-1.5"
                     >
                       <FileText className="h-3.5 w-3.5" />
-                      Buka Detail Rangkuman (S-19)
+                      Buka Detail Rangkuman ()
                     </Button>
                     {generatedPdfUrl && (
                       <Button
@@ -1866,7 +1910,7 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
 
       {/* Wireframe Reference */}
       <div className="pt-2 text-[10px] text-zinc-500 flex items-center justify-between border-t border-zinc-850">
-        <span>JunAI • Meeting Recorder</span>
+        <span>MeetUs • Meeting Recorder</span>
         <span className="font-mono">Whisper → Gemini • MeetWise / PDF</span>
       </div>
     </div>

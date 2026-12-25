@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/JunAI_Logo.jpeg" alt="JunAI Logo" width="150" />
+<img src="assets/MeetUs_Logo.jpeg" alt="MeetUs Logo" width="150" />
 
 ### **Your Meeting. Your AI Agent. Everywhere.**
 
@@ -28,15 +28,15 @@ _An intelligent meeting assistant that transforms conversations into actionable 
 
 ---
 
-**JunAI** is an AI-powered Meeting Assistant and Meeting AI Agent built to capture meeting discussions, transcribe audio, generate structured executive summaries, and organize follow-up tasks and smart reminders in one unified workspace. Going beyond ordinary chat interfaces, JunAI connects directly with meeting platforms, processes multi-speaker audio pipelines, persists structured meeting documents, and dispatches real-time notifications across web and Discord channels.
+**MeetUs** is an AI-powered Meeting Assistant and Meeting AI Agent built to capture meeting discussions, transcribe audio, generate structured executive summaries, and organize follow-up tasks and smart reminders in one unified workspace. Going beyond ordinary chat interfaces, MeetUs connects directly with meeting platforms, processes multi-speaker audio pipelines, persists structured meeting documents, and dispatches real-time notifications across web and Discord channels.
 
 ---
 
-## Why Use JunAI?
+## Why Use MeetUs?
 
-Managing meeting recordings, writing manual notes, and tracking follow-up action items across teams is slow and error-prone. JunAI streamlines the entire meeting lifecycle:
+Managing meeting recordings, writing manual notes, and tracking follow-up action items across teams is slow and error-prone. MeetUs streamlines the entire meeting lifecycle:
 
-| Benefit                       | How JunAI Helps                                                                                                                                 |
+| Benefit                       | How MeetUs Helps                                                                                                                                 |
 | :---------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Smart Meeting Summaries**   | Automatically converts lengthy meeting recordings and transcripts into structured executive summaries, key discussion points, and action items. |
 | **Save Time**                 | Eliminates manual note-taking and hours spent re-listening to meeting audio by generating ready-to-share PDF and TXT reports.                   |
@@ -50,7 +50,7 @@ Managing meeting recordings, writing manual notes, and tracking follow-up action
 
 ## Supported Meeting Platforms
 
-JunAI is designed as a multi-platform meeting assistant with varying levels of integration depth depending on each platform's current implementation:
+MeetUs is designed as a multi-platform meeting assistant with varying levels of integration depth depending on each platform's current implementation:
 
 | Platform        | Integration Status | Description                                                                                                                                                                                                   |
 | :-------------- | :----------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -60,15 +60,15 @@ JunAI is designed as a multi-platform meeting assistant with varying levels of i
 
 ### Discord — Optimal Integration
 
-Discord is currently JunAI's most optimized and established meeting integration. Through `discord.js` and `@discordjs/voice`, the JunAI bot joins target guild voice channels, tracks active speakers in real time, captures per-user Opus audio streams into PCM segments (`prism-media`), merges and converts them into stereo WAV via `ffmpeg-static`, transcribes speech locally with `audio2textjs`, and generates structured summaries and PDF reports using Google Gemini.
+Discord is currently MeetUs's most optimized and established meeting integration. Through `discord.js` and `@discordjs/voice`, the MeetUs bot joins target guild voice channels, tracks active speakers in real time, captures per-user Opus audio streams into PCM segments (`prism-media`), merges and converts them into stereo WAV via `ffmpeg-static`, transcribes speech locally with `audio2textjs`, and generates structured summaries and PDF reports using Google Gemini.
 
 ### Google Meet — Quite Optimal Integration
 
-Google Meet extends JunAI's multi-platform capabilities through official Google OAuth 2.0 and `@google-apps/meet` integration. Authenticated users can connect their Google account, create Google Meet spaces directly from JunAI, list recorded Google Meet sessions, and trigger AI summarization on session transcripts. Token credentials are encrypted at rest using AES-256-GCM. _(Note: Real-time headless voice-bot capture is exclusive to Discord and is not implemented for Google Meet.)_
+Google Meet extends MeetUs's multi-platform capabilities through official Google OAuth 2.0 and `@google-apps/meet` integration. Authenticated users can connect their Google account, create Google Meet spaces directly from MeetUs, list recorded Google Meet sessions, and trigger AI summarization on session transcripts. Token credentials are encrypted at rest using AES-256-GCM. _(Note: Real-time headless voice-bot capture is exclusive to Discord and is not implemented for Google Meet.)_
 
 ### Zoom — Quite Optimal Integration
 
-Zoom is integrated into JunAI's multi-platform frontend experience, allowing teams to categorize, schedule, and track Zoom meetings alongside Discord and Google Meet sessions in the Dashboard, Recorder setup, Schedule calendar, and History views. _(Note: Automated Zoom cloud webhook and Zoom Meeting SDK audio capture are not yet implemented on the backend.)_
+Zoom is integrated into MeetUs's multi-platform frontend experience, allowing teams to categorize, schedule, and track Zoom meetings alongside Discord and Google Meet sessions in the Dashboard, Recorder setup, Schedule calendar, and History views. _(Note: Automated Zoom cloud webhook and Zoom Meeting SDK audio capture are not yet implemented on the backend.)_
 
 ### Platform Images
 
@@ -101,13 +101,13 @@ Zoom is integrated into JunAI's multi-platform frontend experience, allowing tea
 
 ---
 
-## How JunAI Works
+## How MeetUs Works
 
-1. **Authenticate & Connect Platform:** Sign in to JunAI using cookie-backed JWT authentication, then select a meeting platform (connect Discord bot to a voice channel or link Google Meet via OAuth 2.0).
+1. **Authenticate & Connect Platform:** Sign in to MeetUs using cookie-backed JWT authentication, then select a meeting platform (connect Discord bot to a voice channel or link Google Meet via OAuth 2.0).
 2. **Start or Join a Meeting:** Start a recording session on Discord or create/access a Google Meet session.
-3. **Capture & Process Audio:** For Discord meetings, JunAI captures per-speaker Opus streams, decodes them to PCM, and merges them into a unified `meeting.wav` file via FFmpeg.
+3. **Capture & Process Audio:** For Discord meetings, MeetUs captures per-speaker Opus streams, decodes them to PCM, and merges them into a unified `meeting.wav` file via FFmpeg.
 4. **Transcribe & Summarize with AI:** `audio2textjs` transcribes the audio into text locally, and Google Gemini extracts a structured JSON summary (`title`, `date`, `summary`, `keyPoints`, `actionItems`).
-5. **Persist & Export Insights:** JunAI stores the document and its history in PostgreSQL (`MeetWise` & `DocumentHistory`) and renders an executive PDF report via Puppeteer.
+5. **Persist & Export Insights:** MeetUs stores the document and its history in PostgreSQL (`MeetWise` & `DocumentHistory`) and renders an executive PDF report via Puppeteer.
 6. **Automate Follow-Ups & Reminders:** Users review summaries, manage follow-up tasks, and schedule smart reminders that trigger real-time Socket.IO and Discord notifications.
 
 ```mermaid
@@ -124,7 +124,7 @@ flowchart LR
 
 ## AI Agent Capabilities
 
-JunAI is built to act as an operational **Meeting AI Agent** rather than a passive Q&A chatbot:
+MeetUs is built to act as an operational **Meeting AI Agent** rather than a passive Q&A chatbot:
 
 - **Structured Understanding:** Processes raw meeting transcripts and user title hints into strict, schema-validated JSON (`title`, `summary`, `keyPoints`, `actionItems`) while ignoring noisy or unintelligible speech fragments.
 - **Automated Pipeline Execution:** Stopping a Discord recording automatically triggers audio finalization, local Whisper transcription, Gemini summarization, database document creation, PDF generation, and notification dispatching in one chained workflow.
@@ -185,7 +185,7 @@ JunAI is built to act as an operational **Meeting AI Agent** rather than a passi
 ## Project Structure
 
 ```text
-JunAI/
+MeetUs/
 ├── assets/                          # Platform illustrations (discord, google-meet, zoom)
 ├── backend/
 │   ├── app.js                       # Express app, Socket.IO, CORS, Discord bot & route setup
@@ -237,7 +237,7 @@ JunAI/
 
 ```bash
 git clone <YOUR_REPOSITORY_URL>
-cd JunAI
+cd MeetUs
 ```
 
 ### 2. Backend Setup
@@ -394,7 +394,7 @@ _Placeholder: Discord bot status/channel setup and Google Meet OAuth connection 
 
 ## Contributing
 
-Contributions are welcome! To contribute to JunAI:
+Contributions are welcome! To contribute to MeetUs:
 
 1. **Fork** the repository on GitHub.
 2. **Create a feature branch** from `main`:

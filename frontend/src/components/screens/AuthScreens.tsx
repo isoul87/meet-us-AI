@@ -140,13 +140,13 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
       <div className="mb-6 text-center space-y-1">
         <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs font-mono mb-1">
           <Command className="h-3.5 w-3.5 text-zinc-100" />
-          <span>JunAI Enterprise</span>
+          <span>MeetUs Enterprise</span>
         </div>
         <h1 className="text-xl font-semibold tracking-tight text-zinc-100">
           AI Meeting Assistant
         </h1>
         <p className="text-xs text-zinc-500 font-mono">
-          Discord • Zoom • Google Meet (PRD V1.0.0)
+          Discord • Zoom • Google Meet ()
         </p>
       </div>
 
@@ -167,12 +167,12 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
           </div>
         )}
 
-        {/* S-01: LOGIN */}
+        {/* LOGIN */}
         {mode === 'login' && (
           <form onSubmit={handleSubmit}>
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle className="text-base">S-01: Masuk Akun</CardTitle>
+                <CardTitle className="text-base">Masuk Akun</CardTitle>
                 <Badge variant="outline" className="text-[10px] font-mono border-zinc-800">Auth</Badge>
               </div>
               <CardDescription>
@@ -230,7 +230,7 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
                     type="button"
                     variant="outline"
                     disabled={isSubmitting}
-                    onClick={() => handleDemoLogin('LEAD')}
+                    onClick={() => handleDemoLogin('ADMIN')}
                     className="h-8 border-zinc-800 text-[11px] text-zinc-200 hover:bg-zinc-800"
                   >
                     Demo PM
@@ -254,18 +254,18 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
                 onClick={() => switchMode('register')}
                 className="text-zinc-300 font-semibold ml-1 hover:underline cursor-pointer"
               >
-                S-02 Daftar
+                Daftar
               </button>
             </CardFooter>
           </form>
         )}
 
-        {/* S-02: REGISTER */}
+        {/* REGISTER */}
         {mode === 'register' && (
           <form onSubmit={handleSubmit}>
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle className="text-base">S-02: Registrasi Akun</CardTitle>
+                <CardTitle className="text-base">Registrasi Akun</CardTitle>
                 <Badge variant="outline" className="text-[10px] font-mono border-zinc-800">Role: Guest</Badge>
               </div>
               <CardDescription>
@@ -349,12 +349,12 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
           </form>
         )}
 
-        {/* S-03: FORGOT PASSWORD */}
+        {/* FORGOT PASSWORD */}
         {mode === 'forgot' && (
           <form onSubmit={handleSubmit}>
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle className="text-base">S-03: Lupa Password</CardTitle>
+                <CardTitle className="text-base">Lupa Password</CardTitle>
                 <Badge variant="outline" className="text-[10px] font-mono border-zinc-800">Reset</Badge>
               </div>
               <CardDescription>
@@ -392,12 +392,12 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
           </form>
         )}
 
-        {/* S-04: RESET PASSWORD */}
+        {/* RESET PASSWORD */}
         {mode === 'reset' && (
           <form onSubmit={handleSubmit}>
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle className="text-base">S-04: Buat Password Baru</CardTitle>
+                <CardTitle className="text-base">Buat Password Baru</CardTitle>
                 <Badge variant="outline" className="text-[10px] font-mono border-zinc-800">Reset</Badge>
               </div>
               <CardDescription>
@@ -435,12 +435,12 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
           </form>
         )}
 
-        {/* S-05: VERIFIKASI AKUN */}
+        {/* VERIFIKASI AKUN */}
         {mode === 'verify' && (
           <form onSubmit={handleSubmit}>
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle className="text-base">S-05: Verifikasi Akun</CardTitle>
+                <CardTitle className="text-base">Verifikasi Akun</CardTitle>
                 <Badge variant="outline" className="text-[10px] font-mono border-zinc-800 text-amber-400">
                   Pending
                 </Badge>

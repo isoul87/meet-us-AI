@@ -44,7 +44,7 @@ const ensureChatSession = async ({ userId, sessionId }) => {
 
   return prisma.chatSubReminderHistory.create({
     data: {
-      title: "Asisten Pengingat & Tugas JunAI",
+      title: "Asisten Pengingat & Tugas MeetUs",
       user_id: userId,
     },
   });
@@ -130,7 +130,7 @@ const processChatPrompt = async ({ userId, prompt, sessionId = null }) => {
         try {
           const response = await ai.models.generateContent({
             model,
-            contents: `Anda asisten tugas & pengingat JunAI. Jawab singkat, ramah, langsung ke inti dalam Bahasa Indonesia memakai data workspace nyata berikut:\n${contextText}\n\nPertanyaan pengguna: "${cleanPrompt}"`,
+            contents: `Anda asisten tugas & pengingat MeetUs. Jawab singkat, ramah, langsung ke inti dalam Bahasa Indonesia memakai data workspace nyata berikut:\n${contextText}\n\nPertanyaan pengguna: "${cleanPrompt}"`,
             config: {
               tools: wantsAction
                 ? [{ functionDeclarations: chatToolDeclarations }]

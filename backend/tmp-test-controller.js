@@ -11,7 +11,7 @@ const req = {
     meetingTitle: "Brainstorming Aplikasi Cari Lomba",
   },
   file: {
-    path: "D:\\Work\\JunAI\\backend\\uploads\\meetings\\sessions\\session_1796044234040\\meeting.wav",
+    path: "D:\\Work\\MeetUs\\backend\\uploads\\meetings\\sessions\\session_1796044234040\\meeting.wav",
   },
   query: {},
   headers: {},

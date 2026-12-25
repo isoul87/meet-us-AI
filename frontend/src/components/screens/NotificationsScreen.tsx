@@ -272,12 +272,12 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
 
   return (
     <div className="max-w-3xl mx-auto space-y-5 pb-20">
-      {/* S-08: NOTIFIKASI */}
+      {/* NOTIFIKASI */}
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle>S-08: Notifikasi &amp; Peringatan</CardTitle>
+              <CardTitle>Notifikasi &amp; Peringatan</CardTitle>
               <CardDescription>
                 Pemberitahuan meeting reminder, meeting started, dan meeting ended.
               </CardDescription>
@@ -482,7 +482,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
         </DialogContent>
       </Dialog>
 
-      {/* S-46: DETAIL NOTIFIKASI MODAL */}
+      {/* DETAIL NOTIFIKASI MODAL */}
       <Dialog open={!!selectedNotif} onOpenChange={(open) => !open && setSelectedNotif(null)}>
         <DialogContent onClose={() => setSelectedNotif(null)}>
           {selectedNotif && (
