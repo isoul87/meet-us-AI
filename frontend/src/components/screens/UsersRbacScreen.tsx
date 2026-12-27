@@ -2,17 +2,16 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import {
-  UserPlus,
-  ShieldAlert,
-  ShieldCheck,
-  Search,
-  CheckCircle2,
-  XCircle,
   AlertCircle,
-  KeyRound,
-  Trash2,
+  CheckCircle2,
+  Edit2,
   RotateCw,
-  Server,
+  Search,
+  ShieldCheck,
+  Trash2,
+  UserCheck,
+  UserPlus,
+  XCircle,
 } from "lucide-react";
 import {
   Card,
@@ -40,10 +39,16 @@ import {
   DialogDescription,
   DialogFooter,
 } from "@/components/ui/dialog";
-import { mockUsers } from "@/data/mockData";
-import type { User, UserRole, AccountStatus } from "@/types";
-import { usersApi, rolesApi, ApiError, UserDto, RoleDto } from "@/services/api";
-import { canManageWorkspace, getUserRoleFromName } from "@/lib/permissions";
+import type { UserRole } from "@/types";
+import {
+  usersApi,
+  rolesApi,
+  ApiError,
+  type UserDto,
+  type RoleDto,
+  type BackendUserStatus,
+} from "@/services/api";
+import { canManageWorkspace } from "@/lib/permissions";
 
 interface UsersRbacScreenProps {
   currentRole: UserRole;
@@ -51,649 +56,777 @@ interface UsersRbacScreenProps {
   onSearchQueryChange: (query: string) => void;
 }
 
+type EmployeeTab = "all" | "pending" | "active" | "suspended";
+
+interface EmployeeFormState {
+  username: string;
+  full_name: string;
+  nickname: string;
+  email: string;
+  password: string;
+  phone_number: string;
+  role_id: string;
+  status: "ACTIVE" | "INACTIVE" | "SUSPENDED";
+}
+
+const EMPTY_FORM: EmployeeFormState = {
+  username: "",
+  full_name: "",
+  nickname: "",
+  email: "",
+  password: "",
+  phone_number: "",
+  role_id: "",
+  status: "ACTIVE",
+};
+
+const normalizeStatus = (
+  status?: BackendUserStatus,
+): "ACTIVE" | "INACTIVE" | "SUSPENDED" => {
+  const upper = String(status || "ACTIVE").toUpperCase();
+  if (upper === "INACTIVE") return "INACTIVE";
+  if (upper === "SUSPENDED") return "SUSPENDED";
+  return "ACTIVE";
+};
+
+const isPendingUser = (u: UserDto) =>
+  !u.is_verified || normalizeStatus(u.status) === "INACTIVE";
+
 export const UsersRbacScreen: React.FC<UsersRbacScreenProps> = ({
   currentRole,
   searchQuery,
   onSearchQueryChange,
 }) => {
-  const [users, setUsers] = useState<User[]>(mockUsers);
-  const [isLoading, setIsLoading] = useState(false);
-  const [isBackendConnected, setIsBackendConnected] = useState<boolean | null>(
-    null,
-  );
-  const [apiErrorMessage, setApiErrorMessage] = useState<string | null>(null);
-  const [backendRoles, setBackendRoles] = useState<RoleDto[]>([]);
+  const canManage = canManageWorkspace(currentRole);
 
-  // Modals (, , )
-  const [showAddUserModal, setShowAddUserModal] = useState(false);
-  const [showChangeRoleModal, setShowChangeRoleModal] = useState(false);
-  const [targetUserForRole, setTargetUserForRole] = useState<User | null>(null);
-  const [newSelectedRole, setNewSelectedRole] = useState<UserRole>("Employee");
-  const [showAccessDeniedModal, setShowAccessDeniedModal] = useState(false);
-  const [accessDeniedReason, setAccessDeniedReason] = useState("");
+  const [users, setUsers] = useState<UserDto[]>([]);
+  const [roles, setRoles] = useState<RoleDto[]>([]);
+  const [activeTab, setActiveTab] = useState<EmployeeTab>("all");
+  const [isLoading, setIsLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
-  // New User Form State
-  const [newName, setNewName] = useState("");
-  const [newEmail, setNewEmail] = useState("");
-  const [newPhone, setNewPhone] = useState("");
-  const [newRole, setNewRole] = useState<UserRole>("Guest");
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingUser, setEditingUser] = useState<UserDto | null>(null);
+  const [form, setForm] = useState<EmployeeFormState>(EMPTY_FORM);
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Map Backend UserDto to Frontend User model
-  const mapBackendUserToFrontend = (dto: UserDto): User => {
-    const roleName = getUserRoleFromName(dto.role?.name);
+  const [approvingUser, setApprovingUser] = useState<UserDto | null>(null);
+  const [approveRoleId, setApproveRoleId] = useState("");
 
-    return {
-      id: String(dto.id),
-      name: dto.username,
-      email: dto.email,
-      phone: dto.phone_number || "+62 812-0000-0000",
-      role: roleName,
-      status: (dto.status as AccountStatus) || "Active",
-      isVerified: dto.is_verified,
-      joinedDate: dto.created_at
-        ? new Date(dto.created_at).toLocaleDateString("id-ID")
-        : "Baru saja",
-      department: "Divisi Teknologi",
-      avatar: dto.profile_picture || undefined,
-    };
-  };
-
-  // Fetch users & roles from Backend
-  const fetchUsersFromBackend = useCallback(async () => {
+  const fetchData = useCallback(async () => {
     setIsLoading(true);
-    setApiErrorMessage(null);
-
+    setErrorMsg(null);
     try {
-      const [usersRes, rolesRes] = await Promise.allSettled([
-        usersApi.getUsers({ page: 1, limit: 50, search: searchQuery }),
+      const [usersRes, rolesRes] = await Promise.all([
+        usersApi.getUsers({ page: 1, limit: 100 }),
         rolesApi.getRoles(),
       ]);
-
-      if (rolesRes.status === "fulfilled" && rolesRes.value.data) {
-        setBackendRoles(rolesRes.value.data);
+      if (rolesRes.success && Array.isArray(rolesRes.data)) {
+        setRoles(rolesRes.data);
       }
-
-      if (
-        usersRes.status === "fulfilled" &&
-        usersRes.value.data &&
-        usersRes.value.data.length > 0
-      ) {
-        const mappedUsers = usersRes.value.data.map(mapBackendUserToFrontend);
-        setUsers(mappedUsers);
-        setIsBackendConnected(true);
-      } else {
-        // Fallback to mock data if empty or disconnected
-        setIsBackendConnected(false);
-        if (usersRes.status === "rejected") {
-          const err = usersRes.reason as ApiError;
-          setApiErrorMessage(
-            err.userMessage ||
-              "Gagal memuat data dari server backend. Menampilkan mode demo lokal.",
-          );
-        }
+      if (usersRes.success && Array.isArray(usersRes.data)) {
+        setUsers(usersRes.data);
       }
     } catch (err: any) {
-      setIsBackendConnected(false);
-      const parsedErr =
-        err instanceof ApiError ? err : new ApiError({ message: err.message });
-      setApiErrorMessage(parsedErr.userMessage);
+      const apiErr =
+        err instanceof ApiError ? err : new ApiError({ message: err?.message });
+      setErrorMsg(apiErr.userMessage || "Gagal memuat data pegawai.");
     } finally {
       setIsLoading(false);
     }
-  }, [searchQuery]);
+  }, []);
 
   useEffect(() => {
-    fetchUsersFromBackend();
-  }, [fetchUsersFromBackend]);
+    void fetchData();
+  }, [fetchData]);
+
+  const pendingUsers = users.filter(isPendingUser);
+  const activeUsers = users.filter(
+    (u) => u.is_verified && normalizeStatus(u.status) === "ACTIVE",
+  );
+  const suspendedUsers = users.filter(
+    (u) => normalizeStatus(u.status) === "SUSPENDED",
+  );
 
   const visibleUsers = users.filter((u) => {
-    if (currentRole === "Employee" && u.role === "Super Admin") {
-      return false;
-    }
-    if (currentRole === "Super Guest" && u.role === "Guest") {
-      return false;
-    }
+    const matchesTab =
+      activeTab === "all"
+        ? true
+        : activeTab === "pending"
+          ? isPendingUser(u)
+          : activeTab === "active"
+            ? u.is_verified && normalizeStatus(u.status) === "ACTIVE"
+            : normalizeStatus(u.status) === "SUSPENDED";
+
+    const q = searchQuery.trim().toLowerCase();
     const matchesSearch =
-      u.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      u.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      u.department?.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesSearch;
+      !q ||
+      u.username.toLowerCase().includes(q) ||
+      u.email.toLowerCase().includes(q) ||
+      (u.full_name || "").toLowerCase().includes(q) ||
+      (u.nickname || "").toLowerCase().includes(q);
+
+    return matchesTab && matchesSearch;
   });
 
-  const canAddUser = canManageWorkspace(currentRole);
-  const canChangeRoles = currentRole === "Super Admin";
-  const canDeleteUser = currentRole === "Super Admin";
+  const defaultEmployeeRoleId = () =>
+    roles.find((r) => r.code.toUpperCase() === "MEMBER")?.id ||
+    roles[0]?.id ||
+    "";
 
-  const handleOpenAddUser = () => {
-    if (!canAddUser) {
-      setAccessDeniedReason(
-        "Hanya Super Admin, Admin, atau Project Manager yang dapat menambahkan pengguna baru ke sistem.",
-      );
-      setShowAccessDeniedModal(true);
-      return;
-    }
+  const openCreateModal = () => {
+    setEditingUser(null);
+    setForm({
+      ...EMPTY_FORM,
+      role_id: defaultEmployeeRoleId(),
+      status: "ACTIVE",
+    });
     setFormError(null);
-    setShowAddUserModal(true);
+    setIsFormOpen(true);
   };
 
-  const handleOpenChangeRole = (user: User) => {
-    if (!canChangeRoles) {
-      setAccessDeniedReason(
-        "Sesuai PRD V1.0, hanya Super Admin yang memiliki otoritas untuk mengubah role pengguna lain.",
-      );
-      setShowAccessDeniedModal(true);
-      return;
-    }
-    setTargetUserForRole(user);
-    setNewSelectedRole(user.role);
-    setShowChangeRoleModal(true);
-  };
-
-  const handleDeleteUser = async (userId: string) => {
-    if (!canDeleteUser) {
-      setAccessDeniedReason(
-        "Hanya Super Admin yang diizinkan untuk menghapus akun pengguna.",
-      );
-      setShowAccessDeniedModal(true);
-      return;
-    }
-
-    if (userId && isBackendConnected) {
-      try {
-        await usersApi.deleteUser(userId);
-      } catch (err: any) {
-        const errorObj =
-          err instanceof ApiError
-            ? err
-            : new ApiError({ message: err.message });
-        alert(`Gagal menghapus user di backend: ${errorObj.userMessage}`);
-      }
-    }
-
-    // Optimistically update UI
-    setUsers((prev) => prev.filter((u) => u.id !== userId));
-  };
-
-  const handleSaveNewUser = async () => {
-    if (!newName.trim() || !newEmail.trim()) {
-      setFormError("Nama dan email wajib diisi.");
-      return;
-    }
-
+  const openEditModal = (user: UserDto) => {
+    setEditingUser(user);
+    setForm({
+      username: user.username || "",
+      full_name: user.full_name || "",
+      nickname: user.nickname || "",
+      email: user.email || "",
+      password: "",
+      phone_number: user.phone_number || "",
+      role_id: user.role_id || defaultEmployeeRoleId(),
+      status: normalizeStatus(user.status),
+    });
     setFormError(null);
+    setIsFormOpen(true);
+  };
+
+  const handleSaveEmployee = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormError(null);
+
+    if (!form.username.trim() || !form.email.trim()) {
+      setFormError("Username dan email wajib diisi.");
+      return;
+    }
+
+    if (!editingUser && form.password.trim().length < 6) {
+      setFormError("Password awal minimal 6 karakter.");
+      return;
+    }
+
+    if (editingUser && form.password.trim() && form.password.trim().length < 6) {
+      setFormError("Password baru minimal 6 karakter.");
+      return;
+    }
+
     setIsSubmitting(true);
-
-    // Match role id from backend or default to first available active role
-    let roleId = backendRoles[0]?.id || "";
-    const matchedRole = backendRoles.find(
-      (r) =>
-        r.name.toLowerCase() === newRole.toLowerCase() ||
-        r.code.toLowerCase() === newRole.toLowerCase(),
-    );
-    if (matchedRole) {
-      roleId = matchedRole.id;
-    }
-
     try {
-      if (isBackendConnected) {
-        const createdUserRes = await usersApi.createUser({
-          username: newName.trim(),
-          email: newEmail.trim(),
-          phone_number: newPhone.trim() || undefined,
-          role_id: roleId,
-          password_hash: "defaultpassword123", // Demo placeholder
+      if (editingUser) {
+        await usersApi.updateUser(editingUser.id, {
+          username: form.username.trim(),
+          full_name: form.full_name.trim() || undefined,
+          nickname: form.nickname.trim() || undefined,
+          email: form.email.trim(),
+          phone_number: form.phone_number.trim() || undefined,
+          role_id: form.role_id,
+          status: form.status,
+          password: form.password.trim() || undefined,
         });
-
-        if (createdUserRes.data) {
-          const newUser = mapBackendUserToFrontend(createdUserRes.data);
-          setUsers((prev) => [newUser, ...prev]);
-        }
+        setNotice(`Data pegawai "${form.username.trim()}" berhasil diperbarui.`);
       } else {
-        // Fallback local creation
-        const newUserObj: User = {
-          id: `usr-${Date.now()}`,
-          name: newName,
-          email: newEmail,
-          phone: newPhone || "+62 812-0000-0000",
-          role: newRole,
-          status: "Active",
-          isVerified: true,
-          joinedDate: "Hari Ini",
-          department: "General Staff",
-        };
-        setUsers([newUserObj, ...users]);
+        await usersApi.createUser({
+          username: form.username.trim(),
+          full_name: form.full_name.trim() || undefined,
+          nickname: form.nickname.trim() || undefined,
+          email: form.email.trim(),
+          password: form.password.trim(),
+          phone_number: form.phone_number.trim() || undefined,
+          role_id: form.role_id,
+          status: form.status,
+          is_verified: form.status === "ACTIVE",
+        });
+        setNotice(`Akun pegawai "${form.username.trim()}" berhasil dibuat.`);
       }
-
-      setShowAddUserModal(false);
-      setNewName("");
-      setNewEmail("");
-      setNewPhone("");
+      setIsFormOpen(false);
+      await fetchData();
     } catch (err: any) {
-      const errorObj =
-        err instanceof ApiError ? err : new ApiError({ message: err.message });
-      setFormError(errorObj.userMessage);
+      const apiErr =
+        err instanceof ApiError ? err : new ApiError({ message: err?.message });
+      setFormError(apiErr.userMessage || "Gagal menyimpan data pegawai.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleConfirmChangeRole = async () => {
-    if (!targetUserForRole) return;
-
-    if (targetUserForRole.id && isBackendConnected) {
-      const matchedRole = backendRoles.find(
-        (r) =>
-          r.name.toLowerCase() === newSelectedRole.toLowerCase() ||
-          r.code.toLowerCase() === newSelectedRole.toLowerCase(),
-      );
-      if (matchedRole) {
-        try {
-          await usersApi.updateUser(targetUserForRole.id, {
-            role_id: matchedRole.id,
-          });
-        } catch (err: any) {
-          console.warn(
-            "Backend update role failed, continuing optimistically:",
-            err,
-          );
-        }
-      }
-    }
-
-    setUsers((prev) =>
-      prev.map((u) =>
-        u.id === targetUserForRole.id ? { ...u, role: newSelectedRole } : u,
-      ),
-    );
-    setShowChangeRoleModal(false);
-    setTargetUserForRole(null);
+  const openApproveModal = (user: UserDto) => {
+    setApprovingUser(user);
+    setApproveRoleId(user.role_id || defaultEmployeeRoleId());
   };
 
-  const toggleAccountStatus = (userId: string) => {
-    if (!canManageWorkspace(currentRole)) {
-      setAccessDeniedReason(
-        "Hanya Super Admin atau Admin yang berhak mengubah status akun pengguna.",
-      );
-      setShowAccessDeniedModal(true);
-      return;
+  const handleConfirmApprove = async () => {
+    if (!approvingUser) return;
+    setErrorMsg(null);
+    setNotice(null);
+    setIsSubmitting(true);
+    try {
+      await usersApi.approveUser(approvingUser.id, {
+        role_id: approveRoleId || undefined,
+      });
+      setNotice(`Akun "${approvingUser.username}" disetujui dan sudah aktif.`);
+      setApprovingUser(null);
+      await fetchData();
+    } catch (err: any) {
+      const apiErr =
+        err instanceof ApiError ? err : new ApiError({ message: err?.message });
+      setErrorMsg(apiErr.userMessage || "Gagal menyetujui akun pegawai.");
+    } finally {
+      setIsSubmitting(false);
     }
-    setUsers((prev) =>
-      prev.map((u) => {
-        if (u.id === userId) {
-          const nextStatus: AccountStatus =
-            u.status === "Active" ? "Suspended" : "Active";
-          return { ...u, status: nextStatus };
-        }
-        return u;
-      }),
-    );
+  };
+
+  const handleToggleStatus = async (user: UserDto) => {
+    if (!canManage || isPendingUser(user)) return;
+    const nextStatus =
+      normalizeStatus(user.status) === "ACTIVE" ? "SUSPENDED" : "ACTIVE";
+    setErrorMsg(null);
+    setNotice(null);
+    try {
+      await usersApi.updateUser(user.id, { status: nextStatus });
+      setNotice(
+        `Status akun "${user.username}" diubah ke ${nextStatus === "ACTIVE" ? "Aktif" : "Nonaktif"}.`,
+      );
+      await fetchData();
+    } catch (err: any) {
+      const apiErr =
+        err instanceof ApiError ? err : new ApiError({ message: err?.message });
+      setErrorMsg(apiErr.userMessage || "Gagal mengubah status akun.");
+    }
+  };
+
+  const handleDeleteUser = async (user: UserDto, isReject = false) => {
+    const promptText = isReject
+      ? `Tolak dan hapus pendaftaran "${user.username}"?`
+      : `Hapus akun pegawai "${user.username}" dari workspace?`;
+    if (!window.confirm(promptText)) return;
+
+    setErrorMsg(null);
+    setNotice(null);
+    try {
+      await usersApi.deleteUser(user.id);
+      setNotice(
+        isReject
+          ? `Pendaftaran "${user.username}" ditolak dan dihapus.`
+          : `Akun pegawai "${user.username}" berhasil dihapus.`,
+      );
+      await fetchData();
+    } catch (err: any) {
+      const apiErr =
+        err instanceof ApiError ? err : new ApiError({ message: err?.message });
+      setErrorMsg(apiErr.userMessage || "Gagal menghapus akun pegawai.");
+    }
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-5 pb-20">
-      {/* RBAC Banner indicator */}
-      <div className="p-3.5 rounded-lg bg-zinc-950 border border-zinc-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-xs">
+    <div className="mx-auto max-w-6xl space-y-5 pb-20">
+      <div className="flex flex-col gap-2.5 rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 text-xs sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 text-zinc-300" />
           <span className="text-zinc-300">
-            Mode Otorisasi:{" "}
+            Otorisasi aktif:{" "}
             <strong className="text-zinc-100">{currentRole}</strong>
           </span>
         </div>
-        <div className="text-zinc-500 font-mono text-[11px]">
-          {currentRole === "Employee" && (
-            <span>PRD: Akun Super Admin disembunyikan dari Employee</span>
-          )}
-          {currentRole === "Guest" && <span>PRD: Read-only access</span>}
-          {currentRole === "Super Admin" && <span>Full RBAC Control</span>}
+        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-zinc-400">
+          <span>Aktif: {activeUsers.length}</span>
+          <span
+            className={pendingUsers.length > 0 ? "text-amber-300" : ""}
+          >
+            Menunggu Approval: {pendingUsers.length}
+          </span>
+          <span>Nonaktif: {suspendedUsers.length}</span>
         </div>
       </div>
 
-      {/* DAFTAR PENGGUNA */}
       <Card>
-        <CardHeader>
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <CardHeader className="space-y-3 border-b border-zinc-800 pb-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <div className="flex items-center gap-2">
-                <CardTitle>Manajemen Pengguna &amp; RBAC</CardTitle>
-                {isBackendConnected === true && (
-                  <Badge
-                    variant="outline"
-                    className="text-emerald-400 border-emerald-800 text-[10px] gap-1 py-0 h-5"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    Backend Connected
-                  </Badge>
-                )}
-                {isBackendConnected === false && (
-                  <Badge
-                    variant="outline"
-                    className="text-amber-400 border-amber-800 text-[10px] gap-1 py-0 h-5"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                    Offline Demo Mode
-                  </Badge>
-                )}
-              </div>
-              <CardDescription>
-                Daftar anggota tim, role hierarki, dan status verifikasi akun.
+              <CardTitle className="text-sm">
+                Manajemen Pegawai &amp; Approval Akun
+              </CardTitle>
+              <CardDescription className="mt-1">
+                Tambah akun pegawai langsung dari admin atau setujui pendaftaran mandiri sebelum digunakan sebagai penanggung jawab.
               </CardDescription>
             </div>
-
             <div className="flex items-center gap-2">
               <Button
+                type="button"
                 variant="outline"
                 size="sm"
-                onClick={fetchUsersFromBackend}
+                onClick={() => void fetchData()}
                 disabled={isLoading}
-                className="text-xs h-8 px-2.5 gap-1.5"
-                title="Sinkronkan ulang dengan database backend"
+                className="h-8 gap-1.5 px-2.5 text-xs"
               >
                 <RotateCw
                   className={`h-3 w-3 ${isLoading ? "animate-spin" : ""}`}
                 />
                 Refresh
               </Button>
-
-              <Button
-                onClick={handleOpenAddUser}
-                size="sm"
-                className="bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-xs font-medium gap-1.5 shadow-xs h-8"
-              >
-                <UserPlus className="h-3.5 w-3.5" /> Tambah Pengguna
-              </Button>
+              {canManage && (
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={openCreateModal}
+                  className="h-8 gap-1.5 bg-zinc-50 text-xs font-medium text-zinc-950 hover:bg-zinc-200"
+                >
+                  <UserPlus className="h-3.5 w-3.5" />
+                  Tambah Pegawai
+                </Button>
+              )}
             </div>
           </div>
 
-          {apiErrorMessage && (
-            <div className="mt-2 p-2.5 rounded-md bg-amber-950/30 border border-amber-800/40 text-xs text-amber-200 flex items-center gap-2">
-              <AlertCircle className="h-4 w-4 shrink-0 text-amber-400" />
-              <span>{apiErrorMessage}</span>
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex gap-1 overflow-x-auto rounded-md border border-zinc-800 bg-zinc-900 p-1 text-xs">
+              {[
+                { id: "all" as EmployeeTab, label: `Semua • ${users.length}` },
+                {
+                  id: "pending" as EmployeeTab,
+                  label: `Menunggu Approval • ${pendingUsers.length}`,
+                },
+                {
+                  id: "active" as EmployeeTab,
+                  label: `Aktif • ${activeUsers.length}`,
+                },
+                {
+                  id: "suspended" as EmployeeTab,
+                  label: `Nonaktif • ${suspendedUsers.length}`,
+                },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`shrink-0 rounded px-2.5 py-1 text-[11px] transition-colors cursor-pointer ${
+                    activeTab === tab.id
+                      ? "bg-zinc-800 font-semibold text-zinc-100"
+                      : "text-zinc-400 hover:text-zinc-200"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="w-full sm:w-72">
+              <Input
+                icon={<Search className="h-3.5 w-3.5" />}
+                placeholder="Cari nama, username, atau email..."
+                value={searchQuery}
+                onChange={(e) => onSearchQueryChange(e.target.value)}
+                className="h-8 text-xs"
+              />
+            </div>
+          </div>
+
+          {(errorMsg || notice) && (
+            <div
+              role={errorMsg ? "alert" : "status"}
+              className={`flex items-center gap-2 rounded-md border px-3 py-2 text-xs ${
+                errorMsg
+                  ? "border-red-900 bg-red-950/40 text-red-200"
+                  : "border-emerald-900 bg-emerald-950/30 text-emerald-200"
+              }`}
+            >
+              {errorMsg ? (
+                <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
+              ) : (
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+              )}
+              <span>{errorMsg || notice}</span>
             </div>
           )}
-
-          <div className="pt-2">
-            <Input
-              icon={<Search className="h-3.5 w-3.5" />}
-              placeholder="Cari pengguna berdasarkan nama, email, atau divisi..."
-              value={searchQuery}
-              onChange={(e) => onSearchQueryChange(e.target.value)}
-            />
-          </div>
         </CardHeader>
 
         <CardContent className="p-0">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Nama Pengguna</TableHead>
-                <TableHead>Role Hak Akses</TableHead>
-                <TableHead>Status ()</TableHead>
-                <TableHead>Verifikasi ()</TableHead>
-                <TableHead className="text-right">Aksi RBAC</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {visibleUsers.map((u) => (
-                <TableRow key={u.id}>
-                  <TableCell>
-                    <div className="font-medium text-xs text-zinc-200">
-                      {u.name}
-                    </div>
-                    <span className="text-[11px] text-zinc-500 font-mono">
-                      {u.email} • {u.department || "Staff"}
-                    </span>
-                  </TableCell>
-                  <TableCell>
-                    <Badge
-                      variant="outline"
-                      className="text-[10px] font-mono border-zinc-800 text-zinc-300"
-                    >
-                      {u.role}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <button
-                      onClick={() => toggleAccountStatus(u.id)}
-                      className="cursor-pointer"
-                      title="Klik untuk ubah status (Super Admin / Admin)"
-                    >
-                      <Badge
-                        variant={
-                          u.status === "Active"
-                            ? "success"
-                            : u.status === "Suspended"
-                              ? "destructive"
-                              : "secondary"
-                        }
-                        className="text-[10px] font-mono"
-                      >
-                        {u.status === "Active" && (
-                          <CheckCircle2 className="h-2.5 w-2.5 mr-1" />
-                        )}
-                        {u.status === "Suspended" && (
-                          <XCircle className="h-2.5 w-2.5 mr-1" />
-                        )}
-                        {u.status}
-                      </Badge>
-                    </button>
-                  </TableCell>
-                  <TableCell>
-                    {u.isVerified ? (
-                      <span className="text-emerald-400 text-xs flex items-center gap-1 font-mono">
-                        <CheckCircle2 className="h-3 w-3" /> Verified
-                      </span>
-                    ) : (
-                      <span className="text-amber-400 text-xs flex items-center gap-1 font-mono">
-                        <AlertCircle className="h-3 w-3" /> Pending
-                      </span>
-                    )}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex items-center justify-end gap-1.5">
-                      <Button
-                        onClick={() => handleOpenChangeRole(u)}
-                        size="sm"
-                        variant="secondary"
-                        className="text-[10px] h-6 px-2 font-medium"
-                        title="Ubah Role"
-                      >
-                        <KeyRound className="h-3 w-3 mr-1" /> Ubah Role
-                      </Button>
-                      {canDeleteUser && u.role !== "Super Admin" && (
-                        <button
-                          onClick={() => handleDeleteUser(u.id)}
-                          className="p-1 rounded text-zinc-500 hover:text-red-400 hover:bg-zinc-900"
-                          title="Hapus Akun (Super Admin)"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
-                      )}
-                    </div>
-                  </TableCell>
+          {isLoading && users.length === 0 ? (
+            <p className="py-12 text-center text-xs text-zinc-500">
+              Memuat data pegawai...
+            </p>
+          ) : visibleUsers.length === 0 ? (
+            <p className="py-12 text-center text-xs text-zinc-500">
+              Tidak ada pegawai pada filter ini.
+            </p>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Pegawai &amp; Email</TableHead>
+                  <TableHead>Kontak</TableHead>
+                  <TableHead>Role</TableHead>
+                  <TableHead>Status Akun</TableHead>
+                  <TableHead className="text-right">Aksi</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHeader>
+              <TableBody>
+                {visibleUsers.map((u) => {
+                  const pending = isPendingUser(u);
+                  const status = normalizeStatus(u.status);
+                  return (
+                    <TableRow key={u.id}>
+                      <TableCell>
+                        <div className="text-xs font-medium text-zinc-100">
+                          {u.full_name || u.username}
+                          {u.nickname && u.nickname !== u.full_name && (
+                            <span className="ml-1.5 text-[10px] font-normal text-zinc-500">
+                              • {u.nickname}
+                            </span>
+                          )}
+                        </div>
+                        <div className="font-mono text-[11px] text-zinc-500">
+                          @{u.username} • {u.email}
+                        </div>
+                      </TableCell>
+                      <TableCell className="font-mono text-[11px] text-zinc-400">
+                        <div>{u.phone_number || "-"}</div>
+                      </TableCell>
+                      <TableCell>
+                        <Badge
+                          variant="outline"
+                          className="border-zinc-800 font-mono text-[10px] text-zinc-300"
+                        >
+                          {u.role?.name || u.role?.code || "-"}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>
+                        {pending ? (
+                          <Badge
+                            variant="outline"
+                            className="border-amber-800 bg-amber-950/40 font-mono text-[10px] text-amber-300"
+                          >
+                            Menunggu Approval
+                          </Badge>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => void handleToggleStatus(u)}
+                            disabled={!canManage}
+                            className="cursor-pointer disabled:cursor-default"
+                            title="Klik untuk aktifkan atau nonaktifkan akun"
+                          >
+                            <Badge
+                              variant={
+                                status === "ACTIVE" ? "success" : "destructive"
+                              }
+                              className="font-mono text-[10px]"
+                            >
+                              {status === "ACTIVE" ? (
+                                <CheckCircle2 className="mr-1 h-2.5 w-2.5" />
+                              ) : (
+                                <XCircle className="mr-1 h-2.5 w-2.5" />
+                              )}
+                              {status === "ACTIVE" ? "Aktif" : "Nonaktif"}
+                            </Badge>
+                          </button>
+                        )}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        {canManage && (
+                          <div className="flex items-center justify-end gap-1.5">
+                            {pending ? (
+                              <>
+                                <Button
+                                  type="button"
+                                  size="sm"
+                                  onClick={() => openApproveModal(u)}
+                                  className="h-7 gap-1 bg-zinc-50 px-2.5 text-[11px] font-medium text-zinc-950 hover:bg-zinc-200"
+                                >
+                                  <UserCheck className="h-3 w-3" />
+                                  Setujui
+                                </Button>
+                                <Button
+                                  type="button"
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => void handleDeleteUser(u, true)}
+                                  className="h-7 border-red-900/70 px-2 text-[11px] text-red-300 hover:bg-red-950/40"
+                                >
+                                  Tolak
+                                </Button>
+                              </>
+                            ) : (
+                              <>
+                                <Button
+                                  type="button"
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => openEditModal(u)}
+                                  className="h-7 gap-1 border-zinc-700 px-2 text-[11px] text-zinc-200"
+                                >
+                                  <Edit2 className="h-3 w-3" />
+                                  Edit
+                                </Button>
+                                <button
+                                  type="button"
+                                  onClick={() => void handleDeleteUser(u, false)}
+                                  className="rounded p-1.5 text-zinc-500 hover:bg-zinc-900 hover:text-red-400 cursor-pointer"
+                                  title="Hapus akun pegawai"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" />
+                                </button>
+                              </>
+                            )}
+                          </div>
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          )}
         </CardContent>
       </Card>
 
-      {/* TAMBAH PENGGUNA MODAL */}
-      <Dialog open={showAddUserModal} onOpenChange={setShowAddUserModal}>
-        <DialogContent onClose={() => setShowAddUserModal(false)}>
-          <DialogHeader>
-            <DialogTitle>Tambah Pengguna Baru</DialogTitle>
-            <DialogDescription>
-              Undang anggota atau partner ke MeetUs Workspace sesuai batasan
-              kewenangan.
-            </DialogDescription>
-          </DialogHeader>
+      {/* Modal Tambah / Edit Pegawai */}
+      <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+        <DialogContent onClose={() => setIsFormOpen(false)}>
+          <form onSubmit={handleSaveEmployee}>
+            <DialogHeader>
+              <DialogTitle>
+                {editingUser ? "Edit Data Pegawai" : "Tambah Akun Pegawai"}
+              </DialogTitle>
+              <DialogDescription>
+                {editingUser
+                  ? "Perbarui profil, email, role, atau status akun pegawai."
+                  : "Buat akun pegawai baru yang langsung aktif dan dapat dipilih sebagai penanggung jawab."}
+              </DialogDescription>
+            </DialogHeader>
 
-          <div className="space-y-3 my-2 text-xs">
-            {formError && (
-              <div className="p-2.5 rounded-md bg-red-950/40 border border-red-800/50 text-red-200 text-xs flex items-center gap-2">
-                <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
-                <span>{formError}</span>
+            <div className="my-3 space-y-3 text-xs">
+              {formError && (
+                <div className="flex items-center gap-2 rounded-md border border-red-800/50 bg-red-950/40 p-2.5 text-red-200">
+                  <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
+                  <span>{formError}</span>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="space-y-1">
+                  <label className="font-medium text-zinc-300">Username</label>
+                  <Input
+                    required
+                    placeholder="Contoh: dimasp"
+                    value={form.username}
+                    onChange={(e) =>
+                      setForm((prev) => ({ ...prev, username: e.target.value }))
+                    }
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="font-medium text-zinc-300">
+                    Nama Panggilan
+                  </label>
+                  <Input
+                    placeholder="Contoh: Dimas"
+                    value={form.nickname}
+                    onChange={(e) =>
+                      setForm((prev) => ({ ...prev, nickname: e.target.value }))
+                    }
+                  />
+                </div>
               </div>
-            )}
 
-            <div className="space-y-1">
-              <label className="font-medium text-zinc-300">Nama Lengkap</label>
-              <Input
-                placeholder="Contoh: Dimas Pratama"
-                value={newName}
-                onChange={(e) => setNewName(e.target.value)}
-              />
+              <div className="space-y-1">
+                <label className="font-medium text-zinc-300">Nama Lengkap</label>
+                <Input
+                  placeholder="Contoh: Dimas Pratama"
+                  value={form.full_name}
+                  onChange={(e) =>
+                    setForm((prev) => ({ ...prev, full_name: e.target.value }))
+                  }
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label className="font-medium text-zinc-300">Email Kerja</label>
+                <Input
+                  required
+                  type="email"
+                  placeholder="nama@perusahaan.com"
+                  value={form.email}
+                  onChange={(e) =>
+                    setForm((prev) => ({ ...prev, email: e.target.value }))
+                  }
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label className="font-medium text-zinc-300">
+                  {editingUser
+                    ? "Password Baru — kosongkan jika tidak diubah"
+                    : "Password Awal"}
+                </label>
+                <Input
+                  type="password"
+                  required={!editingUser}
+                  placeholder="Minimal 6 karakter"
+                  value={form.password}
+                  onChange={(e) =>
+                    setForm((prev) => ({ ...prev, password: e.target.value }))
+                  }
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label className="font-medium text-zinc-300">
+                  Nomor Telepon
+                </label>
+                <Input
+                  placeholder="+62 812-xxxx-xxxx"
+                  value={form.phone_number}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      phone_number: e.target.value,
+                    }))
+                  }
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="space-y-1">
+                  <label className="font-medium text-zinc-300">Role</label>
+                  <select
+                    value={form.role_id}
+                    onChange={(e) =>
+                      setForm((prev) => ({ ...prev, role_id: e.target.value }))
+                    }
+                    className="h-9 w-full rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-xs text-zinc-200 focus:outline-none"
+                  >
+                    {roles.map((role) => (
+                      <option key={role.id} value={role.id}>
+                        {role.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="space-y-1">
+                  <label className="font-medium text-zinc-300">Status</label>
+                  <select
+                    value={form.status}
+                    onChange={(e) =>
+                      setForm((prev) => ({
+                        ...prev,
+                        status: e.target.value as
+                          | "ACTIVE"
+                          | "INACTIVE"
+                          | "SUSPENDED",
+                      }))
+                    }
+                    className="h-9 w-full rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-xs text-zinc-200 focus:outline-none"
+                  >
+                    <option value="ACTIVE">Aktif</option>
+                    <option value="INACTIVE">Menunggu Approval</option>
+                    <option value="SUSPENDED">Nonaktif</option>
+                  </select>
+                </div>
+              </div>
             </div>
 
-            <div className="space-y-1">
-              <label className="font-medium text-zinc-300">Email Kerja</label>
-              <Input
-                placeholder="email@perusahaan.com"
-                type="email"
-                value={newEmail}
-                onChange={(e) => setNewEmail(e.target.value)}
-              />
-            </div>
-
-            <div className="space-y-1">
-              <label className="font-medium text-zinc-300">Nomor Telepon</label>
-              <Input
-                placeholder="+62 812-xxxx-xxxx"
-                value={newPhone}
-                onChange={(e) => setNewPhone(e.target.value)}
-              />
-            </div>
-
-            <div className="space-y-1">
-              <label className="font-medium text-zinc-300">Role Awal</label>
-              <select
-                value={newRole}
-                onChange={(e) => setNewRole(e.target.value as UserRole)}
-                className="w-full h-8 rounded-md border border-zinc-800 bg-zinc-900 px-2 text-xs text-zinc-200 focus:outline-none"
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setIsFormOpen(false)}
               >
-                <option value="Guest">Guest (Default Register)</option>
-                <option value="Super Guest">Super Guest (30-day Trial)</option>
-                <option value="Employee">Employee</option>
-                {currentRole === "Super Admin" && (
-                  <option value="Admin / Project Manager">
-                    Admin / Project Manager
-                  </option>
-                )}
-              </select>
-            </div>
-          </div>
-
-          <DialogFooter>
-            <Button
-              variant="outline"
-              onClick={() => setShowAddUserModal(false)}
-            >
-              Batal
-            </Button>
-            <Button
-              onClick={handleSaveNewUser}
-              className="bg-zinc-50 hover:bg-zinc-200 text-zinc-950 font-medium"
-            >
-              Unduh / Tambah Pengguna
-            </Button>
-          </DialogFooter>
+                Batal
+              </Button>
+              <Button
+                type="submit"
+                disabled={isSubmitting}
+                className="bg-zinc-50 font-medium text-zinc-950 hover:bg-zinc-200"
+              >
+                {isSubmitting
+                  ? "Menyimpan..."
+                  : editingUser
+                    ? "Simpan Perubahan"
+                    : "Buat Akun Pegawai"}
+              </Button>
+            </DialogFooter>
+          </form>
         </DialogContent>
       </Dialog>
 
-      {/* UBAH ROLE MODAL */}
-      <Dialog open={showChangeRoleModal} onOpenChange={setShowChangeRoleModal}>
-        <DialogContent onClose={() => setShowChangeRoleModal(false)}>
+      {/* Modal Persetujuan Akun */}
+      <Dialog
+        open={Boolean(approvingUser)}
+        onOpenChange={(open) => {
+          if (!open) setApprovingUser(null);
+        }}
+      >
+        <DialogContent onClose={() => setApprovingUser(null)}>
           <DialogHeader>
-            <DialogTitle>Ubah Role &amp; Otorisasi Pengguna</DialogTitle>
+            <DialogTitle>Setujui Akun Pegawai</DialogTitle>
             <DialogDescription>
-              Ubah hak akses {targetUserForRole?.name} sesuai matriks RBAC
-              MeetUs.
+              Aktifkan akun hasil pendaftaran mandiri agar pengguna dapat masuk dan menjadi penanggung jawab tugas.
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-3 my-2 text-xs">
-            <div className="p-3 bg-zinc-900 rounded-lg border border-zinc-800 text-zinc-300">
-              <span className="font-medium text-zinc-200">
-                Pengguna: {targetUserForRole?.name} ({targetUserForRole?.email})
-              </span>
-              <p className="text-zinc-500 mt-0.5 font-mono text-[11px]">
-                Role saat ini: {targetUserForRole?.role}
-              </p>
+          <div className="my-3 space-y-3 text-xs">
+            <div className="rounded-lg border border-zinc-800 bg-zinc-900 p-3 text-zinc-300">
+              <div className="font-semibold text-zinc-100">
+                {approvingUser?.full_name || approvingUser?.username}
+              </div>
+              <div className="mt-0.5 font-mono text-[11px] text-zinc-400">
+                @{approvingUser?.username} • {approvingUser?.email}
+              </div>
             </div>
 
             <div className="space-y-1">
               <label className="font-medium text-zinc-300">
-                Pilih Role Baru
+                Tetapkan Role Akun
               </label>
               <select
-                value={newSelectedRole}
-                onChange={(e) => setNewSelectedRole(e.target.value as UserRole)}
-                className="w-full h-8 rounded-md border border-zinc-800 bg-zinc-900 px-2 text-xs text-zinc-200 focus:outline-none"
+                value={approveRoleId}
+                onChange={(e) => setApproveRoleId(e.target.value)}
+                className="h-9 w-full rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-xs text-zinc-200 focus:outline-none"
               >
-                <option value="Super Admin">Super Admin</option>
-                <option value="Admin / Project Manager">
-                  Admin / Project Manager
-                </option>
-                <option value="Employee">Employee</option>
-                <option value="Guest">Guest</option>
-                <option value="Super Guest">Super Guest</option>
+                {roles.map((role) => (
+                  <option key={role.id} value={role.id}>
+                    {role.name}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
 
           <DialogFooter>
             <Button
+              type="button"
               variant="outline"
-              onClick={() => setShowChangeRoleModal(false)}
+              onClick={() => setApprovingUser(null)}
             >
               Batal
             </Button>
             <Button
-              onClick={handleConfirmChangeRole}
-              className="bg-zinc-50 hover:bg-zinc-200 text-zinc-950 font-medium"
+              type="button"
+              disabled={isSubmitting}
+              onClick={() => void handleConfirmApprove()}
+              className="bg-zinc-50 font-medium text-zinc-950 hover:bg-zinc-200"
             >
-              Simpan Perubahan Role
+              {isSubmitting ? "Memproses..." : "Setujui & Aktifkan"}
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
-      {/* AKSES DITOLAK / RBAC MODAL (403 Simulation) */}
-      <Dialog
-        open={showAccessDeniedModal}
-        onOpenChange={setShowAccessDeniedModal}
-      >
-        <DialogContent onClose={() => setShowAccessDeniedModal(false)}>
-          <div className="p-2 text-center space-y-3">
-            <div className="w-10 h-10 rounded-full bg-red-950/60 text-red-400 border border-red-800/60 flex items-center justify-center mx-auto">
-              <ShieldAlert className="h-5 w-5" />
-            </div>
-            <h3 className="text-sm font-semibold text-zinc-100">
-              Akses Ditolak / RBAC
-            </h3>
-            <p className="text-xs text-zinc-400 leading-relaxed max-w-sm mx-auto">
-              {accessDeniedReason ||
-                "Anda tidak memiliki hak otorisasi yang cukup untuk mengeksekusi tindakan ini."}
-            </p>
-            <div className="pt-2">
-              <Button
-                onClick={() => setShowAccessDeniedModal(false)}
-                className="bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-xs font-medium px-4"
-              >
-                Mengerti
-              </Button>
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {/* Wireframe Reference */}
-      <div className="pt-2 text-[10px] text-zinc-500 flex items-center justify-between border-t border-zinc-850">
+      <div className="flex items-center justify-between border-t border-zinc-850 pt-2 text-[10px] text-zinc-500">
         <span>MeetUs • Pengguna &amp; RBAC</span>
-        <span className="font-mono">Role Isolation Protected</span>
+        <span className="font-mono">Admin Approval Enabled</span>
       </div>
     </div>
   );

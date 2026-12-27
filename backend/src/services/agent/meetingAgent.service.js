@@ -79,7 +79,6 @@ const matchWorkspaceMember = (members, queryName) => {
 
   for (const user of members) {
     const fields = [
-      { key: "discord_id", val: user.discord_id, weight: 0.99 },
       { key: "full_name", val: user.full_name, weight: 0.96 },
       { key: "nickname", val: user.nickname, weight: 0.92 },
       { key: "username", val: user.username, weight: 0.9 },
@@ -127,7 +126,6 @@ const matchWorkspaceMember = (members, queryName) => {
       username: bestUser.username,
       full_name: bestUser.full_name,
       nickname: bestUser.nickname,
-      discord_id: bestUser.discord_id,
     },
     confidence_score: bestScore,
     match_reason: bestReason,
@@ -769,7 +767,6 @@ const runPostMeetingAgent = async ({
       username: true,
       full_name: true,
       nickname: true,
-      discord_id: true,
       email: true,
       role: { select: { code: true, name: true } },
     },

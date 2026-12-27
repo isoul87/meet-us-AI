@@ -52,6 +52,16 @@ export const createUsersApi = (client: FetchApiClient = apiClient) => ({
    * Soft delete user
    * DELETE /api/v1/users/:id
    */
+  approveUser: (
+    id: string | number,
+    data?: { role_id?: string },
+  ): Promise<ApiResponse<UserDto>> => {
+    return client.patch<ApiResponse<UserDto>>(
+      `/api/v1/users/${id}/approve`,
+      data,
+    );
+  },
+
   deleteUser: (id: string | number): Promise<ApiResponse<null>> => {
     return client.delete<ApiResponse<null>>(`/api/v1/users/${id}`);
   },

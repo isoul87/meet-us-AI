@@ -83,25 +83,25 @@ const buildSummarizeGuideline = ({
   titleHint,
   transcriptionText,
 }) => `
-Anda adalah notulen rapat profesional. Analisis transkrip teks rapat berikut dan buat notulensi dalam Bahasa Indonesia berdasarkan HANYA informasi yang jelas dari transkrip tersebut.
+Anda adalah notulen rapat profesional. Analisis transkrip teks rapat berikut dan buat notulensi dalam Bahasa Indonesia berdasarkan HANYA informasi yang benar-benar tertulis di transkrip.
 
 Tanggal hari ini: ${meetingDate}.
 ${
   titleHint
-    ? `Judul yang diinput pengguna: "${titleHint}". Gunakan sebagai petunjuk, tetapi jika isi transkrip tidak sesuai dengan judul tersebut, buat judul baru yang benar-benar mencerminkan isi transkrip.`
+    ? `Petunjuk judul dari pengguna: "${titleHint}". Gunakan hanya bila selaras dengan transkrip. Jangan memakai judul ini untuk menambah atau mengarang isi yang tidak ada di transkrip.`
     : ""
 }
 
 Aturan wajib:
-- Jangan mengarang topik, nama, angka, tanggal, keputusan, atau tugas yang tidak disebutkan dalam transkrip.
-- Jika ada kata, frasa, atau kalimat yang tidak jelas, rancu, terpotong, atau tidak masuk akal akibat kesalahan pengenalan suara (speech-to-text), ABAIKAN saja dan JANGAN mencantumkannya ke dalam rangkuman, poin utama, maupun action items, agar rangkuman tidak membingungkan.
-- "title" harus judul spesifik yang mencerminkan topik utama yang benar-benar dibahas, maksimal 10 kata. Jangan gunakan judul generik seperti "Rapat Koordinasi" jika topiknya jelas.
-- "summary" berisi 2-3 paragraf yang merangkum inti pembahasan secara jelas dan koheren, bukan menyalin transkrip mentah.
-- "keyPoints" berisi 3-7 topik nyata yang dibahas beserta penjelasannya (abaikan bagian transkrip yang tidak jelas).
-- "actionItems" hanya diisi jika tugas/tindak lanjut benar-benar dibahas dengan jelas. Jika tidak ada, gunakan array kosong.
-- Assignee yang tidak disebutkan: "Belum ditentukan". Deadline yang tidak disebutkan: "-". Status hanya boleh "To Do", "In Progress", atau "Done"; jangan menandai "Done" kecuali transkrip menyatakan tugas sudah selesai.
-- Jika tanggal rapat tidak disebutkan, gunakan tanggal hari ini (${meetingDate}).
-- Kembalikan HANYA JSON yang sesuai skema, tanpa markdown atau teks tambahan.
+- Dilarang mengarang topik, nama, angka, tanggal, keputusan, atau tugas yang tidak tertulis dalam transkrip.
+- Abaikan kata yang terpotong atau tidak masuk akal akibat kesalahan pengenalan suara.
+- "title" maksimal 10 kata dan harus mencerminkan isi nyata transkrip.
+- "summary" menyesuaikan panjang transkrip: cukup 1 sampai 2 kalimat jika rekaman singkat, atau 2 sampai 3 paragraf jika transkrip panjang.
+- "keyPoints" hanya berisi poin nyata dari transkrip. Untuk rekaman singkat cukup 1 poin atau array kosong.
+- "actionItems" diisi hanya jika tugas atau tindak lanjut disebutkan jelas. Jika tidak ada, gunakan array kosong.
+- Assignee yang tidak disebutkan: "Belum ditentukan". Deadline yang tidak disebutkan: "-". Status hanya boleh "To Do", "In Progress", atau "Done".
+- Jika tanggal rapat tidak disebutkan, gunakan tanggal hari ini: ${meetingDate}.
+- Kembalikan HANYA JSON sesuai skema tanpa markdown.
 
 Transkrip Rapat:
 """
@@ -277,24 +277,15 @@ const getAudioMimeType = (audioPath) => {
   return mimeByExt[ext] || "audio/webm";
 };
 
-const summarizeAudioDirectlyWithGemini = async ({ audioPath, titleHint }) => {
+const transcribeAudioVerbatimWithGemini = async (audioPath) => {
   const ai = getAiClient();
   const models = getModelCandidates();
-  const meetingDate = formatMeetingDate();
   const audioBuffer = await fs.promises.readFile(audioPath);
   const base64Audio = audioBuffer.toString("base64");
   const mimeType = getAudioMimeType(audioPath);
 
-  const audioGuideline = `Anda adalah notulen rapat profesional. Dengarkan audio rapat berikut lalu kembalikan JSON murni sesuai skema dengan field: title, date, summary, keyPoints, actionItems.
-Tanggal hari ini: ${meetingDate}.
-${titleHint ? `Petunjuk judul: "${titleHint}".` : ""}
-Aturan wajib:
-- Gunakan Bahasa Indonesia yang jelas dan jangan mengarang informasi yang tidak terdengar.
-- "title" maksimal 10 kata yang mencerminkan isi pembahasan.
-- "summary" berisi 2-3 paragraf inti pembahasan.
-- "keyPoints" berisi 3-7 topik pembahasan.
-- "actionItems" berisi tugas nyata dari rekaman atau array kosong jika tidak ada.
-- Kembalikan HANYA JSON sesuai skema tanpa markdown.`;
+  const transcribePrompt =
+    "Transkripsikan ucapan pada audio berikut apa adanya dalam Bahasa Indonesia. Tulis hanya kata yang benar-benar terdengar tanpa menambah ringkasan, judul, atau kalimat sendiri. Jika tidak ada ucapan manusia yang jelas, kembalikan string kosong.";
 
   const failures = [];
   let lastStatus = null;
@@ -307,7 +298,7 @@ Aturan wajib:
           {
             role: "user",
             parts: [
-              { text: audioGuideline },
+              { text: transcribePrompt },
               {
                 inlineData: {
                   mimeType,
@@ -318,38 +309,49 @@ Aturan wajib:
           },
         ],
         config: {
-          responseMimeType: "application/json",
-          responseSchema: summaryJsonSchema,
+          temperature: 0,
         },
       });
 
-      const parsed = parseSummaryJson(String(response.text || "").trim());
-      const data = normalizeSummary(parsed, { meetingDate, titleHint });
-
-      return {
-        data,
-        rawText: JSON.stringify(data, null, 2),
-        model,
-        transcriptionText: data.summary,
-      };
+      const transcript = String(response.text || "").trim();
+      console.log(`[Gemini Transcribe] model: ${model} | chars: ${transcript.length}`);
+      return transcript;
     } catch (error) {
       lastStatus = Number(error.status) || lastStatus;
       failures.push(`${model}: ${error.message}`);
-      console.warn(`[Gemini Audio Fallback] ${model} failed:`, error.message);
+      console.warn(`[Gemini Transcribe] ${model} failed:`, error.message);
     }
   }
 
   const error = new Error(
-    `Transkripsi Whisper dan fallback audio Gemini gagal. ${failures.join(" | ")}`,
+    `Transkripsi audio Gemini gagal. ${failures.join(" | ")}`,
   );
   error.code =
-    lastStatus === 429 ? "GEMINI_QUOTA_EXHAUSTED" : "GEMINI_AUDIO_SUMMARY_FAILED";
+    lastStatus === 429 ? "GEMINI_QUOTA_EXHAUSTED" : "GEMINI_TRANSCRIBE_FAILED";
   error.statusCode = lastStatus === 429 ? 429 : 502;
   error.userMessage =
     lastStatus === 429
       ? "Kuota Gemini API habis untuk semua model. Coba lagi nanti atau ganti API key."
-      : "Audio meeting tidak dapat ditranskripsi maupun dirangkum oleh AI. Periksa rekaman suara dan coba lagi.";
+      : "Audio meeting gagal ditranskripsi oleh AI. Periksa rekaman suara dan coba lagi.";
   throw error;
+};
+
+const summarizeAudioDirectlyWithGemini = async ({ audioPath, titleHint }) => {
+  const transcript = await transcribeAudioVerbatimWithGemini(audioPath);
+
+  if (!transcript || !transcript.trim()) {
+    const error = new Error("Audio tidak berisi ucapan yang jelas");
+    error.code = "TRANSCRIPTION_EMPTY";
+    error.statusCode = 422;
+    error.userMessage =
+      "Tidak ada ucapan jelas yang terdeteksi dari rekaman audio.";
+    throw error;
+  }
+
+  return summarizeMeetingTranscript({
+    transcriptionText: transcript,
+    titleHint,
+  });
 };
 
 const summarizeMeetingAudio = async ({ audioPath, titleHint }) => {

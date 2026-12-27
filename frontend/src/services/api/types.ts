@@ -60,14 +60,25 @@ export interface UpdateRoleDto {
   is_active?: boolean;
 }
 
+export type BackendUserStatus =
+  | "ACTIVE"
+  | "INACTIVE"
+  | "SUSPENDED"
+  | "Active"
+  | "Inactive"
+  | "Suspended";
+
 export interface UserDto {
   id: string;
   username: string;
+  full_name?: string | null;
+  nickname?: string | null;
+  discord_id?: string | null;
   email: string;
   address?: string | null;
   phone_number?: string | null;
   profile_picture?: string | null;
-  status: "Active" | "Inactive" | "Suspended";
+  status: BackendUserStatus;
   is_verified: boolean;
   role_id: string;
   role?: RoleDto;
@@ -78,21 +89,29 @@ export interface UserDto {
 export interface CreateUserDto {
   username: string;
   email: string;
+  password?: string;
   password_hash?: string;
+  full_name?: string;
+  nickname?: string;
+  discord_id?: string;
   role_id: string;
   address?: string;
   phone_number?: string;
-  status?: "Active" | "Inactive" | "Suspended";
+  status?: BackendUserStatus;
   is_verified?: boolean;
 }
 
 export interface UpdateUserDto {
   username?: string;
   email?: string;
+  password?: string;
+  full_name?: string;
+  nickname?: string;
+  discord_id?: string;
   role_id?: string;
   address?: string;
   phone_number?: string;
-  status?: "Active" | "Inactive" | "Suspended";
+  status?: BackendUserStatus;
   is_verified?: boolean;
   profile_picture?: string;
 }

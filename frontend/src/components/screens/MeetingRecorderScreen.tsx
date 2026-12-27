@@ -72,9 +72,7 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
     useState<RecorderStep>("choose_platform");
   const [selectedPlatform, setSelectedPlatform] =
     useState<MeetingPlatform>("Discord");
-  const [meetingTitle, setMeetingTitle] = useState(
-    "Sprint Architecture Review & Roadmap",
-  );
+  const [meetingTitle, setMeetingTitle] = useState("");
   const [voiceChannel, setVoiceChannel] = useState("");
 
   // Discord Bot State from Backend
@@ -155,6 +153,24 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
   const [agentAnalysisError, setAgentAnalysisError] = useState<string | null>(
     null,
   );
+
+  const handleResetToStart = () => {
+    setCurrentStep("choose_platform");
+    setSessionId(null);
+    setGeneratedDoc(null);
+    setGeneratedPdfUrl(null);
+    setSummaryData(null);
+    setSummarizeError(null);
+    setAgentAnalysisError(null);
+    setIsAgentAnalyzing(false);
+    setIsSummarizing(false);
+    setAiGenProgress(0);
+    setSecondsElapsed(0);
+    setIsPaused(false);
+    setCaptureSourceEnded(false);
+    pendingBrowserAudioRef.current = null;
+    recordedChunksRef.current = [];
+  };
 
   // Waveform bars simulation
   const [waveHeights, setWaveHeights] = useState<number[]>([
@@ -1854,7 +1870,7 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
                       className="bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-xs font-medium gap-1.5"
                     >
                       <FileText className="h-3.5 w-3.5" />
-                      Buka Detail Rangkuman ()
+                      Buka Detail Rangkuman
                     </Button>
                     {generatedPdfUrl && (
                       <Button
@@ -1871,6 +1887,15 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
                         Unduh PDF
                       </Button>
                     )}
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={handleResetToStart}
+                      className="border-zinc-700 text-zinc-200 text-xs font-medium gap-1.5"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                      Kembali ke Awal
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -1889,19 +1914,29 @@ export const MeetingRecorderScreen: React.FC<MeetingRecorderScreenProps> = ({
                   Tidak ada dokumen palsu yang disimpan. Audio capture tetap
                   tersedia di halaman ini untuk dicoba ulang.
                 </p>
-                <Button
-                  onClick={() =>
-                    requestSummary(
-                      sessionId || undefined,
-                      pendingBrowserAudioRef.current,
-                    )
-                  }
-                  disabled={isSummarizing}
-                  className="bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-xs font-medium gap-1.5"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                  {isSummarizing ? "Memproses..." : "Coba Lagi"}
-                </Button>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    onClick={() =>
+                      requestSummary(
+                        sessionId || undefined,
+                        pendingBrowserAudioRef.current,
+                      )
+                    }
+                    disabled={isSummarizing}
+                    className="bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-xs font-medium gap-1.5"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    {isSummarizing ? "Memproses..." : "Coba Lagi"}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleResetToStart}
+                    className="border-zinc-700 text-zinc-200 text-xs font-medium gap-1.5"
+                  >
+                    Kembali ke Awal
+                  </Button>
+                </div>
               </div>
             )}
           </CardContent>

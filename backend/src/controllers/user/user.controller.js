@@ -4,20 +4,19 @@ const userService = require("../../services/user/user.service");
 const { sendSuccess, sendPaginated } = require("../../utils/response.util");
 const { asyncHandler } = require("../../middleware/asyncHandler.middleware");
 
-/**
- * @desc    Get all users with pagination and search
- * @route   GET /api/v1/users
- * @query   page, limit, search
- */
 const getUsers = asyncHandler(async (req, res) => {
-  const page = parseInt(req.query.page) || 1;
-  const limit = parseInt(req.query.limit) || 10;
+  const page = parseInt(req.query.page, 10) || 1;
+  const limit = parseInt(req.query.limit, 10) || 10;
   const search = req.query.search || "";
+  const status = req.query.status || undefined;
+  const pendingOnly = req.query.pendingOnly === "true";
 
   const { users, total } = await userService.findAllUsers({
     page,
     limit,
     search,
+    status,
+    pendingOnly,
   });
 
   return sendPaginated(res, {
@@ -25,62 +24,54 @@ const getUsers = asyncHandler(async (req, res) => {
     total,
     page,
     limit,
-    message: "Daftar user berhasil diambil",
+    message: "Daftar pegawai berhasil diambil",
   });
 });
 
-/**
- * @desc    Get user by ID
- * @route   GET /api/v1/users/:id
- */
 const getUserById = asyncHandler(async (req, res) => {
-  const id = req.params.id;
-  const user = await userService.findUserById(id);
+  const user = await userService.findUserById(req.params.id);
 
   return sendSuccess(res, {
     data: user,
-    message: "Detail user berhasil diambil",
+    message: "Detail pegawai berhasil diambil",
   });
 });
 
-/**
- * @desc    Create new user
- * @route   POST /api/v1/users
- */
 const createUser = asyncHandler(async (req, res) => {
   const user = await userService.createUser(req.body);
 
   return sendSuccess(res, {
     data: user,
-    message: "User berhasil dibuat",
+    message: "Akun pegawai berhasil dibuat",
     statusCode: 201,
   });
 });
 
-/**
- * @desc    Update user
- * @route   PUT /api/v1/users/:id
- */
 const updateUser = asyncHandler(async (req, res) => {
-  const id = req.params.id;
-  const user = await userService.updateUser(id, req.body);
+  const user = await userService.updateUser(req.params.id, req.body);
 
   return sendSuccess(res, {
     data: user,
-    message: "User berhasil diperbarui",
+    message: "Data pegawai berhasil diperbarui",
   });
 });
 
-/**
- * @desc    Soft delete user
- * @route   DELETE /api/v1/users/:id
- */
-const deleteUser = asyncHandler(async (req, res) => {
-  const id = req.params.id;
-  await userService.softDeleteUser(id);
+const approveUser = asyncHandler(async (req, res) => {
+  const user = await userService.approveUser(req.params.id, {
+    role_id: req.body?.role_id,
+  });
 
   return sendSuccess(res, {
-    message: "User berhasil dihapus",
+    data: user,
+    message: "Akun pegawai disetujui dan sudah aktif",
+  });
+});
+
+const deleteUser = asyncHandler(async (req, res) => {
+  await userService.softDeleteUser(req.params.id, req.user?.id);
+
+  return sendSuccess(res, {
+    message: "Akun pegawai berhasil dihapus",
   });
 });
 
@@ -89,5 +80,6 @@ module.exports = {
   getUserById,
   createUser,
   updateUser,
+  approveUser,
   deleteUser,
 };

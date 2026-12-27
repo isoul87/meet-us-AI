@@ -29,8 +29,14 @@ const handleLogin = async (data) => {
     throw new UnauthorizedError("Username atau password salah!");
   }
 
+  if (!user.is_verified && user.status === "INACTIVE") {
+    throw new UnauthorizedError(
+      "Akun Anda menunggu persetujuan Admin sebelum dapat masuk.",
+    );
+  }
+
   if (user.status !== "ACTIVE") {
-    throw new UnauthorizedError("Akun tidak aktif!");
+    throw new UnauthorizedError("Akun dinonaktifkan oleh Admin.");
   }
 
   const { password_hash, ...userWithoutPassword } = user;
@@ -43,18 +49,26 @@ const handleRegister = async (data) => {
     email,
     password,
     password_hash,
+    full_name,
+    nickname,
     phone_number,
     address,
-    role_id = "9c3ae501-5432-4a0e-91c9-bbfe4290df2f",
-    status = "ACTIVE",
   } = data;
 
-  const rawPassword = password || password_hash;
-  if (!username || !email || !rawPassword) {
-    throw new ValidationError("Username, email, dan password wajib diisi!");
+  const cleanUsername = String(username || "").trim();
+  const cleanEmail = String(email || "").trim().toLowerCase();
+  const rawPassword = String(password || password_hash || "").trim();
+
+  if (!cleanUsername || !cleanEmail || rawPassword.length < 6) {
+    throw new ValidationError(
+      "Username, email, dan password minimal 6 karakter wajib diisi.",
+    );
   }
 
-  const duplicateConditions = [{ username }, { email }];
+  const duplicateConditions = [
+    { username: cleanUsername },
+    { email: cleanEmail },
+  ];
   if (phone_number) {
     duplicateConditions.push({ phone_number });
   }
@@ -66,20 +80,39 @@ const handleRegister = async (data) => {
   });
 
   if (isAlreadyUser) {
-    throw new ConflictError("User sudah terdaftar!");
+    throw new ConflictError("Akun dengan username atau email tersebut sudah terdaftar.");
+  }
+
+  const defaultRole =
+    (await prisma.role.findFirst({
+      where: { code: "MEMBER", is_active: true },
+    })) ||
+    (await prisma.role.findFirst({
+      where: { code: "GUEST", is_active: true },
+    })) ||
+    (await prisma.role.findFirst({
+      where: { is_active: true },
+      orderBy: { created_at: "asc" },
+    }));
+
+  if (!defaultRole) {
+    throw new ValidationError("Role default belum tersedia di database.");
   }
 
   const hashedPassword = await bcrypt.hash(rawPassword, 10);
 
   const createdUser = await prisma.user.create({
     data: {
-      username,
-      email,
+      username: cleanUsername,
+      email: cleanEmail,
+      full_name: full_name ? String(full_name).trim() : null,
+      nickname: nickname ? String(nickname).trim() : null,
       password_hash: hashedPassword,
-      phone_number,
-      address,
-      role_id,
-      status,
+      phone_number: phone_number ? String(phone_number).trim() : null,
+      address: address ? String(address).trim() : null,
+      role_id: defaultRole.id,
+      status: "INACTIVE",
+      is_verified: false,
     },
   });
 

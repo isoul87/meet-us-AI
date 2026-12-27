@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import {
   Search,
   FileSpreadsheet,
-  Play,
   Volume2,
   ArrowLeft,
   ShieldAlert,
@@ -319,8 +318,8 @@ ${meetings
                   </p>
                 </CardHeader>
                 <CardContent className="space-y-5 pt-4">
-                  {/* WAV Audio Player Card */}
-                  <div className="p-3.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100 space-y-2.5">
+                  {/* Metadata file audio hasil rekaman */}
+                  <div className="p-3.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100">
                     <div className="flex items-center justify-between text-xs text-zinc-400">
                       <span className="flex items-center gap-1.5 font-mono">
                         <Volume2 className="h-3.5 w-3.5 text-zinc-300" />
@@ -329,15 +328,6 @@ ${meetings
                       <span className="font-mono text-[11px] text-zinc-500">
                         {selectedMeeting.audioDuration}
                       </span>
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                      <button className="h-8 w-8 rounded-full bg-zinc-100 text-zinc-950 flex items-center justify-center hover:bg-zinc-300 transition-colors cursor-pointer shrink-0">
-                        <Play className="h-3.5 w-3.5 fill-current ml-0.5" />
-                      </button>
-                      <div className="flex-1 h-1.5 rounded-full bg-zinc-800 overflow-hidden">
-                        <div className="w-1/3 h-full bg-zinc-200" />
-                      </div>
                     </div>
                   </div>
 

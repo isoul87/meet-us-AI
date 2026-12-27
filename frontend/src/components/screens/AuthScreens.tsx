@@ -114,7 +114,7 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
         if (res.success) {
           setPassword('')
           setMode('login')
-          setNotice('Akun berhasil didaftarkan. Silakan masuk dengan username dan password Anda.')
+          setNotice('Pendaftaran berhasil dikirim. Akun Anda menunggu persetujuan Admin sebelum dapat masuk.')
         } else {
           setErrorMsg(res.message || 'Registrasi gagal.')
         }
