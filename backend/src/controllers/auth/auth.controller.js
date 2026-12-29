@@ -8,11 +8,15 @@ const {
   verifyRefreshToken,
 } = require("../../utils/JWTToken.util");
 
+const isCrossSiteProduction =
+  process.env.NODE_ENV === "production" ||
+  Boolean(process.env.RAILWAY_ENVIRONMENT);
+
 const BASE_COOKIE_OPTIONS = {
   httpOnly: true,
-  sameSite: "strict",
+  sameSite: isCrossSiteProduction ? "none" : "lax",
   signed: true,
-  secure: process.env.NODE_ENV === "production",
+  secure: isCrossSiteProduction,
 };
 
 const issueSessionResponse = (res, user, message = "Successfully logged in!") => {
