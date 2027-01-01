@@ -37,16 +37,16 @@ Tim **Mahasigma** · Universitas Wahidiyah, Kediri
 
 ### Tangkapan Layar Aplikasi
 
-| Dasbor Operasional & Dampak Ekonomi | Workspace Agen AI & Canvas HITL |
-| :--: | :--: |
+|                        Dasbor Operasional & Dampak Ekonomi                         |                                     Workspace Agen AI & Canvas HITL                                     |
+| :--------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------: |
 | <img src="assets/screenshots/dashboard.png" alt="Dasbor Meet Us AI" width="440" /> | <img src="assets/screenshots/agent-hub-hitl.png" alt="Workspace Agen AI dan Canvas HITL" width="440" /> |
 
-| Papan Kanban Follow-Up & Sub-Tugas | Perekam Rapat Multikanal |
-| :--: | :--: |
+|                              Papan Kanban Follow-Up & Sub-Tugas                               |                                     Perekam Rapat Multikanal                                     |
+| :-------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------: |
 | <img src="assets/screenshots/followup-kanban.png" alt="Papan Kanban Follow-Up" width="440" /> | <img src="assets/screenshots/meeting-recorder.png" alt="Perekam Rapat Multikanal" width="440" /> |
 
-| Manajemen Pegawai & RBAC Admin |
-| :--: |
+|                                Manajemen Pegawai & RBAC Admin                                |
+| :------------------------------------------------------------------------------------------: |
 | <img src="assets/screenshots/users-rbac.png" alt="Manajemen Pegawai dan RBAC" width="520" /> |
 
 ---
@@ -65,29 +65,29 @@ flowchart LR
 
 ### Deklarasi Tool Calling Agen
 
-| Nama Tool | Modul | Peran Utama |
-| :--- | :--- | :--- |
-| `lookup_workspace_members` | Meeting Agent | Mencocokkan nama pada transkrip ke tabel `users` aktif |
-| `propose_decision` | Meeting Agent | Menyusun draf keputusan rapat lengkap dengan kutipan sumber |
-| `propose_unresolved_issue` | Meeting Agent | Mencatat topik menggantung agar tidak dianggap keputusan final |
-| `propose_follow_up_and_tasks` | Meeting Agent | Mengusulkan follow-up, sub-tugas, PIC, tenggat, dan dependensi |
-| `propose_reminder_schedule` | Meeting Agent | Menyusun jadwal pengingat saat waktu disebut eksplisit |
-| `draft_discord_briefing` | Meeting Agent | Menyiapkan draf pesan briefing penugasan ke kanal Discord |
-| `propose_chat_action` | Chat Agent | Mengusulkan reminder atau follow-up baru dari chat dengan gerbang HITL |
+| Nama Tool                     | Modul         | Peran Utama                                                            |
+| :---------------------------- | :------------ | :--------------------------------------------------------------------- |
+| `lookup_workspace_members`    | Meeting Agent | Mencocokkan nama pada transkrip ke tabel `users` aktif                 |
+| `propose_decision`            | Meeting Agent | Menyusun draf keputusan rapat lengkap dengan kutipan sumber            |
+| `propose_unresolved_issue`    | Meeting Agent | Mencatat topik menggantung agar tidak dianggap keputusan final         |
+| `propose_follow_up_and_tasks` | Meeting Agent | Mengusulkan follow-up, sub-tugas, PIC, tenggat, dan dependensi         |
+| `propose_reminder_schedule`   | Meeting Agent | Menyusun jadwal pengingat saat waktu disebut eksplisit                 |
+| `draft_discord_briefing`      | Meeting Agent | Menyiapkan draf pesan briefing penugasan ke kanal Discord              |
+| `propose_chat_action`         | Chat Agent    | Mengusulkan reminder atau follow-up baru dari chat dengan gerbang HITL |
 
 ---
 
 ## Tech Stack
 
-| Lapisan | Teknologi & Pustaka | Versi |
-| :--- | :--- | :--- |
-| **Frontend** | React, React DOM, TypeScript, Vite | `19.2.8` / `19.2.8` / `6.0.2` / `8.3.0` |
-| **UI & Realtime** | Tailwind CSS, Lucide React, Socket.IO Client | `4.3.3` / `1.59.0` / `4.8.4` |
-| **Backend API** | Node.js, Express, Socket.IO, Node-Cron | `24 LTS` / `5.2.1` / `4.8.4` / `4.6.0` |
-| **Keamanan** | Helmet, CORS, Express Rate Limit, Bcryptjs, JWT | `9.0.0` / `2.8.6` / `8.7.6` / `3.0.3` / `9.0.3` |
-| **Basis Data & ORM** | PostgreSQL Supabase, Prisma ORM, `@prisma/adapter-pg` | `16` / `7.10.1` / `7.10.1` |
-| **AI & Audio** | Google GenAI SDK `@google/genai`, `ffmpeg-static` | `2.15.0` / `5.3.0` |
-| **Integrasi Eksternal** | `discord.js`, `@discordjs/voice`, `googleapis`, `@google-apps/meet` | `14.27.0` / `0.19.2` / `191.0.0` / `0.12.0` |
+| Lapisan                 | Teknologi & Pustaka                                                 | Versi                                           |
+| :---------------------- | :------------------------------------------------------------------ | :---------------------------------------------- |
+| **Frontend**            | React, React DOM, TypeScript, Vite                                  | `19.2.8` / `19.2.8` / `6.0.2` / `8.3.0`         |
+| **UI & Realtime**       | Tailwind CSS, Lucide React, Socket.IO Client                        | `4.3.3` / `1.59.0` / `4.8.4`                    |
+| **Backend API**         | Node.js, Express, Socket.IO, Node-Cron                              | `24 LTS` / `5.2.1` / `4.8.4` / `4.6.0`          |
+| **Keamanan**            | Helmet, CORS, Express Rate Limit, Bcryptjs, JWT                     | `9.0.0` / `2.8.6` / `8.7.6` / `3.0.3` / `9.0.3` |
+| **Basis Data & ORM**    | PostgreSQL Supabase, Prisma ORM, `@prisma/adapter-pg`               | `16` / `7.10.1` / `7.10.1`                      |
+| **AI & Audio**          | Google GenAI SDK `@google/genai`, `ffmpeg-static`                   | `2.15.0` / `5.3.0`                              |
+| **Integrasi Eksternal** | `discord.js`, `@discordjs/voice`, `googleapis`, `@google-apps/meet` | `14.27.0` / `0.19.2` / `191.0.0` / `0.12.0`     |
 
 ### Struktur Proyek
 
@@ -167,18 +167,18 @@ GOOGLE_TOKEN_ENCRYPTION_KEY=YOUR_32_BYTE_BASE64_ENCRYPTION_KEY
 VITE_API_BASE_URL=
 ```
 
-| Variabel | Fungsi |
-| :--- | :--- |
-| `PORT` & `CORS_ORIGIN` | Port server Express dan origin frontend yang diizinkan untuk cookie lintas domain |
-| `DATABASE_URL` | Koneksi PostgreSQL untuk Prisma ORM |
-| `ACCESS_TOKEN`, `REFRESH_TOKEN`, `SECRET_COOKIE` | Kunci penandatanganan JWT dan cookie HttpOnly |
-| `GEMINI_API_KEY` & `GEMINI_MODEL` | Kunci API Google Gemini dan model utama dengan mekanisme fallback otomatis |
-| `ENABLE_DEMO_LOGIN` | Mengaktifkan tombol akses demo satu klik pada halaman masuk |
-| `AGENT_HOURLY_RATE_IDR` | Acuan tarif per jam kerja untuk kalkulasi dasbor dampak ekonomi |
-| `SEED_PASSWORD` & `SEED_EMAIL_DOMAIN` | Kata sandi dan domain akun uji saat menjalankan `npm run seed:demo` |
-| `DISCORD_*`, `GUILD_ID`, `VOICE_CHANNEL_ID` | Konfigurasi bot perekam suara dan kanal notifikasi Discord |
-| `GOOGLE_*` | Kredensial OAuth 2.0 dan kunci enkripsi AES-256-GCM untuk Google Meet |
-| `VITE_API_BASE_URL` | Base URL backend API untuk frontend produksi |
+| Variabel                                         | Fungsi                                                                            |
+| :----------------------------------------------- | :-------------------------------------------------------------------------------- |
+| `PORT` & `CORS_ORIGIN`                           | Port server Express dan origin frontend yang diizinkan untuk cookie lintas domain |
+| `DATABASE_URL`                                   | Koneksi PostgreSQL untuk Prisma ORM                                               |
+| `ACCESS_TOKEN`, `REFRESH_TOKEN`, `SECRET_COOKIE` | Kunci penandatanganan JWT dan cookie HttpOnly                                     |
+| `GEMINI_API_KEY` & `GEMINI_MODEL`                | Kunci API Google Gemini dan model utama dengan mekanisme fallback otomatis        |
+| `ENABLE_DEMO_LOGIN`                              | Mengaktifkan tombol akses demo satu klik pada halaman masuk                       |
+| `AGENT_HOURLY_RATE_IDR`                          | Acuan tarif per jam kerja untuk kalkulasi dasbor dampak ekonomi                   |
+| `SEED_PASSWORD` & `SEED_EMAIL_DOMAIN`            | Kata sandi dan domain akun uji saat menjalankan `npm run seed:demo`               |
+| `DISCORD_*`, `GUILD_ID`, `VOICE_CHANNEL_ID`      | Konfigurasi bot perekam suara dan kanal notifikasi Discord                        |
+| `GOOGLE_*`                                       | Kredensial OAuth 2.0 dan kunci enkripsi AES-256-GCM untuk Google Meet             |
+| `VITE_API_BASE_URL`                              | Base URL backend API untuk frontend produksi                                      |
 
 ---
 
@@ -258,13 +258,13 @@ curl -b cookies.txt -X POST http://localhost:3000/api/v1/agent/runs/<RUN_ID>/exe
 - **Akses Evaluasi Instan Juri:** Halaman masuk menyediakan tombol **Demo PM** dan **Demo Admin** satu klik tanpa perlu memasukkan kata sandi.
 - **Akun Uji Lokal Hasil `npm run seed:demo`:**
 
-| Peran | Username | Email | Hak Akses Utama |
-| :--- | :--- | :--- | :--- |
-| Admin | `admin` | `admin@gmail.com` | Penuh termasuk CRUD pegawai, RBAC, persetujuan akun, dan eksekusi HITL |
-| Project Manager | `lead` | `lead@gmail.com` | Analisis rapat, tinjauan Canvas HITL, eksekusi tugas, dan metrik dampak |
-| Employee | `nadia` | `nadia@gmail.com` | Melihat tugas, dokumen rapat, pengingat, dan bertanya ke asisten chat |
-| Employee | `raka` | `raka@gmail.com` | Anggota workspace uji fiktif untuk pencocokan PIC oleh agen |
-| Employee | `bima` | `bima@gmail.com` | Anggota workspace uji fiktif untuk pencocokan PIC oleh agen |
+| Peran           | Username | Email             | Hak Akses Utama                                                         |
+| :-------------- | :------- | :---------------- | :---------------------------------------------------------------------- |
+| Admin           | `admin`  | `admin@gmail.com` | Penuh termasuk CRUD pegawai, RBAC, persetujuan akun, dan eksekusi HITL  |
+| Project Manager | `lead`   | `lead@gmail.com`  | Analisis rapat, tinjauan Canvas HITL, eksekusi tugas, dan metrik dampak |
+| Employee        | `nadia`  | `nadia@gmail.com` | Melihat tugas, dokumen rapat, pengingat, dan bertanya ke asisten chat   |
+| Employee        | `raka`   | `raka@gmail.com`  | Anggota workspace uji fiktif untuk pencocokan PIC oleh agen             |
+| Employee        | `bima`   | `bima@gmail.com`  | Anggota workspace uji fiktif untuk pencocokan PIC oleh agen             |
 
 Seluruh akun uji pada instalasi lokal menggunakan kata sandi yang diatur pada `SEED_PASSWORD` di `backend/.env`. Seluruh data pada lingkungan demo bersifat sintetis dan fiktif.
 
@@ -279,6 +279,7 @@ Proyek ini menggunakan lisensi **ISC** sesuai deklarasi pada `backend/package.js
 ### Tim Pengembang
 
 Dikembangkan oleh **Tim Mahasigma**, Universitas Wahidiyah, Kediri, untuk **Tech League · GDGoC IPB University 2026**:
+
 - **Muhamad Naufal Kuswandana** — Frontend, UI/UX & AI Experience Lead
 - **Arjun Samudera Ahli Fikri** — Backend, Database & Integration Lead
 
