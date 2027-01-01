@@ -1,274 +1,216 @@
 <div align="center">
 
-<img src="assets/MeetUs_Logo.jpeg" alt="MeetUs Logo" width="150" />
+<img src="assets/MeetUs_Logo.jpeg" alt="Meet Us AI Logo" width="140" />
 
-### **Your Meeting. Your AI Agent. Everywhere.**
+# Meet Us AI
 
-_An intelligent meeting assistant that transforms conversations into actionable insights._
+### Agen Keputusan & Tindak Lanjut Rapat Berbasis Human-in-the-Loop
 
-<br />
+Aplikasi web kolaborasi manusia dan agen AI untuk tim operasional perusahaan dan startup. Mengubah audio atau transkrip rapat menjadi keputusan terverifikasi, tugas Kanban beserta sub-tugas, pengingat otomatis, dan briefing Discord dengan kendali penuh manusia.
 
-<!-- Product Capability Badges -->
+[![Live Demo](https://img.shields.io/badge/Live_Demo-meet--us--ai.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://meet-us-ai.vercel.app)
+![Gemini Function Calling](https://img.shields.io/badge/Google_Gemini-7_Tools-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
+![Human in the Loop](https://img.shields.io/badge/Control-Human--in--the--Loop-10B981?style=for-the-badge)
+![License](https://img.shields.io/badge/License-ISC-475569?style=for-the-badge)
 
-![AI Powered](https://img.shields.io/badge/AI-Powered-blueviolet?style=for-the-badge)
-![Multi Platform](https://img.shields.io/badge/Multi--Platform-Supported-blue?style=for-the-badge)
-![AI Agent](https://img.shields.io/badge/Intelligent-AI%20Agent-purple?style=for-the-badge)
-![Meeting Summary](https://img.shields.io/badge/Smart-Meeting%20Summary-success?style=for-the-badge)
-![Automation](https://img.shields.io/badge/Meeting-Automation-orange?style=for-the-badge)
-
-<!-- Platform & Project Badges -->
-
-![Discord](https://img.shields.io/badge/Discord-Optimal-5865F2?style=for-the-badge&logo=discord&logoColor=white)
-![Google Meet](https://img.shields.io/badge/Google%20Meet-Quite%20Optimal-00897B?style=for-the-badge&logo=googlemeet&logoColor=white)
-![Zoom](https://img.shields.io/badge/Zoom-Quite%20Optimal-2D8CFF?style=for-the-badge&logo=zoom&logoColor=white)
-![Version](https://img.shields.io/badge/Version-1.0.0-zinc?style=for-the-badge)
-![License](https://img.shields.io/badge/License-ISC-lightgrey?style=for-the-badge)
+**Tech League · GDGoC IPB University 2026 — Cabang Software Development**  
+Tim **Mahasigma** · Universitas Wahidiyah, Kediri
 
 </div>
 
 ---
 
-**MeetUs** is an AI-powered Meeting Assistant and Meeting AI Agent built to capture meeting discussions, transcribe audio, generate structured executive summaries, and organize follow-up tasks and smart reminders in one unified workspace. Going beyond ordinary chat interfaces, MeetUs connects directly with meeting platforms, processes multi-speaker audio pipelines, persists structured meeting documents, and dispatches real-time notifications across web and Discord channels.
+## Key Features
+
+- **Meeting Analyzer dengan 7 Deklarasi Gemini Function Calling**  
+  Agen AI mencocokkan anggota workspace aktif melalui `lookup_workspace_members`, lalu memilah diskusi menjadi `MeetingDecision`, `AgentActionProposal`, dan `UnresolvedIssue` disertai kutipan transkrip langsung dan skor keyakinan.
+- **Context Validator Anti-Asumsi**  
+  Usulan tugas tanpa penanggung jawab atau tenggat eksplisit pada transkrip ditandai otomatis sebagai `NEEDS_CLARIFICATION` dan ditahan sebelum eksekusi.
+- **Gerbang Kendali Human-in-the-Loop & Canvas Interaktif**  
+  Workspace tiga panel menampilkan jejak penalaran terlipat serta Canvas HITL untuk aksi `Approve`, `Edit`, `Clarify`, dan `Reject` dengan penyimpanan `original_payload` dan audit trail peninjau.
+- **Eksekusi Atomik Lintas Layanan & Asisten Chat Berbasis Database**  
+  Setelah dikonfirmasi manusia, backend menjalankan `prisma.$transaction` untuk membuat `FollowUp`, `Task`, dependensi tugas, dan `Reminder`, sekaligus mengirim pembaruan real-time melalui Socket.IO serta briefing ke kanal Discord. Agen chat juga menjawab pertanyaan progres dari data operasional aktif.
+- **Perekam Rapat Multikanal & Transkripsi Verbatim 2 Tahap**  
+  Mendukung perekaman kanal suara Discord, integrasi Google Meet OAuth 2.0, alur pencatatan Zoom, serta unggah audio langsung dengan transkripsi verbatim Gemini dan perangkuman JSON ketat.
+- **Manajemen Pegawai, RBAC & Dasbor Dampak Ekonomi**  
+  CRUD pegawai disertai persetujuan akun oleh Admin, kontrol akses berbasis peran, serta kalkulasi otomatis penghematan jam kerja dan biaya operasional dari basis data aktual.
+
+### Tangkapan Layar Aplikasi
+
+| Dasbor Operasional & Dampak Ekonomi | Workspace Agen AI & Canvas HITL |
+| :--: | :--: |
+| <img src="assets/screenshots/dashboard.png" alt="Dasbor Meet Us AI" width="440" /> | <img src="assets/screenshots/agent-hub-hitl.png" alt="Workspace Agen AI dan Canvas HITL" width="440" /> |
+
+| Papan Kanban Follow-Up & Sub-Tugas | Perekam Rapat Multikanal |
+| :--: | :--: |
+| <img src="assets/screenshots/followup-kanban.png" alt="Papan Kanban Follow-Up" width="440" /> | <img src="assets/screenshots/meeting-recorder.png" alt="Perekam Rapat Multikanal" width="440" /> |
+
+| Manajemen Pegawai & RBAC Admin |
+| :--: |
+| <img src="assets/screenshots/users-rbac.png" alt="Manajemen Pegawai dan RBAC" width="520" /> |
 
 ---
 
-## Why Use MeetUs?
-
-Managing meeting recordings, writing manual notes, and tracking follow-up action items across teams is slow and error-prone. MeetUs streamlines the entire meeting lifecycle:
-
-| Benefit                       | How MeetUs Helps                                                                                                                                 |
-| :---------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Smart Meeting Summaries**   | Automatically converts lengthy meeting recordings and transcripts into structured executive summaries, key discussion points, and action items. |
-| **Save Time**                 | Eliminates manual note-taking and hours spent re-listening to meeting audio by generating ready-to-share PDF and TXT reports.                   |
-| **AI-Powered Productivity**   | Extracts actionable tasks, assignees, deadlines, and priorities directly from meeting discussions into a structured follow-up tracker.          |
-| **Multi-Platform Experience** | Supports Discord, Google Meet, and Zoom workflows from a single unified web workspace.                                                          |
-| **Task Management**           | Organizes post-meeting to-do items and follow-ups with status tracking, priority badges, and assignee visibility.                               |
-| **Smart Reminders**           | Schedules meeting reminders and deadlines with automated background cron checks and real-time notifications.                                    |
-| **Easy to Use**               | Clean dark-mode React dashboard with guided step-by-step recording, document browsing, and calendar scheduling.                                 |
-
----
-
-## Supported Meeting Platforms
-
-MeetUs is designed as a multi-platform meeting assistant with varying levels of integration depth depending on each platform's current implementation:
-
-| Platform        | Integration Status | Description                                                                                                                                                                                                   |
-| :-------------- | :----------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Discord**     |    **Optimal**     | Full end-to-end bot integration: voice channel discovery, live multi-speaker Opus/PCM recording, FFmpeg WAV merging, local Whisper transcription, Gemini AI summarization, and Discord channel notifications. |
-| **Google Meet** | **Quite Optimal**  | OAuth 2.0 authentication with AES-256-GCM encrypted token storage, Meet space creation, session listing, and session transcript summarization via Google Meet APIs.                                           |
-| **Zoom**        | **Quite Optimal**  | Supported across the frontend workspace for platform selection, meeting scheduling, history tracking, and UI workflow categorization (backend Zoom SDK/webhook capture is planned).                           |
-
-### Discord — Optimal Integration
-
-Discord is currently MeetUs's most optimized and established meeting integration. Through `discord.js` and `@discordjs/voice`, the MeetUs bot joins target guild voice channels, tracks active speakers in real time, captures per-user Opus audio streams into PCM segments (`prism-media`), merges and converts them into stereo WAV via `ffmpeg-static`, transcribes speech locally with `audio2textjs`, and generates structured summaries and PDF reports using Google Gemini.
-
-### Google Meet — Quite Optimal Integration
-
-Google Meet extends MeetUs's multi-platform capabilities through official Google OAuth 2.0 and `@google-apps/meet` integration. Authenticated users can connect their Google account, create Google Meet spaces directly from MeetUs, list recorded Google Meet sessions, and trigger AI summarization on session transcripts. Token credentials are encrypted at rest using AES-256-GCM. _(Note: Real-time headless voice-bot capture is exclusive to Discord and is not implemented for Google Meet.)_
-
-### Zoom — Quite Optimal Integration
-
-Zoom is integrated into MeetUs's multi-platform frontend experience, allowing teams to categorize, schedule, and track Zoom meetings alongside Discord and Google Meet sessions in the Dashboard, Recorder setup, Schedule calendar, and History views. _(Note: Automated Zoom cloud webhook and Zoom Meeting SDK audio capture are not yet implemented on the backend.)_
-
-### Platform Images
-
-|                           Discord (Optimal)                            |                          Google Meet (Quite Optimal)                           |                       Zoom (Quite Optimal)                       |
-| :--------------------------------------------------------------------: | :----------------------------------------------------------------------------: | :--------------------------------------------------------------: |
-| <img src="assets/discord.png" alt="Discord Integration" width="220" /> | <img src="assets/google-meet.png" alt="Google Meet Integration" width="220" /> | <img src="assets/zoom.png" alt="Zoom Integration" width="220" /> |
-
----
-
-## Core Features
-
-- **AI Meeting Summarization**
-  Transcribes meeting audio locally using `audio2textjs` (Whisper `small` model) and sends clean text transcripts to Google Gemini (`@google/genai`) with strict JSON schema output. Produces executive summaries, key points, and action items while filtering out unclear speech-to-text noise. Exports reports to **PDF** (via Puppeteer) and **TXT**.
-- **Meeting Session Management & Document History**
-  Saves every summarized meeting as a persistent `MeetWise` document with versioned `DocumentHistory` entries (`text` field) in PostgreSQL. Users can browse, search, filter, and inspect full document details and raw AI output.
-- **Discord Voice Bot & Audio Pipeline**
-  Provides `/discord/status`, `/discord/channels`, `/discord/voice-members`, `/discord/join-voice`, `/discord/start-recording`, and `/discord/stop-recording` endpoints to manage live Discord voice capture and multi-channel PCM-to-WAV conversion.
-- **Google Meet OAuth & Session Management**
-  Supports OAuth 2.0 connection (`/api/v1/google-meet/auth/url`, `/auth/callback`), Meet space creation (`/create`), session listing (`/sessions`), and transcript summarization (`/sessions/:sessionId/summarize`).
-- **Smart Reminders & Calendar Scheduler**
-  Full CRUD API (`/api/v1/reminders`) paired with a `node-cron` background scheduler (`reminderScheduler.service.js`) that checks due reminders every minute and dispatches alerts. The frontend includes an interactive calendar with a date/month picker popover.
-- **Follow-Up & To-Do List Management**
-  Dedicated `FollowUp` and `Task` models (`/api/v1/follow-ups`, `/api/v1/tasks`) for organizing post-meeting action items with priority levels, deadlines, assignees, and completion status.
-- **Real-Time Notifications**
-  Coordinates database persistence, Socket.IO room/broadcast pushes (`notification:new`, `notification:broadcast`), and Discord channel alerts via `notificationDispatcher.service.js`.
-- **Meeting & Chat History**
-  Tracks past meeting sessions (`HistoryScreen`) and stores conversational reminder/follow-up threads (`ChatSubReminderHistory` and `ChatReminderHistoryDetail`).
-- **User Authentication & Role-Based Access Control (RBAC)**
-  JWT access & refresh tokens stored in HttpOnly signed cookies (`cookie-parser`), `bcryptjs` password hashing, cookie-based session refresh (`AuthContext`), and role management (`ADMIN`, `LEAD`, `MEMBER`, `GUEST`).
-
----
-
-## How MeetUs Works
-
-1. **Authenticate & Connect Platform:** Sign in to MeetUs using cookie-backed JWT authentication, then select a meeting platform (connect Discord bot to a voice channel or link Google Meet via OAuth 2.0).
-2. **Start or Join a Meeting:** Start a recording session on Discord or create/access a Google Meet session.
-3. **Capture & Process Audio:** For Discord meetings, MeetUs captures per-speaker Opus streams, decodes them to PCM, and merges them into a unified `meeting.wav` file via FFmpeg.
-4. **Transcribe & Summarize with AI:** `audio2textjs` transcribes the audio into text locally, and Google Gemini extracts a structured JSON summary (`title`, `date`, `summary`, `keyPoints`, `actionItems`).
-5. **Persist & Export Insights:** MeetUs stores the document and its history in PostgreSQL (`MeetWise` & `DocumentHistory`) and renders an executive PDF report via Puppeteer.
-6. **Automate Follow-Ups & Reminders:** Users review summaries, manage follow-up tasks, and schedule smart reminders that trigger real-time Socket.IO and Discord notifications.
+## Architecture & Workflow
 
 ```mermaid
 flowchart LR
-    A[Meeting Platform<br/>Discord / Google Meet / Zoom] --> B[Session & Audio Capture<br/>Discord Voice / OAuth Meet]
-    B --> C[Audio Processing<br/>PCM Merge & FFmpeg WAV]
-    C --> D[Local Transcription<br/>audio2textjs Whisper]
-    D --> E[AI Summarization<br/>Google Gemini JSON Schema]
-    E --> F[Database & Export<br/>PostgreSQL + Puppeteer PDF]
-    E --> G[Productivity & Alerts<br/>Tasks, Reminders, Socket.IO & Discord]
+    A[Audio atau Transkrip Rapat] --> B[Meeting Analyzer & 7 Gemini Tools]
+    B --> C[Context Validator Anti-Asumsi]
+    C --> D[Simpan Draf AgentRun]
+    D --> E[Canvas Review HITL Manusia]
+    E --> F[Eksekusi Atomik Prisma $transaction]
+    F --> G[FollowUp, Kanban, Reminder, Socket.IO & Discord]
 ```
 
----
+### Deklarasi Tool Calling Agen
 
-## AI Agent Capabilities
-
-MeetUs is built to act as an operational **Meeting AI Agent** rather than a passive Q&A chatbot:
-
-- **Structured Understanding:** Processes raw meeting transcripts and user title hints into strict, schema-validated JSON (`title`, `summary`, `keyPoints`, `actionItems`) while ignoring noisy or unintelligible speech fragments.
-- **Automated Pipeline Execution:** Stopping a Discord recording automatically triggers audio finalization, local Whisper transcription, Gemini summarization, database document creation, PDF generation, and notification dispatching in one chained workflow.
-- **Background Scheduling & Monitoring:** A `node-cron` scheduler continuously monitors upcoming `Reminder` records every minute and autonomously triggers `dispatchNotification` when deadlines or kickoff times arrive.
-- **Cross-Channel Tool & Service Orchestration:** Coordinates multiple backend services—FFmpeg audio processing, Google Meet APIs, Discord Bot messaging, Puppeteer PDF rendering, and Socket.IO real-time events—to complete end-to-end productivity workflows.
-
----
-
-## Technology Stack
-
-### Frontend
-
-![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-8.3-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-
-- `lucide-react`, `@base-ui/react`, `react-day-picker`, `date-fns`, `socket.io-client`, `class-variance-authority`, `tailwind-merge`
-
-### Backend
-
-![Node.js](https://img.shields.io/badge/Node.js-Express%205-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Socket.IO](https://img.shields.io/badge/Socket.IO-4.8-010101?style=flat-square&logo=socketdotio&logoColor=white)
-
-- `express`, `nodemon`, `multer`, `node-cron`, `puppeteer`, `cookie-parser`, `dotenv`
-
-### Database & ORM
-
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-7.10-2D3748?style=flat-square&logo=prisma&logoColor=white)
-
-- `@prisma/client`, `@prisma/adapter-pg`, `pg`
-
-### AI / Machine Learning & Audio
-
-![Google Gemini](https://img.shields.io/badge/Google%20Gemini-@google/genai-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
-![Whisper](https://img.shields.io/badge/Whisper-audio2textjs-4B5563?style=flat-square)
-![FFmpeg](https://img.shields.io/badge/FFmpeg-ffmpeg--static-007808?style=flat-square&logo=ffmpeg&logoColor=white)
-
-- `@google/genai`, `audio2textjs`, `ffmpeg-static`, `prism-media`
-
-### Authentication & Security
-
-- `jsonwebtoken` (JWT Access & Refresh Tokens), `bcryptjs`, `cookie-parser` (HttpOnly signed cookies), AES-256-GCM encryption for stored Google OAuth tokens
-
-### External APIs & Integrations
-
-- `discord.js`, `@discordjs/voice`, `@discordjs/opus`
-- `googleapis`, `@google-apps/meet`, `@google-cloud/local-auth`
-
-### Infrastructure & API Tooling
-
-- Bruno API collection (`bru/`) for testing endpoints
-- `scripts/generate_api_docs_pdf.cjs` for API documentation generation
+| Nama Tool | Modul | Peran Utama |
+| :--- | :--- | :--- |
+| `lookup_workspace_members` | Meeting Agent | Mencocokkan nama pada transkrip ke tabel `users` aktif |
+| `propose_decision` | Meeting Agent | Menyusun draf keputusan rapat lengkap dengan kutipan sumber |
+| `propose_unresolved_issue` | Meeting Agent | Mencatat topik menggantung agar tidak dianggap keputusan final |
+| `propose_follow_up_and_tasks` | Meeting Agent | Mengusulkan follow-up, sub-tugas, PIC, tenggat, dan dependensi |
+| `propose_reminder_schedule` | Meeting Agent | Menyusun jadwal pengingat saat waktu disebut eksplisit |
+| `draft_discord_briefing` | Meeting Agent | Menyiapkan draf pesan briefing penugasan ke kanal Discord |
+| `propose_chat_action` | Chat Agent | Mengusulkan reminder atau follow-up baru dari chat dengan gerbang HITL |
 
 ---
 
-## Project Structure
+## Tech Stack
+
+| Lapisan | Teknologi & Pustaka | Versi |
+| :--- | :--- | :--- |
+| **Frontend** | React, React DOM, TypeScript, Vite | `19.2.8` / `19.2.8` / `6.0.2` / `8.3.0` |
+| **UI & Realtime** | Tailwind CSS, Lucide React, Socket.IO Client | `4.3.3` / `1.59.0` / `4.8.4` |
+| **Backend API** | Node.js, Express, Socket.IO, Node-Cron | `24 LTS` / `5.2.1` / `4.8.4` / `4.6.0` |
+| **Keamanan** | Helmet, CORS, Express Rate Limit, Bcryptjs, JWT | `9.0.0` / `2.8.6` / `8.7.6` / `3.0.3` / `9.0.3` |
+| **Basis Data & ORM** | PostgreSQL Supabase, Prisma ORM, `@prisma/adapter-pg` | `16` / `7.10.1` / `7.10.1` |
+| **AI & Audio** | Google GenAI SDK `@google/genai`, `ffmpeg-static` | `2.15.0` / `5.3.0` |
+| **Integrasi Eksternal** | `discord.js`, `@discordjs/voice`, `googleapis`, `@google-apps/meet` | `14.27.0` / `0.19.2` / `191.0.0` / `0.12.0` |
+
+### Struktur Proyek
 
 ```text
-MeetUs/
-├── assets/                          # Platform illustrations (discord, google-meet, zoom)
+meet-us-AI/
+├── assets/                          # Logo, ilustrasi platform, dan tangkapan layar aplikasi
 ├── backend/
-│   ├── app.js                       # Express app, Socket.IO, CORS, Discord bot & route setup
-│   ├── nodemon.json                 # Nodemon watch/ignore config (ignores uploads/)
-│   ├── package.json
+│   ├── app.js                       # Express 5, trust proxy, Helmet, CORS, Socket.IO, dan scheduler
 │   ├── prisma/
-│   │   ├── schema.prisma            # PostgreSQL schema (User, Role, MeetWise, Reminder, FollowUp, Task, etc.)
-│   │   ├── seed.js                  # Default roles, admin user, and sample reminder seeder
-│   │   └── migrations/              # Prisma migration history
+│   │   ├── schema.prisma            # 15 tabel relasional termasuk AgentRun dan tabel HITL
+│   │   ├── migrations/              # Riwayat migrasi Prisma PostgreSQL
+│   │   └── seed-demo.js             # Seeder akun fiktif dan skenario demo lengkap
 │   └── src/
-│       ├── config/                  # Database, Discord, Gemini, Google OAuth, Multer, Socket.IO configs
-│       ├── controllers/             # Route controllers (auth, discord, gemini, google-meet, meetwise, reminders, followUp, task, chat, notification, audio2text, user, role)
-│       ├── middleware/              # JWT authMiddleware, asyncHandler, errorHandler
-│       ├── routes/                  # Modular /api/v1/* Express routers
-│       ├── services/                # Business logic, audio merging, FFmpeg, Gemini summarizer, cron scheduler
-│       └── utils/                   # Audio2Text utility, JWT helpers, Discord file helpers, response/error utilities
-├── bru/                             # Bruno API testing collections (Auth, Chats, Documents, Discord, Reminders, etc.)
-├── frontend/
-│   ├── package.json
-│   ├── vite.config.ts               # Vite config & dev proxy (/api, /discord, /summarize-meeting)
-│   └── src/
-│       ├── App.tsx                  # Main workspace shell, auth guard & screen navigation
-│       ├── context/                 # AuthContext (cookie refresh) & UserContext
-│       ├── components/
-│       │   ├── layout/              # Sidebar, Topbar, WireframeNavigator
-│       │   ├── screens/             # Dashboard, MeetingRecorder, Documents, History, Schedule, FollowUp, Notifications, UsersRbac, Settings, AuthScreens
-│       │   └── ui/                  # Reusable UI primitives (button, card, calendar, popover, dialog, table, etc.)
-│       ├── presenter/               # Screen presenters (e.g., useSchedulePresenter)
-│       ├── services/api/            # Typed fetch API client & domain modules
-│       └── types/                   # TypeScript interfaces
-└── scripts/
-    └── generate_api_docs_pdf.cjs    # Utility script to generate API docs PDF
+│       ├── config/                  # Database, Gemini, Discord, Google Meet OAuth, Multer, Socket.IO
+│       ├── controllers/             # Handler REST API v1 termasuk agent, auth, user, dan followUp
+│       ├── middleware/              # Autentikasi JWT cookie, RBAC manager, rate limiter, error handler
+│       ├── routes/                  # Modular router /api/v1/*
+│       └── services/                # Meeting Agent, Chat Agent, HITL Executor, Metrics, Audio Verbatim
+└── frontend/
+    └── src/
+        ├── context/                 # AuthContext dengan sesi cookie dan UserContext
+        ├── components/screens/      # Dashboard, AgentHub, MeetingRecorder, FollowUp, UsersRbac, Auth
+        └── services/api/            # Fetch API client bertipe dan modul endpoint domain
 ```
 
 ---
 
-## Installation and Getting Started
+## System Prerequisites
 
-### Prerequisites
+- **Node.js** versi `20+` atau `24 LTS` beserta **npm**
+- **PostgreSQL** versi `16+` lokal atau layanan terkelola seperti Supabase
+- **Google Gemini API Key** wajib untuk orkestrasi agen AI dan transkripsi audio
+- **Discord Bot Token** opsional untuk perekaman kanal suara dan pengiriman briefing Discord
+- **Google Cloud OAuth Credentials** opsional untuk integrasi Google Meet
 
-- **Node.js** (v18+ or v20+ recommended)
-- **PostgreSQL** (running locally or via a managed instance)
-- **npm**
-- **Discord Bot Token** _(required for Discord voice recording & notifications)_
-- **Google Gemini API Key** _(required for AI summarization)_
-- **Google Cloud OAuth Credentials** _(optional, required only for Google Meet integration)_
+---
 
-### 1. Clone the Repository
+## Environment Variables
 
-```bash
-git clone <YOUR_REPOSITORY_URL>
-cd MeetUs
+Salin [backend/.env.example](backend/.env.example) menjadi `backend/.env`. Jangan pernah menyimpan kunci rahasia asli ke dalam Git.
+
+### Backend — `backend/.env`
+
+```env
+PORT=3000
+NODE_ENV=development
+CORS_ORIGIN="http://localhost:5173"
+DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/meetus_db?schema=public"
+
+ACCESS_TOKEN=YOUR_JWT_ACCESS_SECRET
+REFRESH_TOKEN=YOUR_JWT_REFRESH_SECRET
+SECRET_COOKIE=YOUR_COOKIE_SIGNING_SECRET
+
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+GEMINI_MODEL=gemini-3.1-flash-lite
+
+ENABLE_DEMO_LOGIN=true
+AGENT_HOURLY_RATE_IDR=75000
+SEED_PASSWORD=YOUR_DEMO_SEED_PASSWORD
+SEED_EMAIL_DOMAIN=gmail.com
+
+DISCORD_TOKEN=YOUR_DISCORD_BOT_TOKEN
+GUILD_ID=YOUR_DISCORD_GUILD_ID
+VOICE_CHANNEL_ID=YOUR_DISCORD_VOICE_CHANNEL_ID
+DISCORD_NOTIFICATION_CHANNEL_ID=YOUR_DISCORD_NOTIFICATION_CHANNEL_ID
+
+GOOGLE_CLIENT_ID=YOUR_GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET=YOUR_GOOGLE_CLIENT_SECRET
+GOOGLE_REDIRECT_URI=http://localhost:3000/api/v1/google-meet/auth/callback
+GOOGLE_TOKEN_ENCRYPTION_KEY=YOUR_32_BYTE_BASE64_ENCRYPTION_KEY
 ```
 
-### 2. Backend Setup
+### Frontend — `frontend/.env`
+
+```env
+# Kosongkan saat memakai Vite dev proxy lokal, isi URL backend saat deploy produksi
+VITE_API_BASE_URL=
+```
+
+| Variabel | Fungsi |
+| :--- | :--- |
+| `PORT` & `CORS_ORIGIN` | Port server Express dan origin frontend yang diizinkan untuk cookie lintas domain |
+| `DATABASE_URL` | Koneksi PostgreSQL untuk Prisma ORM |
+| `ACCESS_TOKEN`, `REFRESH_TOKEN`, `SECRET_COOKIE` | Kunci penandatanganan JWT dan cookie HttpOnly |
+| `GEMINI_API_KEY` & `GEMINI_MODEL` | Kunci API Google Gemini dan model utama dengan mekanisme fallback otomatis |
+| `ENABLE_DEMO_LOGIN` | Mengaktifkan tombol akses demo satu klik pada halaman masuk |
+| `AGENT_HOURLY_RATE_IDR` | Acuan tarif per jam kerja untuk kalkulasi dasbor dampak ekonomi |
+| `SEED_PASSWORD` & `SEED_EMAIL_DOMAIN` | Kata sandi dan domain akun uji saat menjalankan `npm run seed:demo` |
+| `DISCORD_*`, `GUILD_ID`, `VOICE_CHANNEL_ID` | Konfigurasi bot perekam suara dan kanal notifikasi Discord |
+| `GOOGLE_*` | Kredensial OAuth 2.0 dan kunci enkripsi AES-256-GCM untuk Google Meet |
+| `VITE_API_BASE_URL` | Base URL backend API untuk frontend produksi |
+
+---
+
+## Getting Started
+
+### 1. Clone Repositori
+
+```bash
+git clone https://github.com/isoul87/meet-us-AI.git
+cd meet-us-AI
+```
+
+### 2. Instalasi & Jalankan Backend
 
 ```bash
 cd backend
 npm install
+cp .env.example .env
 ```
 
-Create a `.env` file in `backend/` (see [Environment Variables](#environment-variables) below), then sync the database and seed initial data:
+Isi `DATABASE_URL`, `GEMINI_API_KEY`, secret JWT, dan `SEED_PASSWORD` pada `backend/.env`, lalu jalankan migrasi dan seeder:
 
 ```bash
-# Push Prisma schema to PostgreSQL
-npm run prisma:push
-
-# Generate Prisma Client
 npm run prisma:generate
-
-# Seed default roles, admin user, and sample reminder
-npm run prisma:seed
-```
-
-Start the backend development server:
-
-```bash
+npx prisma migrate deploy
+npm run seed:demo
 npm run dev
 ```
 
-### 3. Frontend Setup
+### 3. Instalasi & Jalankan Frontend
 
-Open a new terminal from the repository root:
+Buka terminal baru dari direktori utama proyek:
 
 ```bash
 cd frontend
@@ -276,143 +218,71 @@ npm install
 npm run dev
 ```
 
-The frontend runs on `http://localhost:5173` and proxies `/api`, `/discord`, and `/summarize-meeting` requests to `http://localhost:3000` (configurable in `frontend/vite.config.ts`).
+Buka `http://localhost:5173`. Secara bawaan Vite mem-proxy endpoint `/api`, `/discord`, dan `/summarize-meeting` ke `http://localhost:3000`.
 
 ---
 
-## Environment Variables
+## Usage Example
 
-Create `backend/.env` using the following template. **Never commit real secrets or API keys.**
+### Alur Pengujian End-to-End di Aplikasi Web
 
-```env
-# Server & CORS
-PORT=3000
-CORS_ORIGIN=http://localhost:5173
+1. Buka [https://meet-us-ai.vercel.app](https://meet-us-ai.vercel.app), lalu klik **Demo PM** atau **Demo Admin** untuk langsung masuk tanpa registrasi.
+2. Buka menu **Agen AI**, pilih salah satu skenario rapat siap uji, tempel transkrip, atau unggah rekaman audio untuk menjalankan `Meeting Analyzer`.
+3. Periksa **Jejak Penalaran & Tool** untuk melihat hasil pemanggilan tool Gemini serta status `NEEDS_CLARIFICATION` otomatis pada tugas yang belum memiliki PIC atau tenggat.
+4. Buka **Canvas Kontrol HITL**, tinjau bukti kutipan transkrip, lengkapi PIC dan tenggat pada item yang ditahan, pilih `Approve` atau `Reject`, lalu klik **Setujui & Jalankan**.
+5. Buka **Follow-up & Task** dan **Dashboard** untuk memverifikasi tugas Kanban, sub-tugas, dan pembaruan metrik dampak ekonomi yang tereksekusi secara atomik.
+6. Coba tab **Tanya Agen** untuk menanyakan status tugas, PIC aktif, atau mengusulkan pengingat baru langsung dari basis data.
 
-# Database
-DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/new_junai_db?schema=public"
+### Contoh Alur API Agen
 
-# Authentication & Cookies
-ACCESS_TOKEN=YOUR_JWT_ACCESS_SECRET
-REFRESH_TOKEN=YOUR_JWT_REFRESH_SECRET
-SECRET_COOKIE=YOUR_COOKIE_SIGNING_SECRET
+```bash
+# 1. Mulai sesi demo dengan cookie HttpOnly
+curl -i -c cookies.txt -X POST http://localhost:3000/api/v1/auth/demo-login \
+  -H "Content-Type: application/json" \
+  -d '{"role":"LEAD"}'
 
-# AI Providers
-GEMINI_API_KEY=YOUR_GEMINI_API_KEY
-OPEN_AI_API_KEY=YOUR_OPENAI_API_KEY
+# 2. Jalankan simulasi Meeting Agent untuk menghasilkan draf keputusan dan aksi
+curl -b cookies.txt -X POST http://localhost:3000/api/v1/agent/simulate \
+  -H "Content-Type: application/json" \
+  -d '{"scenarioId":"ambiguous-clarification"}'
 
-# Discord Bot Integration
-DISCORD_TOKEN=YOUR_DISCORD_BOT_TOKEN
-GUILD_ID=YOUR_DISCORD_GUILD_ID
-VOICE_CHANNEL_ID=YOUR_DISCORD_VOICE_CHANNEL_ID
-
-# Google Meet OAuth Integration (Optional)
-GOOGLE_CLIENT_ID=YOUR_GOOGLE_CLIENT_ID
-GOOGLE_CLIENT_SECRET=YOUR_GOOGLE_CLIENT_SECRET
-GOOGLE_REDIRECT_URI=http://localhost:3000/api/v1/google-meet/auth/callback
-GOOGLE_TOKEN_ENCRYPTION_KEY=YOUR_32_BYTE_BASE64_ENCRYPTION_KEY
+# 3. Eksekusi proposal yang telah disetujui pada gerbang HITL secara atomik
+curl -b cookies.txt -X POST http://localhost:3000/api/v1/agent/runs/<RUN_ID>/execute
 ```
 
-| Variable                                                            | Purpose                                                                                        |
-| :------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------- |
-| `PORT`                                                              | Port where the Express backend server listens (default `4000` in code, `3000` for Vite proxy). |
-| `CORS_ORIGIN`                                                       | Allowed frontend origin for CORS and Socket.IO (e.g. `http://localhost:5173`).                 |
-| `DATABASE_URL`                                                      | PostgreSQL connection string used by Prisma ORM.                                               |
-| `ACCESS_TOKEN` / `REFRESH_TOKEN`                                    | Secrets used to sign and verify JWT access and refresh tokens.                                 |
-| `SECRET_COOKIE`                                                     | Secret used by `cookie-parser` to sign HttpOnly authentication cookies.                        |
-| `GEMINI_API_KEY`                                                    | API key for Google Gemini (`@google/genai`) meeting summarization.                             |
-| `OPEN_AI_API_KEY`                                                   | Optional OpenAI API key configured in the backend environment.                                 |
-| `DISCORD_TOKEN`                                                     | Discord bot token for connecting to guilds and voice channels.                                 |
-| `GUILD_ID` / `VOICE_CHANNEL_ID`                                     | Default Discord server and voice channel IDs for bot operations.                               |
-| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` / `GOOGLE_REDIRECT_URI` | Google OAuth 2.0 credentials for Google Meet API integration.                                  |
-| `GOOGLE_TOKEN_ENCRYPTION_KEY`                                       | Base64-encoded 32-byte key used for AES-256-GCM encryption of Google OAuth tokens.             |
+---
+
+## Demo Credentials
+
+- **Aplikasi Produksi Aktif:** [https://meet-us-ai.vercel.app](https://meet-us-ai.vercel.app)
+- **Akses Evaluasi Instan Juri:** Halaman masuk menyediakan tombol **Demo PM** dan **Demo Admin** satu klik tanpa perlu memasukkan kata sandi.
+- **Akun Uji Lokal Hasil `npm run seed:demo`:**
+
+| Peran | Username | Email | Hak Akses Utama |
+| :--- | :--- | :--- | :--- |
+| Admin | `admin` | `admin@gmail.com` | Penuh termasuk CRUD pegawai, RBAC, persetujuan akun, dan eksekusi HITL |
+| Project Manager | `lead` | `lead@gmail.com` | Analisis rapat, tinjauan Canvas HITL, eksekusi tugas, dan metrik dampak |
+| Employee | `nadia` | `nadia@gmail.com` | Melihat tugas, dokumen rapat, pengingat, dan bertanya ke asisten chat |
+| Employee | `raka` | `raka@gmail.com` | Anggota workspace uji fiktif untuk pencocokan PIC oleh agen |
+| Employee | `bima` | `bima@gmail.com` | Anggota workspace uji fiktif untuk pencocokan PIC oleh agen |
+
+Seluruh akun uji pada instalasi lokal menggunakan kata sandi yang diatur pada `SEED_PASSWORD` di `backend/.env`. Seluruh data pada lingkungan demo bersifat sintetis dan fiktif.
 
 ---
 
-## Screenshots and Demonstrations
+## License & Acknowledgments
 
-> **Note:** Application screenshots are not yet stored in the repository. Add screenshots to `assets/screenshots/` and replace the placeholders below once captured.
+### Lisensi
 
-### Dashboard
+Proyek ini menggunakan lisensi **ISC** sesuai deklarasi pada `backend/package.json`.
 
-<!-- TODO: Add Dashboard screenshot (assets/screenshots/dashboard.png) -->
+### Tim Pengembang
 
-_Placeholder: Overview of recent meetings, quick recorder launch, upcoming schedules, and summary shortcuts (`S-06`)._
+Dikembangkan oleh **Tim Mahasigma**, Universitas Wahidiyah, Kediri, untuk **Tech League · GDGoC IPB University 2026**:
+- **Muhamad Naufal Kuswandana** — Frontend, UI/UX & AI Experience Lead
+- **Arjun Samudera Ahli Fikri** — Backend, Database & Integration Lead
 
-### Meeting Session
+### Deklarasi Orisinalitas & Kredit
 
-<!-- TODO: Add Meeting Session screenshot (assets/screenshots/meeting-session.png) -->
-
-_Placeholder: Platform selector, Discord voice channel scanner, live active speaker tracker, and audio processing pipeline (`S-11` to `S-16`)._
-
-### AI Summary
-
-<!-- TODO: Add AI Summary screenshot (assets/screenshots/ai-summary.png) -->
-
-_Placeholder: Gemini-generated meeting summary, key decisions, action items checklist, raw transcript view, and PDF/TXT export (`S-17` to `S-23`)._
-
-### Reminder and To-Do Management
-
-<!-- TODO: Add Reminder and To-Do Management screenshot (assets/screenshots/reminders-todo.png) -->
-
-_Placeholder: Interactive calendar with month/date picker, scheduled meeting agenda, and follow-up task tracker (`S-29` to `S-34`, `S-42`)._
-
-### Platform Integration
-
-<!-- TODO: Add Platform Integration screenshot (assets/screenshots/platform-integration.png) -->
-
-_Placeholder: Discord bot status/channel setup and Google Meet OAuth connection settings._
-
----
-
-## Roadmap
-
-### Completed
-
-- [x] Full Discord voice channel capture pipeline (Opus $\rightarrow$ PCM $\rightarrow$ FFmpeg WAV)
-- [x] Local speech-to-text transcription via `audio2textjs` + Google Gemini structured JSON summarization
-- [x] Persistent `MeetWise` & `DocumentHistory` storage in PostgreSQL with PDF (Puppeteer) and TXT export
-- [x] Google Meet OAuth 2.0 connection, encrypted token storage, space creation, and session summarization
-- [x] Smart reminder scheduling (`node-cron`) and real-time notifications (Socket.IO + Discord)
-- [x] Follow-up & To-Do task management APIs and UI
-- [x] Cookie-based JWT authentication (`AuthContext`) and RBAC user management
-
-### In Progress
-
-- [ ] Unifying real-time Socket.IO notification listeners across all frontend views
-- [ ] Expanding automated test coverage across backend services and frontend components
-- [ ] Resolving remaining TypeScript type alignment between mock data and backend DTOs
-
-### Planned
-
-- [ ] Backend Zoom Meeting SDK / Cloud Webhook integration for automated Zoom recording & summarization
-- [ ] Live real-time audio capture for Google Meet sessions
-- [ ] Expanding AI Agent tool-calling capabilities for autonomous task and calendar actions
-- [ ] Additional meeting platform integrations
-
----
-
-## Contributing
-
-Contributions are welcome! To contribute to MeetUs:
-
-1. **Fork** the repository on GitHub.
-2. **Create a feature branch** from `main`:
-   ```bash
-   git checkout -b feat/your-feature-name
-   ```
-3. **Commit your changes** with clear, descriptive commit messages:
-   ```bash
-   git commit -m "feat: add your feature description"
-   ```
-4. **Push** your branch to your fork:
-   ```bash
-   git push origin feat/your-feature-name
-   ```
-5. **Open a Pull Request** describing what was changed and why.
-
----
-
-## License
-
-This project is licensed under the **ISC License** (as specified in `backend/package.json`).
+- **Batas Kode Pra-Kompetisi:** Meet Us AI dikembangkan di atas fondasi repositori pribadi tim sebelum 7 Desember 2026 bernama `JunAI` yang semula hanya berupa perekam rapat dan perangkum teks statis. Seluruh arsitektur Agentic AI, 7 deklarasi Gemini Function Calling, Context Validator anti-asumsi, Canvas kendali HITL, eksekusi atomik Prisma, Chat Agent berbasis basis data, CRUD pegawai beserta persetujuan Admin, dasbor dampak ekonomi, serta deployment produksi Vercel, Railway, dan Supabase dikembangkan pada periode kompetisi 7 Desember 2026 hingga 6 Januari 2027.
+- **Alat Bantu & Pustaka Terbuka:** Terima kasih kepada ekosistem Google Gemini API melalui `@google/genai`, React, Vite, Tailwind CSS, Express, Prisma ORM, Supabase PostgreSQL, Socket.IO, Discord.js, serta Google Developer Group on Campus IPB University.

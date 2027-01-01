@@ -1,9 +1,15 @@
 /backend/node_modules
 /backend/.env
+/backend/.env.*
+!/backend/.env.example
 /backend/uploads
 /backend/docs
 
 /frontend/node_modules
+/frontend/dist
 /frontend/.env
+/frontend/.env.*
+!/frontend/.env.example
 
 /bru
+PRD.md
